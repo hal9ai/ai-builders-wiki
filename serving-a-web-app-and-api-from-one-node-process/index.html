@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to serve a web app and its API from one Node process · AI Builders Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><a href="../">AI Builders Wiki</a></div>
+<nav class="sidenav">
+<div class="nav-top"><a href="../">Home</a><a href="../glossary/">Glossary</a><a href="../tags/">Tags</a></div>
+<a class="nav-cat" href="../category-foundations/">Foundations</a>
+<a class="nav-page" href="../glossary/">Glossary: the basic words</a>
+<a class="nav-page" href="../generative-ai/">What generative AI is, and why people build with it</a>
+<a class="nav-page" href="../ways-to-use-ai/">Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs</a>
+<a class="nav-page" href="../cloud-for-ai-apps/">The cloud, for AI apps</a>
+<a class="nav-page" href="../how-paid-api-calls-work/">How paid API calls work</a>
+<a class="nav-cat" href="../category-agents/">Agents</a>
+<a class="nav-page" href="../ai-agent/">What an AI agent is</a>
+<a class="nav-page" href="../multi-agent-systems/">Multi-agent systems: do AI agents work with each other?</a>
+<a class="nav-page" href="../agent-protocols-mcp-and-a2a/">Agent protocols: MCP and A2A</a>
+<a class="nav-page" href="../how-an-agent-finds-a-tool/">How an agent finds a tool you wrote</a>
+<a class="nav-cat" href="../category-models-and-providers/">Models and providers</a>
+<a class="nav-page" href="../ai-providers-and-models/">AI providers and models: who makes what, and how to choose</a>
+<a class="nav-page" href="../model-names-and-versions/">Model names and versions</a>
+<a class="nav-page" href="../using-claude-code-with-another-model-provider/">Running Claude Code against another model provider</a>
+<a class="nav-cat" href="../category-security-and-data/">Security and data</a>
+<a class="nav-page" href="../security-for-ai-apps/">Security for AI apps and agents</a>
+<a class="nav-page" href="../data-protection/">Data protection when you use AI</a>
+<a class="nav-page" href="../data-protection-by-vendor/">Data protection by vendor</a>
+<a class="nav-page" href="../legal-pages-for-an-ai-app/">Where an AI app&#x27;s terms of service and privacy policy should live</a>
+<a class="nav-page" href="../restricting-an-ai-app-to-your-team/">Restricting an AI app to your team</a>
+<a class="nav-page" href="../how-to-see-which-api-key-used-what/">How to see which API key used what</a>
+<a class="nav-cat" href="../category-how-to/">How-to</a>
+<a class="nav-page" href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a typical workflow</a>
+<a class="nav-page" href="../checking-an-ai-built-web-app/">How to check a web app an AI built</a>
+<a class="nav-page" href="../container-image-size/">How to shrink a container image</a>
+<a class="nav-page" href="../how-to-tell-whether-a-page-overflows/">How to tell whether a page overflows the screen</a>
+<a class="nav-page" href="../querying-a-web-crawl-from-a-small-app/">Querying a web crawl from a small app</a>
+<a class="nav-page" href="../where-your-keys-come-from/">Where your keys come from: attribution for AI apps</a>
+<a class="nav-page" href="../pointing-a-domain-at-your-app/">How to point a domain at your app, with one record for every subdomain</a>
+<a class="nav-page" href="../checking-whether-a-deploy-worked/">How to tell whether a deploy actually worked</a>
+<a class="nav-page" href="../serve-one-domain-from-more-than-one-datacenter/">Serve one custom domain from more than one datacenter</a>
+<a class="nav-page" href="../deploy-on-every-push/">How to deploy your app on every push</a>
+<a class="nav-page" href="../persistent-storage-for-many-ai-sandboxes/">Persistent storage for many AI sandboxes</a>
+<a class="nav-page" href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What DNS records GitHub Pages needs for a custom domain</a>
+<a class="nav-page" href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built app keeps its data</a>
+<a class="nav-page" href="../previewing-a-signed-in-page-on-localhost/">Previewing a signed-in page on localhost</a>
+<a class="nav-page" href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to run an app that keeps its own SQLite database</a>
+<a class="nav-page" href="../keeping-an-ai-reply-running-when-the-browser-refreshes/">How to keep an AI reply running when the browser refreshes</a>
+<a class="nav-page" href="../serving-a-single-page-app-from-one-container/">How to serve a single-page app from one container</a>
+<a class="nav-page" href="../carry-a-prompt-through-sign-in/">How to carry a prompt through sign-in into the first chat</a>
+<a class="nav-page" href="../serving-a-web-app-and-api-from-one-node-process/">How to serve a web app and its API from one Node process</a>
+<a class="nav-page" href="../how-to-geocode-a-place/">How to geocode a place</a>
+<a class="nav-page" href="../how-to-send-an-image-to-an-ai-model/">How to send an image to an AI model</a>
+<a class="nav-page" href="../how-to-charge-for-work-whose-cost-is-only-known-afterwards/">How to charge for work whose cost is only known afterwards</a>
+<a class="nav-cat" href="../category-problems-solutions/">Problems &amp; solutions</a>
+<a class="nav-page" href="../app-looks-fine-but-buttons-do-nothing/">An app that looks fine but its buttons do nothing</a>
+<a class="nav-page" href="../a-login-that-loops/">A login that loops between your app and the sign-in provider</a>
+<a class="nav-page" href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks behind a proxy: the redirect URI</a>
+<a class="nav-page" href="../stale-cache-after-a-deploy/">Why a deploy looks broken in one browser but fine in another</a>
+<a class="nav-page" href="../a-sign-in-that-lands-on-another-site/">A sign-in that lands on another site</a>
+<a class="nav-page" href="../fetching-an-api-from-your-page/">Why a page can&#x27;t read another site&#x27;s API, and how to serve it from your own</a>
+<a class="nav-page" href="../a-signed-in-user-with-no-account-on-another-region/">A signed-in user with no account on another region</a>
+<a class="nav-page" href="../a-page-that-scrolls-sideways-on-a-phone/">A page that scrolls sideways on a phone</a>
+<a class="nav-page" href="../why-a-deployed-app-is-blank-inside-an-iframe/">Why a deployed app is blank inside an iframe</a>
+<a class="nav-page" href="../a-product-demo-that-pretends-to-be-live/">A product demo that pretends to be live</a>
+<a class="nav-cat" href="../category-other-sources/">Other sources</a>
+<a class="nav-page" href="../cloudish-podcast/">The Cloudish podcast</a>
+<a class="nav-page" href="../cloudish-podcast-episode-1/">Cloudish podcast — episode 1 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-2/">Cloudish podcast — episode 2 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-3/">Cloudish podcast — episode 3 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud/">What&#x27;s in a Cloud</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-1/">What&#x27;s in a Cloud — episode 1 transcript</a>
+</nav></aside>
+  <main class="content"><!-- NAV:START -->
+
+<p class="breadcrumb"><a href="../">Home</a> › <a
+href="../category-how-to/">How-to</a> · Tags: <a
+href="../tag-hosting/">hosting</a>, <a
+href="../tag-storage/">storage</a></p>
+<!-- NAV:END -->
+
+<h1 id="how-to-serve-a-web-app-and-its-api-from-one-node-process">How to
+serve a web app and its API from one Node process</h1>
+<p><strong>A small web app can go online as one Node process that serves
+its own files, answers its JSON routes and opens a SQLite database,
+using only modules built into Node — no framework and no
+<code>npm install</code>.</strong> That keeps the build small and the
+dependency list empty, at the cost of writing the routing, static-file
+and database code yourself. This page shows the shape and the parts that
+need care; the storage details are in <a
+href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to
+run an app that keeps its own SQLite database</a>.</p>
+<h2 id="1-three-built-in-modules-do-most-of-the-work">1. Three built-in
+modules do most of the work</h2>
+<p><strong><code>node:http</code> runs the server, <code>node:fs</code>
+reads files from disk, and <code>node:sqlite</code> opens the database
+in the same process.</strong> Node describes <code>node:http</code> as
+containing "both a client and server" and notes that its interfaces
+"never buffer entire requests or responses", so you can stream a request
+body instead of holding it all in memory (<a
+href="https://nodejs.org/api/http.html">Node.js,
+<code>node:http</code></a>, checked 2026-11-27).</p>
+<p>The database module is newer. In Node 24 it is a release candidate,
+not a stable API, and the class that opens a database is
+<code>DatabaseSync</code>; the docs say all of its APIs "execute
+synchronously" (<a
+href="https://nodejs.org/docs/latest-v24.x/api/sqlite.html">Node.js 24,
+<code>node:sqlite</code></a>, checked 2026-11-27). It has been available
+without the <code>--experimental-sqlite</code> flag since Node 23.4.0
+and 22.13.0, and the module is only importable with the
+<code>node:</code> prefix. Pin the Node major version in the image,
+because a release-candidate API can change; check the docs for the
+version you pin.</p>
+<p>A minimal server that serves a health route and a folder of files
+looks like this:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> http <span class="im">from</span> <span class="st">&quot;node:http&quot;</span><span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> fs <span class="im">from</span> <span class="st">&quot;node:fs&quot;</span><span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> path <span class="im">from</span> <span class="st">&quot;node:path&quot;</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { DatabaseSync } <span class="im">from</span> <span class="st">&quot;node:sqlite&quot;</span><span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> publicDir <span class="op">=</span> path<span class="op">.</span><span class="fu">resolve</span>(<span class="st">&quot;public&quot;</span>)<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> dataDir <span class="op">=</span> path<span class="op">.</span><span class="fu">resolve</span>(<span class="bu">process</span><span class="op">.</span><span class="at">env</span><span class="op">.</span><span class="at">DATA_DIR</span> <span class="op">??</span> <span class="st">&quot;./data&quot;</span>)<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>fs<span class="op">.</span><span class="fu">mkdirSync</span>(dataDir<span class="op">,</span> { <span class="dt">recursive</span><span class="op">:</span> <span class="kw">true</span> })<span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> db <span class="op">=</span> <span class="kw">new</span> <span class="fu">DatabaseSync</span>(path<span class="op">.</span><span class="fu">join</span>(dataDir<span class="op">,</span> <span class="st">&quot;app.sqlite&quot;</span>))<span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> server <span class="op">=</span> http<span class="op">.</span><span class="fu">createServer</span>((req<span class="op">,</span> res) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> url <span class="op">=</span> <span class="kw">new</span> <span class="fu">URL</span>(req<span class="op">.</span><span class="at">url</span> <span class="op">??</span> <span class="st">&quot;/&quot;</span><span class="op">,</span> <span class="st">&quot;http://localhost&quot;</span>)<span class="op">;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (url<span class="op">.</span><span class="at">pathname</span> <span class="op">===</span> <span class="st">&quot;/api/health&quot;</span>) {</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    res<span class="op">.</span><span class="fu">writeHead</span>(<span class="dv">200</span><span class="op">,</span> { <span class="st">&quot;content-type&quot;</span><span class="op">:</span> <span class="st">&quot;application/json&quot;</span> })<span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    res<span class="op">.</span><span class="fu">end</span>(<span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>({ <span class="dt">ok</span><span class="op">:</span> <span class="kw">true</span> }))<span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Your JSON routes go here. Read the request body, validate it, and query db.</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> relative <span class="op">=</span> <span class="pp">decodeURIComponent</span>(url<span class="op">.</span><span class="at">pathname</span>)<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">^\/+</span><span class="ss">/</span><span class="op">,</span> <span class="st">&quot;&quot;</span>) <span class="op">||</span> <span class="st">&quot;index.html&quot;</span><span class="op">;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> file <span class="op">=</span> path<span class="op">.</span><span class="fu">resolve</span>(publicDir<span class="op">,</span> relative)<span class="op">;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (file <span class="op">!==</span> publicDir <span class="op">&amp;&amp;</span> <span class="op">!</span>file<span class="op">.</span><span class="fu">startsWith</span>(publicDir <span class="op">+</span> path<span class="op">.</span><span class="at">sep</span>)) {</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    res<span class="op">.</span><span class="fu">writeHead</span>(<span class="dv">403</span>)<span class="op">.</span><span class="fu">end</span>(<span class="st">&quot;Forbidden&quot;</span>)<span class="op">;</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> body <span class="op">=</span> fs<span class="op">.</span><span class="fu">readFileSync</span>(file)<span class="op">;</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    res<span class="op">.</span><span class="fu">writeHead</span>(<span class="dv">200</span><span class="op">,</span> { <span class="st">&quot;content-type&quot;</span><span class="op">:</span> <span class="fu">mimeType</span>(file) })<span class="op">;</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    res<span class="op">.</span><span class="fu">end</span>(body)<span class="op">;</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> {</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    res<span class="op">.</span><span class="fu">writeHead</span>(<span class="dv">404</span>)<span class="op">.</span><span class="fu">end</span>(<span class="st">&quot;Not found&quot;</span>)<span class="op">;</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>server<span class="op">.</span><span class="fu">listen</span>(<span class="bu">Number</span>(<span class="bu">process</span><span class="op">.</span><span class="at">env</span><span class="op">.</span><span class="at">PORT</span> <span class="op">??</span> <span class="dv">8080</span>)<span class="op">,</span> <span class="st">&quot;0.0.0.0&quot;</span>)<span class="op">;</span></span></code></pre></div>
+<p>The prefix check on <code>file</code> matters: a URL path is user
+input, and <code>path.resolve(publicDir, "../../.env")</code> would
+otherwise read a file outside the folder you meant to serve (<a
+href="https://nodejs.org/api/path.html">Node.js,
+<code>node:path</code></a>, checked 2026-11-27). Also reject path
+segments starting with a dot, and serve only file types you expect.</p>
+<h2 id="2-keep-the-database-on-storage-that-outlives-the-container">2.
+Keep the database on storage that outlives the container</h2>
+<p><strong>The database is a file, so it belongs in a directory the host
+keeps across restarts and redeploys, not in the container's own
+filesystem.</strong> In the example, <code>DATA_DIR</code> is where the
+app writes <code>app.sqlite</code>; on a host with persistent volumes,
+mount that directory at <code>/data</code>. If the container is replaced
+and <code>/data</code> was not on a volume, the votes, accounts or notes
+are gone.</p>
+<p>That is the whole storage setup for a small app: one process, one
+SQLite file, one volume. The trade-off is that a volume and a SQLite
+file fit one writer, so do not plan to run several replicas of the
+process against the same file. The <a
+href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">SQLite
+database page</a> covers mounting, permissions and first-run setup in
+more detail.</p>
+<h2 id="3-ship-a-pinned-node-image-with-no-install-step">3. Ship a
+pinned Node image with no install step</h2>
+<p><strong>A dependency-free app still needs a <a
+href="../glossary/#container">container</a> and a <a
+href="../glossary/#dockerfile">Dockerfile</a>, but the image only has to
+copy the app and start Node.</strong> There is no package install layer
+because there are no packages. A Dockerfile in this shape is enough:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode dockerfile"><code class="sourceCode dockerfile"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> node:24-bookworm-slim</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WORKDIR</span> /app</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ENV</span> NODE_ENV=production</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ENV</span> PORT=8080</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ENV</span> DATA_DIR=/data</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> package.json ./</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> server ./server</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> public ./public</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="fu">mkdir</span> <span class="at">-p</span> /data</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">EXPOSE</span> 8080</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="kw">CMD</span> [<span class="st">&quot;node&quot;</span>, <span class="st">&quot;server/index.js&quot;</span>]</span></code></pre></div>
+<p><code>COPY</code> copies files from the build context,
+<code>EXPOSE</code> documents the port, and <code>CMD</code> is the
+process that starts when the container runs (<a
+href="https://docs.docker.com/reference/dockerfile/">Docker, Dockerfile
+reference</a>, checked 2026-11-27). The
+<code>node:24-bookworm-slim</code> tag is the official Node image on
+Docker Hub (<a href="https://hub.docker.com/_/node">Docker Hub,
+<code>node</code></a>, checked 2026-11-27); replace the major version
+when you deliberately move to a newer Node.</p>
+<p>Keep the build context to the files the image needs. A
+<code>.env</code> file, <code>.git</code>, a local <code>data/</code>
+directory and <code>node_modules/</code> should not be uploaded;
+explicit <code>COPY</code> lines and an archive exclude list are easier
+to audit than hoping a dry run catches everything.</p>
+<h2 id="4-know-what-you-are-giving-up">4. Know what you are giving
+up</h2>
+<p><strong>You are trading a framework's ready-made routing, middleware
+and ORM for a small image and a short list of things that can
+break.</strong> The costs are real:</p>
+<ul>
+<li>you write URL parsing, method checks, body limits and error
+responses yourself;</li>
+<li><code>node:sqlite</code> calls are synchronous, so a slow query
+blocks every other request in the process; keep queries small and never
+scan a large table on a user request;</li>
+<li>a release-candidate module can change between Node versions, so pin
+the version and read the release notes before upgrading;</li>
+<li>one process with a local SQLite file is not a horizontally scaled
+service.</li>
+</ul>
+<p>For a group board, a small internal tool or a prototype, those costs
+are often lower than adding a framework and a separate database. For a
+public app with many concurrent writers, use a server database and a
+framework built for it.</p>
+<h2 id="5-check-the-result-not-the-deploy-response">5. Check the result,
+not the deploy response</h2>
+<p><strong>A successful build only means the image exists; check that
+the process listened on the port, that <code>/api/health</code> answers,
+and that the database survives a redeploy.</strong> Read the container
+logs for the listening line, open the health route, then write one row,
+redeploy, and read it back. <a
+href="../checking-whether-a-deploy-worked/">How to tell whether a deploy
+actually worked</a> has the general checklist.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a
+href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to
+run an app that keeps its own SQLite database</a></li>
+<li><a href="../serving-a-single-page-app-from-one-container/">How to
+serve a single-page app from one container</a></li>
+<li><a href="../checking-whether-a-deploy-worked/">How to tell whether a
+deploy actually worked</a></li>
+<li><a href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built
+app keeps its data</a></li>
+<li><a href="../container-image-size/">How to shrink a container
+image</a></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<!-- SEEALSO:START -->
+
+<p>Glossary terms used on this page: <a href="../glossary/#api">API</a>,
+<a href="../glossary/#container">Container</a>, <a
+href="../glossary/#deploy">Deploy</a>, <a
+href="../glossary/#dockerfile">Dockerfile</a>, <a
+href="../glossary/#host">Host</a>, <a href="../glossary/#logs">Logs</a>,
+<a href="../glossary/#tool">Tool</a>.</p>
+<!-- SEEALSO:END -->
+
+<h2 id="sources">Sources</h2>
+<p>All checked on 2026-11-27.</p>
+<ul>
+<li>Node.js, <a
+href="https://nodejs.org/api/http.html"><code>node:http</code></a></li>
+<li>Node.js 24, <a
+href="https://nodejs.org/docs/latest-v24.x/api/sqlite.html"><code>node:sqlite</code></a></li>
+<li>Node.js, <a
+href="https://nodejs.org/api/path.html"><code>node:path</code></a></li>
+<li>Docker, <a
+href="https://docs.docker.com/reference/dockerfile/">Dockerfile
+reference</a></li>
+<li>Docker Hub, <a
+href="https://hub.docker.com/_/node"><code>node</code></a></li>
+</ul>
+<hr />
+<p>First version written with AI assistance, out of a session that built
+and deployed a small Node and SQLite app, and checked against the <a
+href="#sources">sources</a> on 2026-11-27. Found a mistake? <a
+href="../contributing/">Fix it or open an issue</a>. Text licensed under
+<a href="LICENSE">CC BY 4.0</a>.</p>
+</main>
+</div>
+</body>
+</html>

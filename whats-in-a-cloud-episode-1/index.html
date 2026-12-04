@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&#x27;s in a Cloud — episode 1 transcript · AI Builders Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><a href="../">AI Builders Wiki</a></div>
+<nav class="sidenav">
+<div class="nav-top"><a href="../">Home</a><a href="../glossary/">Glossary</a><a href="../tags/">Tags</a></div>
+<a class="nav-cat" href="../category-foundations/">Foundations</a>
+<a class="nav-page" href="../glossary/">Glossary: the basic words</a>
+<a class="nav-page" href="../generative-ai/">What generative AI is, and why people build with it</a>
+<a class="nav-page" href="../ways-to-use-ai/">Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs</a>
+<a class="nav-page" href="../cloud-for-ai-apps/">The cloud, for AI apps</a>
+<a class="nav-page" href="../how-paid-api-calls-work/">How paid API calls work</a>
+<a class="nav-cat" href="../category-agents/">Agents</a>
+<a class="nav-page" href="../ai-agent/">What an AI agent is</a>
+<a class="nav-page" href="../multi-agent-systems/">Multi-agent systems: do AI agents work with each other?</a>
+<a class="nav-page" href="../agent-protocols-mcp-and-a2a/">Agent protocols: MCP and A2A</a>
+<a class="nav-page" href="../how-an-agent-finds-a-tool/">How an agent finds a tool you wrote</a>
+<a class="nav-cat" href="../category-models-and-providers/">Models and providers</a>
+<a class="nav-page" href="../ai-providers-and-models/">AI providers and models: who makes what, and how to choose</a>
+<a class="nav-page" href="../model-names-and-versions/">Model names and versions</a>
+<a class="nav-page" href="../using-claude-code-with-another-model-provider/">Running Claude Code against another model provider</a>
+<a class="nav-cat" href="../category-security-and-data/">Security and data</a>
+<a class="nav-page" href="../security-for-ai-apps/">Security for AI apps and agents</a>
+<a class="nav-page" href="../data-protection/">Data protection when you use AI</a>
+<a class="nav-page" href="../data-protection-by-vendor/">Data protection by vendor</a>
+<a class="nav-page" href="../legal-pages-for-an-ai-app/">Where an AI app&#x27;s terms of service and privacy policy should live</a>
+<a class="nav-page" href="../restricting-an-ai-app-to-your-team/">Restricting an AI app to your team</a>
+<a class="nav-page" href="../how-to-see-which-api-key-used-what/">How to see which API key used what</a>
+<a class="nav-cat" href="../category-how-to/">How-to</a>
+<a class="nav-page" href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a typical workflow</a>
+<a class="nav-page" href="../checking-an-ai-built-web-app/">How to check a web app an AI built</a>
+<a class="nav-page" href="../container-image-size/">How to shrink a container image</a>
+<a class="nav-page" href="../how-to-tell-whether-a-page-overflows/">How to tell whether a page overflows the screen</a>
+<a class="nav-page" href="../querying-a-web-crawl-from-a-small-app/">Querying a web crawl from a small app</a>
+<a class="nav-page" href="../where-your-keys-come-from/">Where your keys come from: attribution for AI apps</a>
+<a class="nav-page" href="../pointing-a-domain-at-your-app/">How to point a domain at your app, with one record for every subdomain</a>
+<a class="nav-page" href="../checking-whether-a-deploy-worked/">How to tell whether a deploy actually worked</a>
+<a class="nav-page" href="../serve-one-domain-from-more-than-one-datacenter/">Serve one custom domain from more than one datacenter</a>
+<a class="nav-page" href="../deploy-on-every-push/">How to deploy your app on every push</a>
+<a class="nav-page" href="../persistent-storage-for-many-ai-sandboxes/">Persistent storage for many AI sandboxes</a>
+<a class="nav-page" href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What DNS records GitHub Pages needs for a custom domain</a>
+<a class="nav-page" href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built app keeps its data</a>
+<a class="nav-page" href="../previewing-a-signed-in-page-on-localhost/">Previewing a signed-in page on localhost</a>
+<a class="nav-page" href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to run an app that keeps its own SQLite database</a>
+<a class="nav-page" href="../keeping-an-ai-reply-running-when-the-browser-refreshes/">How to keep an AI reply running when the browser refreshes</a>
+<a class="nav-page" href="../serving-a-single-page-app-from-one-container/">How to serve a single-page app from one container</a>
+<a class="nav-page" href="../carry-a-prompt-through-sign-in/">How to carry a prompt through sign-in into the first chat</a>
+<a class="nav-page" href="../serving-a-web-app-and-api-from-one-node-process/">How to serve a web app and its API from one Node process</a>
+<a class="nav-page" href="../how-to-geocode-a-place/">How to geocode a place</a>
+<a class="nav-page" href="../how-to-send-an-image-to-an-ai-model/">How to send an image to an AI model</a>
+<a class="nav-page" href="../how-to-charge-for-work-whose-cost-is-only-known-afterwards/">How to charge for work whose cost is only known afterwards</a>
+<a class="nav-cat" href="../category-problems-solutions/">Problems &amp; solutions</a>
+<a class="nav-page" href="../app-looks-fine-but-buttons-do-nothing/">An app that looks fine but its buttons do nothing</a>
+<a class="nav-page" href="../a-login-that-loops/">A login that loops between your app and the sign-in provider</a>
+<a class="nav-page" href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks behind a proxy: the redirect URI</a>
+<a class="nav-page" href="../stale-cache-after-a-deploy/">Why a deploy looks broken in one browser but fine in another</a>
+<a class="nav-page" href="../a-sign-in-that-lands-on-another-site/">A sign-in that lands on another site</a>
+<a class="nav-page" href="../fetching-an-api-from-your-page/">Why a page can&#x27;t read another site&#x27;s API, and how to serve it from your own</a>
+<a class="nav-page" href="../a-signed-in-user-with-no-account-on-another-region/">A signed-in user with no account on another region</a>
+<a class="nav-page" href="../a-page-that-scrolls-sideways-on-a-phone/">A page that scrolls sideways on a phone</a>
+<a class="nav-page" href="../why-a-deployed-app-is-blank-inside-an-iframe/">Why a deployed app is blank inside an iframe</a>
+<a class="nav-page" href="../a-product-demo-that-pretends-to-be-live/">A product demo that pretends to be live</a>
+<a class="nav-cat" href="../category-other-sources/">Other sources</a>
+<a class="nav-page" href="../cloudish-podcast/">The Cloudish podcast</a>
+<a class="nav-page" href="../cloudish-podcast-episode-1/">Cloudish podcast — episode 1 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-2/">Cloudish podcast — episode 2 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-3/">Cloudish podcast — episode 3 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud/">What&#x27;s in a Cloud</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-1/">What&#x27;s in a Cloud — episode 1 transcript</a>
+</nav></aside>
+  <main class="content"><!-- NAV:START -->
+
+<p class="breadcrumb"><a href="../">Home</a> › <a
+href="../category-other-sources/">Other sources</a> · Tags: <a
+href="../tag-audio/">audio</a>, <a href="../tag-agents/">agents</a></p>
+<!-- NAV:END -->
+
+<h1 id="whats-in-a-cloud--episode-1-transcript">What's in a Cloud —
+episode 1 transcript</h1>
+<p><strong>Episode 1 — "Your 'agent' isn't an agent (and that's
+fine)"</strong> (2026-12). <a
+href="https://open.spotify.com/episode/2h2Ca3J8pI7zPJYSpJbiV6">Listen on
+Spotify</a>; <a href="https://youtu.be/ety4uzNOLW8">watch on
+YouTube</a>.</p>
+<p>Pablo, the less-technical co-founder, and Mykola, the newest intern
+on his first day, pull the word "agent" apart: chatbot, copilot,
+automation, agent — four words, one spectrum, and the thing that moves
+you along it is who decides the next step.</p>
+<h2 id="transcript">Transcript</h2>
+<p><strong>Mykola:</strong> Yeah, and to be honest — I've kinda spent
+the last few years training models and doing optimization. I mean, with
+my thesis, I've been in some sort of a parallel universe, all mathy and
+technical... but in the real world, things can be confusing... For
+example, it's still not really clear to me what people actually mean
+when they say "I'm using AI", or "an agent", or "a bot". Everyone's
+using the same words, and I'm pretty sure they don't all mean the same
+thing...</p>
+<p><strong>Pablo:</strong> Yes, and that actually comes up a lot in our
+work...</p>
+<p><strong>Mykola:</strong> I can imagine. I'm super impatient to get
+started. Half a year ago, I didn't really anticipate finding myself
+interning at Hal9 this year already ...</p>
+<p><strong>Pablo:</strong> And we're very happy to have you! Again,
+welcome to Hal9. Yeah, you know, I'm on calls with customers all day.
+And I keep hearing those exact words you just said, used like they're
+all the same thing. "We added an agent." "Our AI does that." "There's a
+bot." And the word that's worst right now is "agent".</p>
+<p><strong>Mykola:</strong> It's everywhere. In my lab people called
+everything an agent. The autocomplete in the editor. The chatbot on the
+website. The cron job that regenerates a report every Monday.</p>
+<p><strong>Pablo:</strong> The cron job! That's a good one. So let's do
+this properly, because the wiki we started — the github repo, AI
+builders wiki — defines an AI agent, but it does not answer the question
+people actually fight about, which is: where's the line? Between a
+chatbot, a copilot, automation, and an agent.</p>
+<p><strong>Pablo:</strong> So you tell me, technically, where the line
+is. I'll tell you where the line is in the real world, and we'll see how
+far apart those two lines are.</p>
+<p><strong>Mykola:</strong> Okay. The clean answer, the one I'd defend,
+is: it's about who decides the next step. That's it. That's the whole
+taxonomy.</p>
+<p><strong>Pablo:</strong> Who decides the next step. Go on.</p>
+<p><strong>Mykola:</strong> A chatbot answers. That's all it does. You
+write something, it writes something back, the turn is over. The person
+decides everything — what to ask, what to do with the answer. One call
+to the model per message, more or less.</p>
+<p><strong>Pablo:</strong> So a chatbot is the thing on a website that
+says "how can I help" and then apologizes a lot.</p>
+<p><strong>Mykola:</strong> Right. And it's not less than an agent, it's
+just a different shape. Then you have automation, which people call a
+workflow. The steps are known in advance, and your code decides them,
+every time, in the same order. New invoice comes in: extract the fields,
+check the totals, save it to the database. Same three steps, forever.
+The model is just one gear in that machine — it reads the invoice,
+maybe. But the path is fixed.</p>
+<p><strong>Pablo:</strong> So automation is "your code decides." Chatbot
+is "the person decides."</p>
+<p><strong>Mykola:</strong> Exactly. And an agent is the third case: the
+model decides, at run time. You give it a goal and some tools, and it
+picks the next action, sees the result, picks again. You don't know how
+many steps it'll take. The wiki's example is "this test fails — find out
+why and fix it." The model runs the test, reads the file, edits the
+line, runs it again. Nobody wrote that path in advance.</p>
+<p><strong>Pablo:</strong> So "agent" means "it decides as it goes." Not
+"it's smart" or "it uses AI." Specifically "it decides the next
+step."</p>
+<p><strong>Mykola:</strong> That's the line I'd draw. And then a copilot
+is the odd one out, because it's more a role than a separate category. A
+copilot is an agent with the autonomy turned way down — it suggests, you
+approve. It's sitting next to you rather than running ahead of you. So
+"copilot" and "autonomous agent" aren't two different machines; they're
+the same machine at two different settings on the permission dial.</p>
+<p><strong>Pablo:</strong> Okay. So I've got your clean line. Now let me
+tell you what a customer means when they say "agent", because this is
+where your first day is going to get interesting. They don't mean any of
+those four. They mean — "the AI thing we bought."</p>
+<p><strong>Mykola:</strong> That's... not a category.</p>
+<p><strong>Pablo:</strong> It's the only category they need. I was on a
+call last week — a founder, smart person, runs a small logistics
+company. She says, "we've added an agent that answers our customer
+emails." And I asked what it does, and it's a form on the website that
+sends the text to ChatGPT and puts the reply in a ticket. One call. No
+tools, no loop, no decision. It's a chatbot with extra steps. But in her
+head — and in her investor deck — it's "our AI agent."</p>
+<p><strong>Mykola:</strong> So when the word gets used that loosely,
+does my taxonomy even matter? If the customer already decided it's an
+agent, my correction is just... pedantry.</p>
+<p><strong>Pablo:</strong> That's the real question, and I don't think
+the answer is "no, it doesn't matter." I think the answer is: it
+matters, but for a completely different reason. Not for labeling. For
+risk.</p>
+<p><strong>Mykola:</strong> Say more.</p>
+<p><strong>Pablo:</strong> You said a chatbot makes one call per
+message. Automation follows a fixed path. An agent — a real one — keeps
+going. Nobody knows how many steps. Every step costs money, and every
+step can be wrong, and it keeps going after the wrong one. So the word
+"agent" isn't a badge of honor. It's a warning label about how wrong
+things can go, and how expensive.</p>
+<p><strong>Mykola:</strong> That maps to something concrete, actually.
+When a model is picking the next step, its mistakes compound. A chatbot
+gets one answer wrong, and that's the end of the story — one wrong
+answer. An agent picks a wrong action, then reads the result of that
+wrong action, and picks the next action based on it. The wrongness feeds
+back in. That's why an agent can loop for a long time doing something
+you never wanted, and you're paying for every turn.</p>
+<p><strong>Pablo:</strong> Every turn. So now the word matters again,
+doesn't it? Because if the founder who says "we have an agent" actually
+has a chatbot, the risk is low and she should stop paying for the word.
+But if she has a real agent and calls it a chatbot — she's about to get
+a bill she didn't see coming.</p>
+<p><strong>Mykola:</strong> So the line isn't about being correct. It's
+about predicting the two things that actually hurt: cost and blame.</p>
+<p><strong>Pablo:</strong> Cost and blame. Exactly. And here's the part
+I've learned from talking to customers that you won't find in any
+documentation. Nobody gets burned by the chatbot. Nobody files a support
+ticket because the autocomplete was unhelpful. People get burned by the
+agent — the thing that decided to act, repeatedly, at their expense, and
+then they can't point at who decided.</p>
+<p><strong>Mykola:</strong> That's the "who decides" line doing double
+duty, isn't it? I meant it as a technical definition. You're pointing
+out it's also a responsibility definition. Who decides the next step —
+that's also who's responsible for the next step.</p>
+<p><strong>Pablo:</strong> That's exactly it. And that's why I get a
+little allergic when every vendor on Earth slaps "agent" on a button.
+Not because it's inaccurate. Because it hides the one fact the buyer
+actually needs: does this thing decide on its own, or not? Because if it
+decides on its own, I need to know before it decides something
+expensive.</p>
+<p><strong>Mykola:</strong> So maybe the whole argument — "is it really
+an agent?" — is people fighting about the wrong half of the sentence.
+They're arguing about the noun. The part that matters is the verb:
+decides.</p>
+<p><strong>Pablo:</strong> I like that. But now push back on me, because
+you're the one who's supposed to keep me honest. I'm about to say "the
+taxonomy doesn't matter, only the risk does." Is that too far?</p>
+<p><strong>Mykola:</strong> It's too far in one direction. Because the
+taxonomy decides what you build. If a founder thinks she needs an agent
+when she needs a function, she builds a loop — something that decides as
+it goes — where a fixed three-step program would be cheaper, faster, and
+testable. Microsoft says it bluntly: if you can write a function to do
+it, do that. Don't use an agent. So the taxonomy isn't just for
+labeling. It's a design warning: an agent is what you reach for when you
+don't know the steps in advance. Using one when the steps are known is
+paying for uncertainty you didn't need.</p>
+<p><strong>Pablo:</strong> Right, so we've actually found the line, and
+it's not where the fight usually happens. The fight is usually "chatbot
+versus agent." And the real line is "known versus unknown steps." If you
+know the steps, it's automation — write the function. If you don't, and
+a model has to figure them out, that's when you've got an agent. And the
+moment you say "agent," you're also saying "this can act without me, and
+I need a cap on that."</p>
+<p><strong>Mykola:</strong> And the copilot — the thing everyone
+actually wants — is just the agent with you standing next to the dial.
+Which means the four words aren't four different inventions. They're one
+spectrum, and the thing that moves you along it is how much you let the
+model decide.</p>
+<p><strong>Pablo:</strong> So here's my position, and I'll say it once
+so you can quote it back to me. Stop asking "is it an agent?" — that's
+the wrong question, and it's why the word is a mess. Ask "who decides
+the next step?" Because the answer to that one question tells you the
+cost, the risk, and who's to blame when it goes wrong. And a chatbot and
+an agent differ on all three.</p>
+<p><strong>Mykola:</strong> And if you can't answer "who decides," you
+don't have an agent problem or a chatbot problem. You have a
+documentation problem. You don't actually know what you built.</p>
+<p><strong>Pablo:</strong> There it is. That's the one-line version: the
+question isn't "is it an agent?" — it's "who decides the next step?"</p>
+<p><strong>Mykola:</strong> Yeah so, I guess in general I'm all for the
+clean definitions... The definitions do matter. But they're only useful
+because of what they predict. A definition that doesn't predict cost or
+risk is just a vocabulary quiz.</p>
+<p><strong>Pablo:</strong> That's the show in one sentence. For the
+person who listened and wants the neutral definition in writing — with
+sources and dates — that's the wiki page "What an AI agent is", at
+aibuilderswiki.com. Link in the description. And next episode, we do the
+same thing to a word that's even more overused: what a GPU actually
+is.</p>
+<p><strong>Mykola:</strong> I'll be there.</p>
+<p><strong>Pablo:</strong> Okay, so let's say bye to our listeners for
+today — thanks so much for joining us!</p>
+<p><strong>Mykola:</strong> Ciao! ... So Pablo, my first project —
+that's the ... <em>(fades out)</em></p>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>Fact said in the episode</th>
+<th>Source</th>
+<th>Checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The neutral definition: the difference is "who decides the next
+step"</td>
+<td><a
+href="https://aibuilderswiki.com/AI-agent">https://aibuilderswiki.com/AI-agent</a></td>
+<td>2026-12-04</td>
+</tr>
+<tr>
+<td>Microsoft: "if you can write a function to handle the task, do that
+instead of using an AI agent" (paraphrased in the episode as "if you can
+write a function to do it, do that")</td>
+<td>Microsoft Learn — Microsoft Agent Framework, Agent vs Workflow
+guidance</td>
+<td>to verify on publish</td>
+</tr>
+</tbody>
+</table>
+<p>The episode is a position, not the neutral definition. For the
+sourced, dated definition, see <a href="../ai-agent/">What an AI agent
+is</a>.</p>
+<hr />
+<p><em>Last checked against the sources on 2026-12-04.</em></p>
+</main>
+</div>
+</body>
+</html>

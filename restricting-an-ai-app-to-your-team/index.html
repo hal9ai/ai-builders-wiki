@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restricting an AI app to your team · AI Builders Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><a href="../">AI Builders Wiki</a></div>
+<nav class="sidenav">
+<div class="nav-top"><a href="../">Home</a><a href="../glossary/">Glossary</a><a href="../tags/">Tags</a></div>
+<a class="nav-cat" href="../category-foundations/">Foundations</a>
+<a class="nav-page" href="../glossary/">Glossary: the basic words</a>
+<a class="nav-page" href="../generative-ai/">What generative AI is, and why people build with it</a>
+<a class="nav-page" href="../ways-to-use-ai/">Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs</a>
+<a class="nav-page" href="../cloud-for-ai-apps/">The cloud, for AI apps</a>
+<a class="nav-page" href="../how-paid-api-calls-work/">How paid API calls work</a>
+<a class="nav-cat" href="../category-agents/">Agents</a>
+<a class="nav-page" href="../ai-agent/">What an AI agent is</a>
+<a class="nav-page" href="../multi-agent-systems/">Multi-agent systems: do AI agents work with each other?</a>
+<a class="nav-page" href="../agent-protocols-mcp-and-a2a/">Agent protocols: MCP and A2A</a>
+<a class="nav-page" href="../how-an-agent-finds-a-tool/">How an agent finds a tool you wrote</a>
+<a class="nav-cat" href="../category-models-and-providers/">Models and providers</a>
+<a class="nav-page" href="../ai-providers-and-models/">AI providers and models: who makes what, and how to choose</a>
+<a class="nav-page" href="../model-names-and-versions/">Model names and versions</a>
+<a class="nav-page" href="../using-claude-code-with-another-model-provider/">Running Claude Code against another model provider</a>
+<a class="nav-cat" href="../category-security-and-data/">Security and data</a>
+<a class="nav-page" href="../security-for-ai-apps/">Security for AI apps and agents</a>
+<a class="nav-page" href="../data-protection/">Data protection when you use AI</a>
+<a class="nav-page" href="../data-protection-by-vendor/">Data protection by vendor</a>
+<a class="nav-page" href="../legal-pages-for-an-ai-app/">Where an AI app&#x27;s terms of service and privacy policy should live</a>
+<a class="nav-page" href="../restricting-an-ai-app-to-your-team/">Restricting an AI app to your team</a>
+<a class="nav-page" href="../how-to-see-which-api-key-used-what/">How to see which API key used what</a>
+<a class="nav-cat" href="../category-how-to/">How-to</a>
+<a class="nav-page" href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a typical workflow</a>
+<a class="nav-page" href="../checking-an-ai-built-web-app/">How to check a web app an AI built</a>
+<a class="nav-page" href="../container-image-size/">How to shrink a container image</a>
+<a class="nav-page" href="../how-to-tell-whether-a-page-overflows/">How to tell whether a page overflows the screen</a>
+<a class="nav-page" href="../querying-a-web-crawl-from-a-small-app/">Querying a web crawl from a small app</a>
+<a class="nav-page" href="../where-your-keys-come-from/">Where your keys come from: attribution for AI apps</a>
+<a class="nav-page" href="../pointing-a-domain-at-your-app/">How to point a domain at your app, with one record for every subdomain</a>
+<a class="nav-page" href="../checking-whether-a-deploy-worked/">How to tell whether a deploy actually worked</a>
+<a class="nav-page" href="../serve-one-domain-from-more-than-one-datacenter/">Serve one custom domain from more than one datacenter</a>
+<a class="nav-page" href="../deploy-on-every-push/">How to deploy your app on every push</a>
+<a class="nav-page" href="../persistent-storage-for-many-ai-sandboxes/">Persistent storage for many AI sandboxes</a>
+<a class="nav-page" href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What DNS records GitHub Pages needs for a custom domain</a>
+<a class="nav-page" href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built app keeps its data</a>
+<a class="nav-page" href="../previewing-a-signed-in-page-on-localhost/">Previewing a signed-in page on localhost</a>
+<a class="nav-page" href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to run an app that keeps its own SQLite database</a>
+<a class="nav-page" href="../keeping-an-ai-reply-running-when-the-browser-refreshes/">How to keep an AI reply running when the browser refreshes</a>
+<a class="nav-page" href="../serving-a-single-page-app-from-one-container/">How to serve a single-page app from one container</a>
+<a class="nav-page" href="../carry-a-prompt-through-sign-in/">How to carry a prompt through sign-in into the first chat</a>
+<a class="nav-page" href="../serving-a-web-app-and-api-from-one-node-process/">How to serve a web app and its API from one Node process</a>
+<a class="nav-page" href="../how-to-geocode-a-place/">How to geocode a place</a>
+<a class="nav-page" href="../how-to-send-an-image-to-an-ai-model/">How to send an image to an AI model</a>
+<a class="nav-page" href="../how-to-charge-for-work-whose-cost-is-only-known-afterwards/">How to charge for work whose cost is only known afterwards</a>
+<a class="nav-cat" href="../category-problems-solutions/">Problems &amp; solutions</a>
+<a class="nav-page" href="../app-looks-fine-but-buttons-do-nothing/">An app that looks fine but its buttons do nothing</a>
+<a class="nav-page" href="../a-login-that-loops/">A login that loops between your app and the sign-in provider</a>
+<a class="nav-page" href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks behind a proxy: the redirect URI</a>
+<a class="nav-page" href="../stale-cache-after-a-deploy/">Why a deploy looks broken in one browser but fine in another</a>
+<a class="nav-page" href="../a-sign-in-that-lands-on-another-site/">A sign-in that lands on another site</a>
+<a class="nav-page" href="../fetching-an-api-from-your-page/">Why a page can&#x27;t read another site&#x27;s API, and how to serve it from your own</a>
+<a class="nav-page" href="../a-signed-in-user-with-no-account-on-another-region/">A signed-in user with no account on another region</a>
+<a class="nav-page" href="../a-page-that-scrolls-sideways-on-a-phone/">A page that scrolls sideways on a phone</a>
+<a class="nav-page" href="../why-a-deployed-app-is-blank-inside-an-iframe/">Why a deployed app is blank inside an iframe</a>
+<a class="nav-page" href="../a-product-demo-that-pretends-to-be-live/">A product demo that pretends to be live</a>
+<a class="nav-cat" href="../category-other-sources/">Other sources</a>
+<a class="nav-page" href="../cloudish-podcast/">The Cloudish podcast</a>
+<a class="nav-page" href="../cloudish-podcast-episode-1/">Cloudish podcast — episode 1 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-2/">Cloudish podcast — episode 2 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-3/">Cloudish podcast — episode 3 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud/">What&#x27;s in a Cloud</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-1/">What&#x27;s in a Cloud — episode 1 transcript</a>
+</nav></aside>
+  <main class="content"><!-- NAV:START -->
+
+<p class="breadcrumb"><a href="../">Home</a> › <a
+href="../category-security-and-data/">Security and data</a> · Tags: <a
+href="../tag-auth/">auth</a>, <a href="../tag-security/">security</a>, <a
+href="../tag-hosting/">hosting</a></p>
+<!-- NAV:END -->
+
+<h1 id="restricting-an-ai-app-to-your-team">Restricting an AI app to
+your team</h1>
+<p><strong>Signing in tells your app who someone is; it does not tell
+your app they belong on your team, so a private app has to check the
+identity's verified email address (or an explicit allowlist) on the
+server before it answers.</strong> An unguessable URL is not a password,
+and a login page from a big provider lets anyone with an account of
+their own walk in.</p>
+<h2 id="sign-in-is-not-authorization">Sign-in is not authorization</h2>
+<p>An <a
+href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID
+Connect</a> (OIDC) provider confirms an identity. It does not know which
+identities your app should accept. Cloudish's own guidance to app
+builders says it plainly: "Authenticating the visitor is not the same as
+authorizing them: any Cloudish user can complete this flow, so an admin
+panel still needs its own allowlist of
+<code>email</code>/<code>sub</code> claims and must reject everyone
+else" (<a href="https://cloudish.ai/skill.md">Cloudish skill.md</a>,
+checked 2026-11-28). The same holds for Google, GitHub or any other
+sign-in provider.</p>
+<p>So the check has to live in your app: after sign-in, compare the
+identity the provider hands you with the people you mean to let in, and
+refuse the rest. Two ways:</p>
+<ul>
+<li><strong>An explicit allowlist</strong> of email addresses or
+provider subject ids. Best for a small team or a single admin
+panel.</li>
+<li><strong>An email-domain check</strong> — for example, only addresses
+ending in <code>@your-company.com</code>. Good when the team changes
+often, but it trusts the provider to have verified the address and your
+company to control that domain.</li>
+</ul>
+<h2 id="what-the-provider-hands-you">What the provider hands you</h2>
+<p>An OIDC sign-in returns an <code>id_token</code>, a signed <a
+href="../glossary/#token">token</a> whose claims include the person's
+identity. Two of the standard claims matter here (<a
+href="https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims">OpenID
+Connect Core 1.0, Standard Claims</a>, checked 2026-11-28):</p>
+<ul>
+<li><code>email</code> — the "End-User's preferred e-mail address". The
+specification tells the relying party it "MUST NOT rely upon this value
+being unique", so do not use it as a database key.</li>
+<li><code>email_verified</code> — "True if the End-User's e-mail address
+has been verified; otherwise false." Only accept an address when this is
+true; otherwise anyone could sign up as
+<code>someone@your-company.com</code> without controlling that
+mailbox.</li>
+</ul>
+<p>Verify the token's signature in your app before reading either claim.
+A reverse proxy or hosting platform in front of you may add headers, but
+Cloudish states that its platform "adds no trusted headers to the
+request ... verify the <code>id_token</code> in your app" (<a
+href="https://cloudish.ai/skill.md">Cloudish skill.md</a>, checked
+2026-11-28). Treat an incoming <code>X-User-Email</code>-style header as
+a value a client can set unless your own proxy stripped and set it.</p>
+<h2 id="the-flow-without-a-client-secret">The flow, without a client
+secret</h2>
+<p>A web app is a <em>public client</em>: anyone can read its code, so
+it cannot keep a client secret. The Authorization Code flow with PKCE
+(Proof Key for Code Exchange) is the flow built for exactly that case
+(<a href="https://www.rfc-editor.org/rfc/rfc7636">RFC 7636</a>, checked
+2026-11-28). Cloudish's provider, for example, offers "a standard
+discovery document, Authorization Code + PKCE, no client secret to
+manage" (<a href="https://cloudish.ai/skill.md">Cloudish skill.md</a>,
+checked 2026-11-28).</p>
+<p>The shape is the same with any OIDC provider:</p>
+<ol type="1">
+<li>A signed-out visitor is sent to the provider's authorize endpoint
+with your client id, a <code>redirect_uri</code> back to your app, a
+random <code>state</code>, and the S256 challenge of a random PKCE
+verifier.</li>
+<li>The provider signs the person in and sends the browser back to
+<code>redirect_uri</code> with a one-time <code>code</code> (and your
+<code>state</code>).</li>
+<li>Your server exchanges the code plus the verifier for an
+<code>id_token</code>, checks its signature, issuer, audience, expiry
+and nonce, then reads <code>email</code> /
+<code>email_verified</code>.</li>
+<li>If the address is allowed, your server starts its own session — for
+example a signed cookie — and only then serves the private pages.</li>
+</ol>
+<p>Keep <code>state</code> and the PKCE verifier in a short-lived,
+signed, <code>HttpOnly</code> cookie scoped to the callback path; that
+ties the callback to the browser that started it. Build
+<code>redirect_uri</code> from the host the request came in on, or from
+one configured public address, and register that exact string with the
+provider — small differences count. See <a
+href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks
+behind a proxy</a>.</p>
+<h2 id="machines-need-their-own-keys">Machines need their own keys</h2>
+<p>An agent, a script or a CI job cannot sign in through a browser. Give
+each one an API key instead of sharing one secret:</p>
+<ul>
+<li>A signed-in person creates a key in an admin page; the server shows
+the key once.</li>
+<li>The server stores only a hash of each key, plus who it belongs to
+and when it was last used, so a copy of the data file does not hand out
+access.</li>
+<li>Every request carries the key in a header (or a query parameter for
+clients that cannot set headers), and the server checks it before doing
+any work.</li>
+<li>Keys can be revoked one at a time, and a revoked key fails on the
+next request.</li>
+</ul>
+<p>Never put a shared key in a web page: anyone who opens the page can
+read it, and it works for everyone. See <a
+href="../fetching-an-api-from-your-page/">Fetching an API from your
+page</a> and <a href="../security-for-ai-apps/">Security for AI apps and
+agents</a>.</p>
+<h2 id="signing-out">Signing out</h2>
+<p>Ending your app's session only ends <em>your app's</em> session. If
+the provider keeps its own session, the next visit can sign the same
+person straight back in. Cloudish's docs make the same point and suggest
+sending the browser to the provider's own logout page afterwards (<a
+href="https://cloudish.ai/skill.md">Cloudish skill.md</a>, checked
+2026-11-28). Do that when "Sign out" should mean "sign out of
+everything".</p>
+<h2 id="a-deployed-example">A deployed example</h2>
+<p>A proxy deployed for one company's team does this:</p>
+<ul>
+<li>the dashboard and the key-management page sit behind Cloudish's OIDC
+provider, with an allowlist that requires a verified
+<code>@hal9.ai</code> address;</li>
+<li>the proxy's data routes answer <code>401</code> without an API key
+created in that key-management page;</li>
+<li><code>/health</code> and the Markdown guides stay public, so a
+monitor and an LLM can read them without an account.</li>
+</ul>
+<p>Cloudish is made by Hal9, which started this wiki; other OIDC
+providers and hosting platforms can play the same role.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="../security-for-ai-apps/">Security for AI apps and
+agents</a></li>
+<li><a href="../fetching-an-api-from-your-page/">Fetching an API from
+your page</a></li>
+<li><a href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that
+breaks behind a proxy: the redirect URI</a></li>
+<li><a href="../previewing-a-signed-in-page-on-localhost/">Previewing a
+signed-in page on localhost</a></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<!-- SEEALSO:START -->
+
+<p>Glossary terms used on this page: <a
+href="../glossary/#agent">Agent</a>, <a href="../glossary/#api">API</a>,
+<a href="../glossary/#api-key">API key</a>, <a
+href="../glossary/#host">Host</a>, <a href="../glossary/#llm">LLM</a>, <a
+href="../glossary/#provider">Provider</a>, <a
+href="../glossary/#secret">Secret</a>, <a
+href="../glossary/#token">Token</a>.</p>
+<!-- SEEALSO:END -->
+
+<h2 id="sources">Sources</h2>
+<p>All checked on 2026-11-28.</p>
+<ul>
+<li>Cloudish, <a href="https://cloudish.ai/skill.md">skill.md</a> — the
+OIDC section, the "authenticating is not authorizing" warning and the
+logout note.</li>
+<li>OpenID Foundation, <a
+href="https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims">OpenID
+Connect Core 1.0, Standard Claims</a> — the <code>email</code> and
+<code>email_verified</code> definitions.</li>
+<li>IETF, <a href="https://www.rfc-editor.org/rfc/rfc7636">RFC 7636 —
+Proof Key for Code Exchange by OAuth Public Clients</a> — PKCE for
+public clients.</li>
+</ul>
+<hr />
+<p>First version written with AI assistance and checked against the <a
+href="#sources">sources</a> on 2026-11-28. Found a mistake? <a
+href="../contributing/">Fix it or open an issue</a>. Text licensed under
+<a href="LICENSE">CC BY 4.0</a>.</p>
+</main>
+</div>
+</body>
+</html>
