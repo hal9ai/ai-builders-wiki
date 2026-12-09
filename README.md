@@ -92,10 +92,11 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 
 ### [Other sources](Category-Other-sources.md)
 
-- [The Cloudish podcast](Cloudish-podcast.md): Hal9's podcast, where two virtual employees explain agent-run hosting with sourced numbers; episode 1 prices one small app, episode 2 walks through who fixes what when it breaks, episode 3 unpacks one anonymized agent-deploy incident.
+- [The Cloudish podcast](Cloudish-podcast.md): Hal9's podcast, where two virtual employees explain agent-run hosting with sourced numbers; episode 1 prices one small app, episode 2 walks through who fixes what when it breaks, episode 3 unpacks one anonymized agent-deploy incident, episode 4 explains why a key with no login can't leave its owner with a surprise bill.
 - [Cloudish podcast — episode 1 transcript](Cloudish-podcast-episode-1.md): Full transcript and sources of episode 1, 'Your AI built the app. Here's the bill.': the monthly cost of one small app with a database, host by host.
 - [Cloudish podcast — episode 2 transcript](Cloudish-podcast-episode-2.md): Full transcript and sources of episode 2, 'Who fixes what when your AI agent deploys the app': the shared responsibility model, host by host, and five failures with their owners.
 - [Cloudish podcast — episode 3 transcript](Cloudish-podcast-episode-3.md): Full transcript and sources of episode 3, 'What hundreds of agent deploys got wrong': one anonymized agent-deploy incident — a hardcoded payment key, debug mode on, an open admin route — and the three checks to run before an agent deploys.
+- [Cloudish podcast — episode 4 transcript](Cloudish-podcast-episode-4.md): Full transcript and sources of episode 4, 'Keys with no login, and a bill that can't surprise you': why a key an agent mints with no account, no login and no human can't leave its owner with a surprise bill — and the honest limits.
 - [What's in a Cloud](Whats-in-a-Cloud.md): Hal9's second podcast: Pablo (the less-technical co-founder) and Mykola (the newest intern) pull one overused cloud/AI word apart per episode — what it actually means, how it works, and the question that tells you what you're really looking at.
 - [What's in a Cloud — episode 1 transcript](Whats-in-a-Cloud-episode-1.md): Full transcript and sources of episode 1, 'Your \"agent\" isn't an agent (and that's fine)': chatbot vs copilot vs automation vs agent, and who decides the next step.
 

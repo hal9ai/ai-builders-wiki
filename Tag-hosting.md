@@ -18,6 +18,7 @@
 - [Where an AI app's terms of service and privacy policy should live](Legal-pages-for-an-AI-app.md) (Security and data)
 - [Why a page can't read another site's API, and how to serve it from your own](Fetching-an-API-from-your-page.md) (Problems & solutions)
 - [A signed-in user with no account on another region](A-signed-in-user-with-no-account-on-another-region.md) (Problems & solutions)
+- [Cloudish podcast — episode 4 transcript](Cloudish-podcast-episode-4.md) (Other sources)
 - [How to point a domain at your app, with one record for every subdomain](Pointing-a-domain-at-your-app.md) (How-to)
 - [How to tell whether a deploy actually worked](Checking-whether-a-deploy-worked.md) (How-to)
 - [Restricting an AI app to your team](Restricting-an-AI-app-to-your-team.md) (Security and data)
