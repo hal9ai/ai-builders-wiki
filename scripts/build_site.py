@@ -25,6 +25,8 @@ SITE = ROOT / "site"
 OUT = ROOT / "_site"
 HOME = "README.md"
 WIKI_TITLE = "AI Builders Wiki"
+SITE_URL = "https://aibuilderswiki.com"
+INDEXNOW_KEY = "351b32fabd5cff0a1899180333cea5f7"
 
 
 def pandoc(md: str) -> str:
@@ -164,6 +166,29 @@ def main():
         (OUT / out).parent.mkdir(parents=True, exist_ok=True)
         (OUT / out).write_text(page, encoding="utf-8")
         n += 1
+
+    # sitemap.xml and robots.txt at the site root, regenerated on every build so
+    # they never drift from the pages actually deployed.
+    locs = []
+    for out_path, md_name in sorted(routes.items()):
+        slug = page_slug(md_name)
+        loc = SITE_URL + "/" if not slug else f"{SITE_URL}/{slug}/"
+        locs.append(f"  <url><loc>{html.escape(loc)}</loc></url>")
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(locs)
+        + "\n</urlset>\n"
+    )
+    (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    (OUT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    # IndexNow key file, hosted at the root as <key>.txt so engines can verify
+    # URL pings against it.
+    (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
+
     print(f"{n} pages in {OUT}")
 
 
