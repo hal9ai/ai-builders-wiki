@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to measure how long a sleeping app takes to wake · AI Builders Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><a href="../">AI Builders Wiki</a></div>
+<nav class="sidenav">
+<div class="nav-top"><a href="../">Home</a><a href="../glossary/">Glossary</a><a href="../tags/">Tags</a></div>
+<a class="nav-cat" href="../category-foundations/">Foundations</a>
+<a class="nav-page" href="../glossary/">Glossary: the basic words</a>
+<a class="nav-page" href="../generative-ai/">What generative AI is, and why people build with it</a>
+<a class="nav-page" href="../ways-to-use-ai/">Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs</a>
+<a class="nav-page" href="../cloud-for-ai-apps/">The cloud, for AI apps</a>
+<a class="nav-page" href="../how-paid-api-calls-work/">How paid API calls work</a>
+<a class="nav-cat" href="../category-agents/">Agents</a>
+<a class="nav-page" href="../ai-agent/">What an AI agent is</a>
+<a class="nav-page" href="../multi-agent-systems/">Multi-agent systems: do AI agents work with each other?</a>
+<a class="nav-page" href="../agent-protocols-mcp-and-a2a/">Agent protocols: MCP and A2A</a>
+<a class="nav-page" href="../how-an-agent-finds-a-tool/">How an agent finds a tool you wrote</a>
+<a class="nav-cat" href="../category-models-and-providers/">Models and providers</a>
+<a class="nav-page" href="../ai-providers-and-models/">AI providers and models: who makes what, and how to choose</a>
+<a class="nav-page" href="../model-names-and-versions/">Model names and versions</a>
+<a class="nav-page" href="../using-claude-code-with-another-model-provider/">Running Claude Code against another model provider</a>
+<a class="nav-cat" href="../category-security-and-data/">Security and data</a>
+<a class="nav-page" href="../security-for-ai-apps/">Security for AI apps and agents</a>
+<a class="nav-page" href="../data-protection/">Data protection when you use AI</a>
+<a class="nav-page" href="../data-protection-by-vendor/">Data protection by vendor</a>
+<a class="nav-page" href="../legal-pages-for-an-ai-app/">Where an AI app&#x27;s terms of service and privacy policy should live</a>
+<a class="nav-page" href="../restricting-an-ai-app-to-your-team/">Restricting an AI app to your team</a>
+<a class="nav-page" href="../how-to-see-which-api-key-used-what/">How to see which API key used what</a>
+<a class="nav-cat" href="../category-how-to/">How-to</a>
+<a class="nav-page" href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a typical workflow</a>
+<a class="nav-page" href="../checking-an-ai-built-web-app/">How to check a web app an AI built</a>
+<a class="nav-page" href="../container-image-size/">How to shrink a container image</a>
+<a class="nav-page" href="../how-to-tell-whether-a-page-overflows/">How to tell whether a page overflows the screen</a>
+<a class="nav-page" href="../querying-a-web-crawl-from-a-small-app/">Querying a web crawl from a small app</a>
+<a class="nav-page" href="../where-your-keys-come-from/">Where your keys come from: attribution for AI apps</a>
+<a class="nav-page" href="../pointing-a-domain-at-your-app/">How to point a domain at your app, with one record for every subdomain</a>
+<a class="nav-page" href="../checking-whether-a-deploy-worked/">How to tell whether a deploy actually worked</a>
+<a class="nav-page" href="../serve-one-domain-from-more-than-one-datacenter/">Serve one custom domain from more than one datacenter</a>
+<a class="nav-page" href="../deploy-on-every-push/">How to deploy your app on every push</a>
+<a class="nav-page" href="../persistent-storage-for-many-ai-sandboxes/">Persistent storage for many AI sandboxes</a>
+<a class="nav-page" href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What DNS records GitHub Pages needs for a custom domain</a>
+<a class="nav-page" href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built app keeps its data</a>
+<a class="nav-page" href="../previewing-a-signed-in-page-on-localhost/">Previewing a signed-in page on localhost</a>
+<a class="nav-page" href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to run an app that keeps its own SQLite database</a>
+<a class="nav-page" href="../keeping-an-ai-reply-running-when-the-browser-refreshes/">How to keep an AI reply running when the browser refreshes</a>
+<a class="nav-page" href="../serving-a-single-page-app-from-one-container/">How to serve a single-page app from one container</a>
+<a class="nav-page" href="../carry-a-prompt-through-sign-in/">How to carry a prompt through sign-in into the first chat</a>
+<a class="nav-page" href="../serving-a-web-app-and-api-from-one-node-process/">How to serve a web app and its API from one Node process</a>
+<a class="nav-page" href="../how-to-geocode-a-place/">How to geocode a place</a>
+<a class="nav-page" href="../how-to-send-an-image-to-an-ai-model/">How to send an image to an AI model</a>
+<a class="nav-page" href="../how-to-charge-for-work-whose-cost-is-only-known-afterwards/">How to charge for work whose cost is only known afterwards</a>
+<a class="nav-page" href="../how-to-measure-how-long-a-sleeping-app-takes-to-wake/">How to measure how long a sleeping app takes to wake</a>
+<a class="nav-cat" href="../category-problems-solutions/">Problems &amp; solutions</a>
+<a class="nav-page" href="../app-looks-fine-but-buttons-do-nothing/">An app that looks fine but its buttons do nothing</a>
+<a class="nav-page" href="../a-login-that-loops/">A login that loops between your app and the sign-in provider</a>
+<a class="nav-page" href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks behind a proxy: the redirect URI</a>
+<a class="nav-page" href="../stale-cache-after-a-deploy/">Why a deploy looks broken in one browser but fine in another</a>
+<a class="nav-page" href="../a-sign-in-that-lands-on-another-site/">A sign-in that lands on another site</a>
+<a class="nav-page" href="../fetching-an-api-from-your-page/">Why a page can&#x27;t read another site&#x27;s API, and how to serve it from your own</a>
+<a class="nav-page" href="../a-signed-in-user-with-no-account-on-another-region/">A signed-in user with no account on another region</a>
+<a class="nav-page" href="../a-page-that-scrolls-sideways-on-a-phone/">A page that scrolls sideways on a phone</a>
+<a class="nav-page" href="../why-a-deployed-app-is-blank-inside-an-iframe/">Why a deployed app is blank inside an iframe</a>
+<a class="nav-page" href="../a-product-demo-that-pretends-to-be-live/">A product demo that pretends to be live</a>
+<a class="nav-cat" href="../category-other-sources/">Other sources</a>
+<a class="nav-page" href="../cloudish-podcast/">The Cloudish podcast</a>
+<a class="nav-page" href="../cloudish-podcast-episode-1/">Cloudish podcast — episode 1 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-2/">Cloudish podcast — episode 2 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-3/">Cloudish podcast — episode 3 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-4/">Cloudish podcast — episode 4 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud/">What&#x27;s in a Cloud</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-1/">What&#x27;s in a Cloud — episode 1 transcript</a>
+</nav></aside>
+  <main class="content"><!-- NAV:START -->
+
+<p class="breadcrumb"><a href="../">Home</a> › <a
+href="../category-how-to/">How-to</a> · Tags: <a
+href="../tag-hosting/">hosting</a></p>
+<!-- NAV:END -->
+
+<h1 id="how-to-measure-how-long-a-sleeping-app-takes-to-wake">How to
+measure how long a sleeping app takes to wake</h1>
+<p><strong>Send one request to an app you have confirmed is asleep, on a
+brand-new connection, and time it to the first byte. Then send the same
+request while the app is awake and subtract.</strong> The difference is
+what waking costs. Repeat about 30 times and report the median and the
+90th percentile, not the average.</p>
+<p>Many <a href="../glossary/#host">hosts</a> stop an idle app's <a
+href="../glossary/#container">container</a> to save money and start it
+again on the next request. The person who sends that request waits for
+the wake, so it is worth knowing how long that takes. A single test
+request gives you a number but not a reliable one: network distance,
+caches and luck all get mixed in.</p>
+<h2 id="what-you-are-measuring">What you are measuring</h2>
+<p><strong>The wake is the extra time an asleep app takes to answer,
+compared with the same app awake.</strong> A wake request includes
+everything a normal request does (DNS lookup, TCP connect, TLS
+handshake, the app's response), plus starting the container and waiting
+until the app accepts connections. Measuring both and subtracting
+separates the wake from the network:</p>
+<ul>
+<li><strong>Wake:</strong> time to first byte of the first request after
+the app fell asleep.</li>
+<li><strong>Warm:</strong> the same request, sent right after, while the
+app is running.</li>
+<li><strong>Wake cost:</strong> wake − warm.</li>
+</ul>
+<p>There are two kinds of wake, and it is worth telling them apart. If
+the machine that starts the app already has its container image, the
+wake is only a start. If it does not, the machine must download (pull)
+the image first. In Kubernetes, which many hosts run on, an image with
+any tag other than <code>:latest</code> is by default pulled only if it
+is not already on the node (<a
+href="https://kubernetes.io/docs/concepts/containers/images/">Kubernetes,
+Images</a>, checked 2026-12-04). So "image already downloaded" is the
+fast case, and a pull is the slow one.</p>
+<h2 id="the-recipe">The recipe</h2>
+<p><strong>For each trial: confirm the app is asleep, send one timed
+request on a new connection, then send a few warm ones.</strong></p>
+<ol type="1">
+<li><p><strong>Deploy a tiny app</strong> that answers
+<code>GET /</code> with a fixed body. A tiny app measures the host, not
+your code's startup time. Your real app's startup comes on top.</p></li>
+<li><p><strong>Set the shortest sleep the host allows</strong>, so each
+trial takes a minute or two rather than half an hour.</p></li>
+<li><p><strong>Wait until the host says the app is asleep.</strong> Do
+not just wait a fixed time and hope. Use the host's status API or
+dashboard. If a request arrives a second too early, you measure a warm
+app.</p></li>
+<li><p><strong>Send one request on a fresh connection</strong> and
+record the timings. With <code>curl</code>, every run opens a new
+connection, and <code>-w</code> prints the phases.
+<code>time_namelookup</code>, <code>time_connect</code> and
+<code>time_appconnect</code> are the times until DNS, TCP and TLS
+finished, and <code>time_starttransfer</code> is the time until the
+first byte arrived (<a href="https://curl.se/docs/manpage.html">curl man
+page</a>, checked 2026-12-04):</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-o</span> /dev/null <span class="at">-H</span> <span class="st">&#39;Cache-Control: no-cache&#39;</span> <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-w</span> <span class="st">&#39;dns=%{time_namelookup} tcp=%{time_connect} tls=%{time_appconnect} ttfb=%{time_starttransfer} code=%{http_code}\n&#39;</span> <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  https://your-app.example.com/</span></code></pre></div></li>
+<li><p><strong>Check the answer.</strong> A 200 with the right body is a
+wake. A 502, a 503 or a timeout is a failed wake: record it, don't throw
+it away.</p></li>
+<li><p><strong>Send three more requests</strong> the same way. Their
+median is the warm baseline for this trial.</p></li>
+<li><p><strong>Note where the app woke and whether the image was
+pulled</strong>, if the host shows that (see below).</p></li>
+<li><p><strong>Repeat.</strong></p></li>
+</ol>
+<h2 id="what-distorts-the-number">What distorts the number</h2>
+<p><strong>Most bad wake numbers come from measuring something other
+than a wake.</strong> Watch for these:</p>
+<ul>
+<li><strong>A reused connection.</strong> A browser or a script that
+keeps connections open skips TCP and TLS, so its numbers aren't
+comparable to a real first visitor's. Open a new connection every
+time.</li>
+<li><strong>An app that wasn't asleep.</strong> Check the host's status
+before each trial rather than assuming.</li>
+<li><strong>Testing right after a deploy.</strong> The first wakes after
+a deploy may land on a machine that has never seen the image. That's a
+real case, but it shouldn't be mixed in unlabelled.</li>
+<li><strong>Comparing hosts at different times.</strong> If you compare
+two hosts or regions, run them side by side from the same machine, so
+that time of day and your own network affect both equally.</li>
+<li><strong>Too few trials.</strong> See the next section.</li>
+</ul>
+<h2 id="how-many-trials">How many trials</h2>
+<p><strong>30 trials per setup is the useful minimum. Three only tells
+you whether a difference exists.</strong></p>
+<ul>
+<li>With <strong>3 trials</strong>, the median is just the middle value,
+and the "90th percentile" is just the slowest trial. One unlucky wake
+decides it.</li>
+<li>With <strong>30</strong>, the 90th percentile is the 27th value, a
+real number you can publish. You also get a usable rate for rare events
+such as image pulls.</li>
+<li>A <strong>99th percentile</strong> needs well over 100 trials to
+mean anything.</li>
+</ul>
+<p>Report the median (p50) and p90, plus the slowest wake. An average
+hides the tail, and the slow wakes are the ones users notice.</p>
+<h2 id="reading-the-result">Reading the result</h2>
+<p><strong>Look at the spread, not only the median.</strong> Two useful
+patterns:</p>
+<ul>
+<li><strong>Times that come in steps.</strong> If wakes cluster at, say,
+0.9, 1.4 and 1.9 seconds with nothing in between, something checks
+whether the app is ready on a fixed interval. The wake can only end at a
+check. That interval is often the easiest thing to shorten.</li>
+<li><strong>A separate slow group.</strong> Wakes far slower than the
+rest usually had to pull the image. If the host shows events from the
+container platform, the pull is visible there: in Kubernetes, the node's
+kubelet records whether the image was already present or had to be
+pulled, and how long the pull took.</li>
+</ul>
+<p><strong>A long sleep can be slower than a short one.</strong> On a
+cluster whose nodes scale with demand, the node that held the image may
+be gone after a quiet period. Kubernetes also deletes unused images,
+starting with the least recently used, when a node's disk usage passes a
+set threshold. It can also be configured to delete images that have gone
+unused for a set time (<a
+href="https://kubernetes.io/docs/concepts/architecture/garbage-collection/">Kubernetes,
+Garbage collection</a>, checked 2026-12-04). If long sleeps matter to
+your users, include a few long-sleep trials.</p>
+<h2 id="example-two-datacenters-of-one-host">Example: two datacenters of
+one host</h2>
+<p>As a disclosed example, Cloudish (the host made by Hal9, which
+started this wiki) lets an app sleep after a set number of minutes
+without requests. The setting is <code>sleepAfterMinutes</code>, with a
+default of 15 (<a
+href="https://cloudish.ai/api/openapi.json?ref=cc-wiki">Cloudish
+OpenAPI</a>, checked 2026-12-04). Its guide says "the next request wakes
+it in seconds" (<a
+href="https://cloudish.ai/skill.md?ref=cc-wiki">Cloudish skill.md</a>,
+checked 2026-12-04).</p>
+<p>A test on 2026-11-30 ran the recipe above in two of its datacenters
+at the same time. One is a managed cloud Kubernetes cluster whose nodes
+scale with demand. The other is a fixed set of bare-metal servers. The
+app was a one-file Node.js server in a 61 MB image, with a one-minute
+sleep and 30 trials per datacenter:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Fixed bare metal</th>
+<th>Managed, autoscaling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wake, median</td>
+<td>1.35 s</td>
+<td>1.47 s</td>
+</tr>
+<tr>
+<td>Wake, p90</td>
+<td>1.41 s</td>
+<td>1.93 s</td>
+</tr>
+<tr>
+<td>Wake, slowest</td>
+<td>2.36 s</td>
+<td>2.00 s</td>
+</tr>
+<tr>
+<td>Warm request, median</td>
+<td>0.29 s</td>
+<td>0.31 s</td>
+</tr>
+<tr>
+<td>Wakes under 1 s</td>
+<td>11 of 30</td>
+<td>0 of 30</td>
+</tr>
+<tr>
+<td>Image pulls</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>What the test showed about the method:</p>
+<ul>
+<li><strong>Three trials misled.</strong> A 3-trial pilot earlier that
+day put the bare-metal median at 0.87 s against 1.49 s, nearly twice as
+fast. Two of its three wakes happened to fall in the fast group, which
+turned out to be about a third of wakes.</li>
+<li><strong>The warm baseline mattered.</strong> Warm requests took
+about 0.3 s in both, so the network explained none of the
+difference.</li>
+<li><strong>The times came in steps</strong> about 0.5 s apart in both
+datacenters, which points to a fixed readiness-check interval rather
+than to either datacenter.</li>
+<li><strong>Pulls were rare but real.</strong> In 33 wakes on the
+autoscaling cluster (pilot included), one landed right after the deploy
+on a node without the image. That node pulled the image in 0.61 s, and
+the wake took 2.46 s.</li>
+<li><strong>One long sleep:</strong> an app on the bare-metal servers
+that had been asleep for 19 days still found its image on the node and
+answered in 1.44 s.</li>
+</ul>
+<h3 id="a-second-test-two-sandboxes-on-one-server">A second test: two
+sandboxes on one server</h3>
+<p>The bare-metal datacenter can run an app in one of two sandboxes,
+chosen per app. In Kubernetes, a pod picks its container runtime through
+a RuntimeClass, named in the pod spec's <code>runtimeClassName</code>
+(<a
+href="https://kubernetes.io/docs/concepts/containers/runtime-class/">Kubernetes,
+Runtime Class</a>, checked 2026-12-07). The two runtimes isolate an app
+differently:</p>
+<ul>
+<li><strong>gVisor</strong> is an application kernel that runs in user
+space: it intercepts the app's system calls itself, without virtualized
+hardware (<a href="https://gvisor.dev/docs/">gVisor docs</a>, checked
+2026-12-07).</li>
+<li><strong>Kata Containers</strong> runs containers inside lightweight
+virtual machines, each with its own kernel (<a
+href="https://katacontainers.io/">Kata Containers</a>, checked
+2026-12-07).</li>
+</ul>
+<p>On 2026-12-08 the same app was deployed twice to the same server,
+once per runtime, and the recipe ran on both side by side, 30 trials
+each:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>gVisor</th>
+<th>Kata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wake, median</td>
+<td>1.42 s</td>
+<td>1.86 s</td>
+</tr>
+<tr>
+<td>Wake, p90</td>
+<td>1.92 s</td>
+<td>2.37 s</td>
+</tr>
+<tr>
+<td>Wake, slowest</td>
+<td>2.37 s</td>
+<td>2.48 s</td>
+</tr>
+<tr>
+<td>Warm request, median</td>
+<td>0.30 s</td>
+<td>0.30 s</td>
+</tr>
+<tr>
+<td>Failed wakes</td>
+<td>1 of 30</td>
+<td>0 of 30</td>
+</tr>
+</tbody>
+</table>
+<p>What it showed:</p>
+<ul>
+<li><strong>The steps stayed, shifted by one.</strong> Kata's wakes fell
+in the same 0.5 s steps as gVisor's, one step later: 17 of Kata's 30
+wakes took 1.83–2.00 s, where 17 of gVisor's took 1.34–1.47 s. A runtime
+that takes longer to start costs a whole readiness-check interval once
+it misses a check.</li>
+<li><strong>The runtime only mattered for the wake.</strong> Warm
+requests took the same 0.30 s in both.</li>
+<li><strong>Failed wakes count.</strong> One gVisor wake got a 503 after
+8.3 s, while the next request succeeded. It stays in the results as a
+failure, not dropped.</li>
+</ul>
+<p>When you compare runtimes, keep everything else the same: same app,
+same server, same time window. Otherwise you can't tell the runtime's
+cost from the machine's.</p>
+<h3 id="putting-the-two-tests-together">Putting the two tests
+together</h3>
+<p><strong>Side by side, the three setups rank gVisor first, the
+unsandboxed managed cluster close behind, and Kata about half a second
+slower, but that ranking crosses two separate tests.</strong> The bare
+metal ran gVisor in both tests. In the first test, the managed cluster
+ran apps with the standard container runtime, without a sandbox.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Managed, standard runtime</th>
+<th>Bare metal, gVisor</th>
+<th>Bare metal, Kata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wake, median</td>
+<td>1.47 s (2026-11-30)</td>
+<td>1.35 s (2026-11-30), 1.42 s (2026-12-08)</td>
+<td>1.86 s (2026-12-08)</td>
+</tr>
+<tr>
+<td>Wake, p90</td>
+<td>1.93 s</td>
+<td>1.41 s, 1.92 s</td>
+<td>2.37 s</td>
+</tr>
+<tr>
+<td>Warm request, median</td>
+<td>0.31 s</td>
+<td>0.29 s, 0.30 s</td>
+<td>0.30 s</td>
+</tr>
+</tbody>
+</table>
+<p>gVisor ran in both tests, so it links them. Its median moved only
+0.07 s between the two, which suggests the tests are comparable. Its p90
+moved by half a second, though, because fewer of its wakes landed in the
+fast step the second time. So read the gap between Kata and the managed
+cluster (about 0.4 s) as an estimate. To measure it, run all three side
+by side in one test.</p>
+<p>In both tests, the host's project API returned the pod's Kubernetes
+events. That is how each trial was labelled with its node and with
+whether the image was present or pulled.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="../container-image-size/">How to shrink a container
+image</a></li>
+<li><a href="../checking-whether-a-deploy-worked/">How to tell whether a
+deploy actually worked</a></li>
+<li><a href="../cloud-for-ai-apps/">The cloud, for AI apps</a></li>
+<li><a href="../serve-one-domain-from-more-than-one-datacenter/">Serve
+one domain from more than one datacenter</a></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<!-- SEEALSO:START -->
+
+<p>Glossary terms used on this page: <a href="../glossary/#api">API</a>,
+<a href="../glossary/#cloud">Cloud</a>, <a
+href="../glossary/#container">Container</a>, <a
+href="../glossary/#deploy">Deploy</a>, <a
+href="../glossary/#host">Host</a>.</p>
+<!-- SEEALSO:END -->
+
+<h2 id="sources">Sources</h2>
+<p>Checked on 2026-12-04 unless marked otherwise.</p>
+<ul>
+<li>curl, <a href="https://curl.se/docs/manpage.html">man page</a>
+(<code>-w</code> / <code>--write-out</code> variables)</li>
+<li>Kubernetes, <a
+href="https://kubernetes.io/docs/concepts/containers/images/">Images</a>
+(image pull policy); <a
+href="https://kubernetes.io/docs/concepts/architecture/garbage-collection/">Garbage
+collection</a> (unused image cleanup); <a
+href="https://kubernetes.io/docs/concepts/containers/runtime-class/">Runtime
+Class</a> (choosing a container runtime per pod), checked
+2026-12-07</li>
+<li>gVisor, <a href="https://gvisor.dev/docs/">docs</a>, checked
+2026-12-07</li>
+<li>Kata Containers, <a href="https://katacontainers.io/">home page</a>,
+checked 2026-12-07</li>
+<li>Cloudish, <a
+href="https://cloudish.ai/skill.md?ref=cc-wiki">skill.md</a>; <a
+href="https://cloudish.ai/api/openapi.json?ref=cc-wiki">OpenAPI</a></li>
+<li>Wake measurements: a test on 2026-11-30 using Cloudish's public API,
+30 trials per datacenter plus a 3-trial pilot, from one client running
+both datacenters at once; and a test on 2026-12-08, 30 trials per
+runtime (gVisor, Kata) on one bare-metal server, both apps at once. The
+three-way table combines these two tests; no single test ran all
+three.</li>
+</ul>
+<hr />
+<p>First version written with AI assistance and checked against the <a
+href="#sources">sources</a> on 2026-12-04. Found a mistake? <a
+href="../contributing/">Fix it or open an issue</a>. Text licensed under
+<a href="LICENSE">CC BY 4.0</a>.</p>
+</main>
+</div>
+</body>
+</html>
