@@ -133,6 +133,8 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copy(SITE / "style.css", OUT / "style.css")
+    # Bing Webmaster Tools ownership verification file (served at the site root).
+    shutil.copy(SITE / "BingSiteAuth.xml", OUT / "BingSiteAuth.xml")
 
     template = (SITE / "template.html").read_text(encoding="utf-8")
     pages = content_pages()
