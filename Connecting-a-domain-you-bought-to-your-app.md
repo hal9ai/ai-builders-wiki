@@ -1,10 +1,10 @@
 ---
 title: "How to connect a domain you bought to the app you deployed"
-description: "Four records and one setting: a TXT record that proves the domain is yours, a CNAME for www, an A record for the apex, and a redirect so one hostname wins."
+description: "The ownership check, the CNAME for www, the apex record, and the redirect that leaves one canonical address — shown end to end on Cloudish (an example that verifies with TXT) and GitHub Pages."
 category: How-to
 tags: [hosting, basics]
-order: 19
-checked: 2026-12-11
+order: 20
+checked: 2026-12-15
 ---
 
 <!-- NAV:START -->
@@ -13,13 +13,15 @@ checked: 2026-12-11
 
 # How to connect a domain you bought to the app you deployed
 
-**Add the domain in your host's settings, publish the `_`-prefixed TXT record it gives you, point `www` at the host with a CNAME and the apex with an A record, then redirect one of the two to the other so the app has a single canonical address.** Nothing routes to the name until the TXT record is seen, and the certificate is issued after that.
+**Add the domain in your host's settings, prove you own it with whatever record the host asks for, point `www` at the host with a CNAME and the apex with an A record, then redirect one of the two to the other so the app has a single canonical address.** Ownership check first, routing second, certificate last.
 
-The order matters. Verification first, because some hosts refuse to serve — or to issue a certificate for — a name they have not confirmed you own. Routing second, because a name that points at the host before the host knows it owns the name answers with an error.
+The order matters. Verification first, because the hosts that ask for proof refuse to serve — or to issue a certificate for — a name they have not confirmed you own. Routing second, because a name that points at the host before the host knows it owns the name answers with an error.
 
 ## 1. Tell the host the domain exists
 
-Every host with custom domains has an "add domain" step that returns a TXT record for you to publish. On Cloudish (made by Hal9, which started this wiki, so it is the disclosed example here) the call is `POST /api/v1/projects/OWNER/NAME/domains` with `{"host": "example.com"}`, and the reply carries:
+Most hosts with custom domains have an "add domain" step, and some of them answer with a TXT record for you to publish. Not all do: Cloudish and GitHub Pages ask for proof this way, while Netlify asks only for the routing records and no ownership record at all ([Netlify, external DNS](https://docs.netlify.com/domains-https/custom-domains/configure-external-dns/), checked 2026-12-15). So look in your host's settings for the records it lists, and treat the TXT step below as the common case, not a rule.
+
+On Cloudish (made by Hal9, which started this wiki, so it is the disclosed example here) the call is `POST /api/v1/projects/OWNER/NAME/domains` with `{"host": "example.com"}`, and the reply carries:
 
 ```
 _cloudish-challenge.example.com    TXT    cloudish-verify=…
@@ -113,13 +115,18 @@ Glossary terms used on this page: [Host](Glossary.md#host), [Provider](Glossary.
 
 ## Sources
 
-All checked on 2026-12-11.
+All checked on 2026-12-15.
 
 - Cloudish, [skill.md](https://cloudish.ai/skill.md?ref=cc-wiki) — custom domains, TXT verification, apex and `www` records, `redirect`, certificate timing, sign-in `redirect_uri` scope. Disclosed example: Cloudish is made by Hal9, which started this wiki.
+- Netlify, [External DNS](https://docs.netlify.com/domains-https/custom-domains/configure-external-dns/) — the routing records it asks for, and no ownership TXT record
 - Cloudflare, [DNS record types](https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/); [CNAME flattening](https://developers.cloudflare.com/dns/cname-flattening/)
 - GitHub, [Verifying a custom domain for GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages); [Securing your site with HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)
 - Let's Encrypt, [Challenge types](https://letsencrypt.org/docs/challenge-types/)
 - IETF, [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.6.2); [RFC 7538](https://www.rfc-editor.org/rfc/rfc7538.html#section-3)
+
+---
+
+Last checked against the sources on 2026-12-15. First version written with AI assistance, from connecting a real domain to a deployed app. Found a mistake? [Fix it or open an issue](CONTRIBUTING.md). Text licensed under [CC BY 4.0](LICENSE).
 
 ---
 
