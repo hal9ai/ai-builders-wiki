@@ -6,7 +6,7 @@
 
 Tags describe what a page touches on, across categories. They are added as pages are written, so the list will change.
 
-- [agents](Tag-agents.md) (9)
+- [agents](Tag-agents.md) (10)
 - [analytics](Tag-analytics.md) (2)
 - [audio](Tag-audio.md) (7)
 - [auth](Tag-auth.md) (7)
@@ -15,7 +15,7 @@ Tags describe what a page touches on, across categories. They are added as pages
 - [costs](Tag-costs.md) (11)
 - [data](Tag-data.md) (1)
 - [demos](Tag-demos.md) (1)
-- [hosting](Tag-hosting.md) (29)
+- [hosting](Tag-hosting.md) (30)
 - [maps](Tag-maps.md) (1)
 - [mcp](Tag-mcp.md) (2)
 - [models](Tag-models.md) (4)
