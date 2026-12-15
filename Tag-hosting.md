@@ -34,3 +34,4 @@
 - [How to serve a single-page app from one container](Serving-a-single-page-app-from-one-container.md) (How-to)
 - [How to serve a web app and its API from one Node process](Serving-a-web-app-and-API-from-one-Node-process.md) (How-to)
 - [How to measure how long a sleeping app takes to wake](How-to-measure-how-long-a-sleeping-app-takes-to-wake.md) (How-to)
+- [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md) (How-to)

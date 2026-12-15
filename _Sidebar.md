@@ -58,6 +58,7 @@
 - [How to send an image to an AI model](How-to-send-an-image-to-an-AI-model.md)
 - [How to charge for work whose cost is only known afterwards](How-to-charge-for-work-whose-cost-is-only-known-afterwards.md)
 - [How to measure how long a sleeping app takes to wake](How-to-measure-how-long-a-sleeping-app-takes-to-wake.md)
+- [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md)
 
 **[Problems & solutions](Category-Problems-solutions.md)**
 

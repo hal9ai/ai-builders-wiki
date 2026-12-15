@@ -13,3 +13,4 @@
 - [A page that scrolls sideways on a phone](A-page-that-scrolls-sideways-on-a-phone.md) (Problems & solutions)
 - [What DNS records GitHub Pages needs for a custom domain](What-DNS-records-GitHub-Pages-needs-for-a-custom-domain.md) (How-to)
 - [How to keep an AI reply running when the browser refreshes](Keeping-an-AI-reply-running-when-the-browser-refreshes.md) (How-to)
+- [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md) (How-to)
