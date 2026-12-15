@@ -27,7 +27,7 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 - [What generative AI is, and why people build with it](Generative-AI.md): What the models do, what developers and founders use them for, where they fail, and how the bill works.
 - [Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs](Ways-to-use-AI.md): The surfaces through which people and programs use models, and what each one is for.
 - [The cloud, for AI apps](Cloud-for-AI-apps.md): Three different jobs: hosting your app, calling a model, running a model on GPUs. And serverless vs containers vs VMs.
-- [How paid API calls work](How-paid-API-calls-work.md): A paid API names its price before the work with HTTP 402, the caller accepts under a cap, one settlement charges the ledger, and a receipt lets the app check it was paid.
+- [How paid API calls work](How-paid-API-calls-work.md): A paid API names its price before the work, the caller accepts under a cap, the ledger settles once, and a signed receipt lets the worker check it was paid.
 
 ### [Agents](Category-Agents.md)
 
@@ -35,6 +35,7 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 - [Multi-agent systems: do AI agents work with each other?](Multi-agent-systems.md): Manager and helpers, handoffs, cross-organization agents, frameworks, and what the evidence says works.
 - [Agent protocols: MCP and A2A](Agent-protocols-MCP-and-A2A.md): What the Model Context Protocol and the Agent2Agent protocol are, how they differ, and their status as of October 2026.
 - [How an agent finds a tool you wrote](How-an-agent-finds-a-tool.md): An agent finds a tool through a skill file it reads — a folder with a SKILL.md whose name and one-line description it sees first and whose body it opens only when the job matches — so write the description for the match.
+- [Where an app built inside an AI assistant is hosted](Where-an-app-built-inside-an-assistant-is-hosted.md): An app built in ChatGPT, Kimi Build or a similar assistant runs on that vendor's host under a name it controls, and a custom domain usually points at that host rather than moving the app — so leaving means an export that drops what the platform provided.
 
 ### [Models and providers](Category-Models-and-providers.md)
 
@@ -48,6 +49,8 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 - [Data protection when you use AI](Data-protection.md): The five questions to ask any AI vendor, consumer vs business terms, and what to do in your own app.
 - [Data protection by vendor](Data-protection-by-vendor.md): Training defaults, opt-outs, retention, zero data retention and data location for each major AI vendor, every cell sourced.
 - [Where an AI app's terms of service and privacy policy should live](Legal-pages-for-an-AI-app.md): One canonical copy of each legal document, rendered as it is served: HTML for people and search, Markdown for agents, a last-known-good copy for outages.
+- [Restricting an AI app to your team](Restricting-an-AI-app-to-your-team.md): A sign-in page proves who someone is, not that they belong on your team. Put sign-in in front of the app, check the verified email domain (or an explicit allowlist) on the server, and give machine callers their own keys.
+- [How to see which API key used what](How-to-see-which-API-key-used-what.md): Record every call against the key that made it — the key's id, the UTC day, requests, tokens and estimated cost — and total those records per key behind the same sign-in that manages the keys.
 
 ### [How-to](Category-How-to.md)
 
@@ -69,6 +72,11 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 - [How to keep an AI reply running when the browser refreshes](Keeping-an-AI-reply-running-when-the-browser-refreshes.md): Make the server own the turn, buffer its events and let a reloaded page reattach — instead of tying the model call to one HTTP response.
 - [How to serve a single-page app from one container](Serving-a-single-page-app-from-one-container.md): One HTML file plus its assets in an nginx image, with no build step: hash routes need no rewrite rule, path routes need one, and the build context must not carry your secrets.
 - [How to carry a prompt through sign-in into the first chat](Carry-a-prompt-through-sign-in.md): Save the text a visitor typed before the sign-in redirect, read it back once when the app restarts, and use it as the first message: what survives the redirect, and how to keep the handoff safe.
+- [How to serve a web app and its API from one Node process](Serving-a-web-app-and-API-from-one-Node-process.md): Node's standard library can serve the page, answer JSON routes and open a SQLite database, with no framework and no npm install: the shape to copy and the limits that come with it.
+- [How to geocode a place](How-to-geocode-a-place.md): Turn a place name into a map pin: identify your app, stay within one request a second, cache the coordinates, and show OpenStreetMap attribution — or self-host when the public service is not the right tool.
+- [How to send an image to an AI model](How-to-send-an-image-to-an-AI-model.md): An image travels as a content block beside the text — bytes as a base64 data URL or a link to the file — and it is billed in tokens, so a proxy that flattens that block, or counts base64 as text, breaks it.
+- [How to charge for work whose cost is only known afterwards](How-to-charge-for-work-whose-cost-is-only-known-afterwards.md): Hold the maximum a call may cost, do the work, capture the real amount and release the rest — the pattern for work priced by what it produces.
+- [How to measure how long a sleeping app takes to wake](How-to-measure-how-long-a-sleeping-app-takes-to-wake.md): Time one request to an app you know is asleep, on a fresh connection; subtract the same request to the awake app; repeat about 30 times and report the median and p90. What distorts the number, how to read the result, and an example comparing two sandbox runtimes.
 
 ### [Problems & solutions](Category-Problems-solutions.md)
 
@@ -85,14 +93,17 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 
 ### [Other sources](Category-Other-sources.md)
 
-- [The Cloudish podcast](Cloudish-podcast.md): Hal9's podcast, where two virtual employees explain agent-run hosting with sourced numbers; episode 1 prices one small app, episode 2 walks through who fixes what when it breaks, episode 3 unpacks one anonymized agent-deploy incident.
+- [The Cloudish podcast](Cloudish-podcast.md): Hal9's podcast, where two virtual employees explain agent-run hosting with sourced numbers; episode 1 prices one small app, episode 2 walks through who fixes what when it breaks, episode 3 unpacks one anonymized agent-deploy incident, episode 4 explains why a key with no login can't leave its owner with a surprise bill.
 - [Cloudish podcast — episode 1 transcript](Cloudish-podcast-episode-1.md): Full transcript and sources of episode 1, 'Your AI built the app. Here's the bill.': the monthly cost of one small app with a database, host by host.
 - [Cloudish podcast — episode 2 transcript](Cloudish-podcast-episode-2.md): Full transcript and sources of episode 2, 'Who fixes what when your AI agent deploys the app': the shared responsibility model, host by host, and five failures with their owners.
 - [Cloudish podcast — episode 3 transcript](Cloudish-podcast-episode-3.md): Full transcript and sources of episode 3, 'What hundreds of agent deploys got wrong': one anonymized agent-deploy incident — a hardcoded payment key, debug mode on, an open admin route — and the three checks to run before an agent deploys.
+- [Cloudish podcast — episode 4 transcript](Cloudish-podcast-episode-4.md): Full transcript and sources of episode 4, 'Keys with no login, and a bill that can't surprise you': why a key an agent mints with no account, no login and no human can't leave its owner with a surprise bill — and the honest limits.
+- [What's in a Cloud](Whats-in-a-Cloud.md): Hal9's second podcast: Pablo (the less-technical co-founder) and Mykola (the newest intern) pull one overused cloud/AI word apart per episode — what it actually means, how it works, and the question that tells you what you're really looking at.
+- [What's in a Cloud — episode 1 transcript](Whats-in-a-Cloud-episode-1.md): Full transcript and sources of episode 1, 'Your \"agent\" isn't an agent (and that's fine)': chatbot vs copilot vs automation vs agent, and who decides the next step.
 
 ### Tags
 
-[agents](Tag-agents.md) · [analytics](Tag-analytics.md) · [audio](Tag-audio.md) · [auth](Tag-auth.md) · [basics](Tag-basics.md) · [coding-agents](Tag-coding-agents.md) · [costs](Tag-costs.md) · [data](Tag-data.md) · [demos](Tag-demos.md) · [hosting](Tag-hosting.md) · [mcp](Tag-mcp.md) · [models](Tag-models.md) · [privacy](Tag-privacy.md) · [product](Tag-product.md) · [providers](Tag-providers.md) · [secrets](Tag-secrets.md) · [security](Tag-security.md) · [skills](Tag-skills.md) · [storage](Tag-storage.md)
+[agents](Tag-agents.md) · [analytics](Tag-analytics.md) · [audio](Tag-audio.md) · [auth](Tag-auth.md) · [basics](Tag-basics.md) · [coding-agents](Tag-coding-agents.md) · [costs](Tag-costs.md) · [data](Tag-data.md) · [demos](Tag-demos.md) · [hosting](Tag-hosting.md) · [maps](Tag-maps.md) · [mcp](Tag-mcp.md) · [models](Tag-models.md) · [privacy](Tag-privacy.md) · [product](Tag-product.md) · [providers](Tag-providers.md) · [secrets](Tag-secrets.md) · [security](Tag-security.md) · [skills](Tag-skills.md) · [storage](Tag-storage.md) · [vision](Tag-vision.md)
 
 <!-- INDEX:END -->
 

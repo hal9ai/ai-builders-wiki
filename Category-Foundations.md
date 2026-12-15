@@ -10,7 +10,7 @@
 - [What generative AI is, and why people build with it](Generative-AI.md): What the models do, what developers and founders use them for, where they fail, and how the bill works.
 - [Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs](Ways-to-use-AI.md): The surfaces through which people and programs use models, and what each one is for.
 - [The cloud, for AI apps](Cloud-for-AI-apps.md): Three different jobs: hosting your app, calling a model, running a model on GPUs. And serverless vs containers vs VMs.
-- [How paid API calls work](How-paid-API-calls-work.md): A paid API names its price before the work with HTTP 402, the caller accepts under a cap, one settlement charges the ledger, and a receipt lets the app check it was paid.
+- [How paid API calls work](How-paid-API-calls-work.md): A paid API names its price before the work, the caller accepts under a cap, the ledger settles once, and a signed receipt lets the worker check it was paid.
 
 ---
 

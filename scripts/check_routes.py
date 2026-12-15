@@ -38,9 +38,16 @@ def main():
     files = sorted(p.relative_to(OUT) for p in OUT.rglob("*") if p.is_file())
     problems = []
 
+    # Root files that are not page routes: engines request some at an exact,
+    # mixed-case name (Bing Webmaster Tools' BingSiteAuth.xml), so they are
+    # exempt from the lowercase route rule.
+    EXEMPT = {"BingSiteAuth.xml"}
+
     seen = {}
     for rel in files:
         route = str(rel)
+        if route in EXEMPT:
+            continue
         if route != route.lower():
             problems.append(f"route is not lowercase: {route}")
         key = route.lower()

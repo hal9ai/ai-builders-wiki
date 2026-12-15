@@ -11,4 +11,7 @@
 - [How to shrink a container image](Container-image-size.md) (How-to)
 - [The cloud, for AI apps](Cloud-for-AI-apps.md) (Foundations)
 - [How paid API calls work](How-paid-API-calls-work.md) (Foundations)
+- [How to see which API key used what](How-to-see-which-API-key-used-what.md) (Security and data)
 - [Persistent storage for many AI sandboxes](Persistent-storage-for-many-AI-sandboxes.md) (How-to)
+- [How to send an image to an AI model](How-to-send-an-image-to-an-AI-model.md) (How-to)
+- [How to charge for work whose cost is only known afterwards](How-to-charge-for-work-whose-cost-is-only-known-afterwards.md) (How-to)

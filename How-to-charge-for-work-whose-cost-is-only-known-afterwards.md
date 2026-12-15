@@ -44,7 +44,7 @@ Decide what an unreported call does when the window passes — keep the ceiling 
 
 ## The app proves the call was paid
 
-When a gateway forwards paid calls to an app, the app checks a signed receipt before doing the work — a caller that can reach the app directly would otherwise skip the meter. Verify the signature and the claims that name the app, the method and path, the amount and the expiry, and reject a reused receipt id. Use the verified claims, not a header the caller controls, to identify the caller. The JWS check is on [How paid API calls work](How-paid-API-calls-work.md#the-app-at-the-end-checks-a-receipt).
+When a gateway forwards paid calls to an app, the app checks a signed receipt before doing the work — a caller that can reach the app directly would otherwise skip the meter. Verify the signature and the claims that name the app, the method and path, the amount and the expiry, and reject a reused receipt id. Use the verified claims, not a header the caller controls, to identify the caller. The receipt check is on [How paid API calls work](How-paid-API-calls-work.md#four-rules).
 
 The report needs its own credential — a [secret](Glossary.md#secret) shared by the gateway and the app, kept out of client code and out of the caller's reach.
 
