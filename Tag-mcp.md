@@ -6,3 +6,4 @@
 
 - [Security for AI apps and agents](Security-for-AI-apps.md) (Security and data)
 - [Agent protocols: MCP and A2A](Agent-protocols-MCP-and-A2A.md) (Agents)
+- [What's in a Cloud — episode 2 transcript](Whats-in-a-Cloud-episode-2.md) (Other sources)

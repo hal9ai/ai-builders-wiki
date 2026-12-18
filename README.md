@@ -101,6 +101,7 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 - [Cloudish podcast — episode 4 transcript](Cloudish-podcast-episode-4.md): Full transcript and sources of episode 4, 'Keys with no login, and a bill that can't surprise you': why a key an agent mints with no account, no login and no human can't leave its owner with a surprise bill — and the honest limits.
 - [What's in a Cloud](Whats-in-a-Cloud.md): Hal9's second podcast: Pablo (the less-technical co-founder) and Mykola (the newest intern) pull one overused cloud/AI word apart per episode — what it actually means, how it works, and the question that tells you what you're really looking at.
 - [What's in a Cloud — episode 1 transcript](Whats-in-a-Cloud-episode-1.md): Full transcript and sources of episode 1, 'Your \"agent\" isn't an agent (and that's fine)': chatbot vs copilot vs automation vs agent, and who decides the next step.
+- [What's in a Cloud — episode 2 transcript](Whats-in-a-Cloud-episode-2.md): Full transcript and sources of episode 2, 'MCP didn't fix tools. It fixed distribution.': what the Model Context Protocol actually standardizes, what it leaves outside, and which of your problems it solves.
 
 ### Tags
 

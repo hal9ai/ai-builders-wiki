@@ -82,3 +82,4 @@
 - [Cloudish podcast — episode 4 transcript](Cloudish-podcast-episode-4.md)
 - [What's in a Cloud](Whats-in-a-Cloud.md)
 - [What's in a Cloud — episode 1 transcript](Whats-in-a-Cloud-episode-1.md)
+- [What's in a Cloud — episode 2 transcript](Whats-in-a-Cloud-episode-2.md)

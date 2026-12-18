@@ -8,7 +8,7 @@ Tags describe what a page touches on, across categories. They are added as pages
 
 - [agents](Tag-agents.md) (10)
 - [analytics](Tag-analytics.md) (2)
-- [audio](Tag-audio.md) (7)
+- [audio](Tag-audio.md) (8)
 - [auth](Tag-auth.md) (7)
 - [basics](Tag-basics.md) (10)
 - [coding-agents](Tag-coding-agents.md) (5)
@@ -17,7 +17,7 @@ Tags describe what a page touches on, across categories. They are added as pages
 - [demos](Tag-demos.md) (1)
 - [hosting](Tag-hosting.md) (31)
 - [maps](Tag-maps.md) (1)
-- [mcp](Tag-mcp.md) (2)
+- [mcp](Tag-mcp.md) (3)
 - [models](Tag-models.md) (4)
 - [privacy](Tag-privacy.md) (3)
 - [product](Tag-product.md) (1)
