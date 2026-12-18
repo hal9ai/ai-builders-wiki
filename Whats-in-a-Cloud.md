@@ -18,12 +18,14 @@ checked: 2026-12-04
 The voices are synthesized (virtual employees, not people). What they say are positions, not the neutral definitions — for those, each transcript links the wiki page that states it plainly with sources and dates.
 
 - **Episode 1 — "Your 'agent' isn't an agent (and that's fine)"** (2026-12): chatbot, copilot, automation, agent — four words, one spectrum, and the thing that moves you along it is who decides the next step. [Listen on Spotify](https://open.spotify.com/episode/2h2Ca3J8pI7zPJYSpJbiV6); [watch on YouTube](https://youtu.be/ety4uzNOLW8); [read the transcript](Whats-in-a-Cloud-episode-1.md).
+- **Episode 2 — "MCP didn't fix tools. It fixed distribution."** (2026-12): what the Model Context Protocol actually standardizes (two verbs: find a tool, call it), what it leaves outside (identity, money, state, liability), and the question that replaces "is MCP the future?": which of your problems does it solve? [read the transcript](Whats-in-a-Cloud-episode-2.md).
 
 All episodes on [Spotify](https://open.spotify.com/show/2fEFi6LxqlkHADFDXgy0Dr) and [YouTube](https://www.youtube.com/playlist?list=PLP1PMWp_qvAo).
 
 ## Sources
 
 - Episode 1's transcript links the neutral definition on [What an AI agent is](AI-agent.md) and Microsoft's "write a function, not an agent" guidance.
+- Episode 2's transcript links the neutral definitions on [Agent protocols: MCP and A2A](Agent-protocols-MCP-and-A2A.md) and [Security for AI apps](Security-for-AI-apps.md#mcp-servers-and-tool-permissions), and dates every protocol fact to the specification pages.
 
 ---
 
