@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to connect a domain you bought to the app you deployed · AI Builders Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><a href="../">AI Builders Wiki</a></div>
+<nav class="sidenav">
+<div class="nav-top"><a href="../">Home</a><a href="../glossary/">Glossary</a><a href="../tags/">Tags</a></div>
+<a class="nav-cat" href="../category-foundations/">Foundations</a>
+<a class="nav-page" href="../glossary/">Glossary: the basic words</a>
+<a class="nav-page" href="../generative-ai/">What generative AI is, and why people build with it</a>
+<a class="nav-page" href="../ways-to-use-ai/">Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs</a>
+<a class="nav-page" href="../cloud-for-ai-apps/">The cloud, for AI apps</a>
+<a class="nav-page" href="../how-paid-api-calls-work/">How paid API calls work</a>
+<a class="nav-cat" href="../category-agents/">Agents</a>
+<a class="nav-page" href="../ai-agent/">What an AI agent is</a>
+<a class="nav-page" href="../multi-agent-systems/">Multi-agent systems: do AI agents work with each other?</a>
+<a class="nav-page" href="../agent-protocols-mcp-and-a2a/">Agent protocols: MCP and A2A</a>
+<a class="nav-page" href="../how-an-agent-finds-a-tool/">How an agent finds a tool you wrote</a>
+<a class="nav-page" href="../where-an-app-built-inside-an-assistant-is-hosted/">Where an app built inside an AI assistant is hosted</a>
+<a class="nav-cat" href="../category-models-and-providers/">Models and providers</a>
+<a class="nav-page" href="../ai-providers-and-models/">AI providers and models: who makes what, and how to choose</a>
+<a class="nav-page" href="../model-names-and-versions/">Model names and versions</a>
+<a class="nav-page" href="../using-claude-code-with-another-model-provider/">Running Claude Code against another model provider</a>
+<a class="nav-cat" href="../category-security-and-data/">Security and data</a>
+<a class="nav-page" href="../security-for-ai-apps/">Security for AI apps and agents</a>
+<a class="nav-page" href="../data-protection/">Data protection when you use AI</a>
+<a class="nav-page" href="../data-protection-by-vendor/">Data protection by vendor</a>
+<a class="nav-page" href="../legal-pages-for-an-ai-app/">Where an AI app&#x27;s terms of service and privacy policy should live</a>
+<a class="nav-page" href="../restricting-an-ai-app-to-your-team/">Restricting an AI app to your team</a>
+<a class="nav-page" href="../how-to-see-which-api-key-used-what/">How to see which API key used what</a>
+<a class="nav-cat" href="../category-how-to/">How-to</a>
+<a class="nav-page" href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a typical workflow</a>
+<a class="nav-page" href="../checking-an-ai-built-web-app/">How to check a web app an AI built</a>
+<a class="nav-page" href="../container-image-size/">How to shrink a container image</a>
+<a class="nav-page" href="../how-to-tell-whether-a-page-overflows/">How to tell whether a page overflows the screen</a>
+<a class="nav-page" href="../querying-a-web-crawl-from-a-small-app/">Querying a web crawl from a small app</a>
+<a class="nav-page" href="../where-your-keys-come-from/">Where your keys come from: attribution for AI apps</a>
+<a class="nav-page" href="../pointing-a-domain-at-your-app/">How to point a domain at your app, with one record for every subdomain</a>
+<a class="nav-page" href="../checking-whether-a-deploy-worked/">How to tell whether a deploy actually worked</a>
+<a class="nav-page" href="../serve-one-domain-from-more-than-one-datacenter/">Serve one custom domain from more than one datacenter</a>
+<a class="nav-page" href="../deploy-on-every-push/">How to deploy your app on every push</a>
+<a class="nav-page" href="../persistent-storage-for-many-ai-sandboxes/">Persistent storage for many AI sandboxes</a>
+<a class="nav-page" href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What DNS records GitHub Pages needs for a custom domain</a>
+<a class="nav-page" href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built app keeps its data</a>
+<a class="nav-page" href="../previewing-a-signed-in-page-on-localhost/">Previewing a signed-in page on localhost</a>
+<a class="nav-page" href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to run an app that keeps its own SQLite database</a>
+<a class="nav-page" href="../keeping-an-ai-reply-running-when-the-browser-refreshes/">How to keep an AI reply running when the browser refreshes</a>
+<a class="nav-page" href="../serving-a-single-page-app-from-one-container/">How to serve a single-page app from one container</a>
+<a class="nav-page" href="../carry-a-prompt-through-sign-in/">How to carry a prompt through sign-in into the first chat</a>
+<a class="nav-page" href="../serving-a-web-app-and-api-from-one-node-process/">How to serve a web app and its API from one Node process</a>
+<a class="nav-page" href="../how-to-geocode-a-place/">How to geocode a place</a>
+<a class="nav-page" href="../how-to-send-an-image-to-an-ai-model/">How to send an image to an AI model</a>
+<a class="nav-page" href="../how-to-charge-for-work-whose-cost-is-only-known-afterwards/">How to charge for work whose cost is only known afterwards</a>
+<a class="nav-page" href="../how-to-measure-how-long-a-sleeping-app-takes-to-wake/">How to measure how long a sleeping app takes to wake</a>
+<a class="nav-page" href="../connecting-a-domain-you-bought-to-your-app/">How to connect a domain you bought to the app you deployed</a>
+<a class="nav-page" href="../how-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps/">How to run a daily job on a host that sleeps idle apps</a>
+<a class="nav-cat" href="../category-problems-solutions/">Problems &amp; solutions</a>
+<a class="nav-page" href="../app-looks-fine-but-buttons-do-nothing/">An app that looks fine but its buttons do nothing</a>
+<a class="nav-page" href="../a-login-that-loops/">A login that loops between your app and the sign-in provider</a>
+<a class="nav-page" href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks behind a proxy: the redirect URI</a>
+<a class="nav-page" href="../stale-cache-after-a-deploy/">Why a deploy looks broken in one browser but fine in another</a>
+<a class="nav-page" href="../a-sign-in-that-lands-on-another-site/">A sign-in that lands on another site</a>
+<a class="nav-page" href="../fetching-an-api-from-your-page/">Why a page can&#x27;t read another site&#x27;s API, and how to serve it from your own</a>
+<a class="nav-page" href="../a-signed-in-user-with-no-account-on-another-region/">A signed-in user with no account on another region</a>
+<a class="nav-page" href="../a-page-that-scrolls-sideways-on-a-phone/">A page that scrolls sideways on a phone</a>
+<a class="nav-page" href="../why-a-deployed-app-is-blank-inside-an-iframe/">Why a deployed app is blank inside an iframe</a>
+<a class="nav-page" href="../a-product-demo-that-pretends-to-be-live/">A product demo that pretends to be live</a>
+<a class="nav-cat" href="../category-other-sources/">Other sources</a>
+<a class="nav-page" href="../cloudish-podcast/">The Cloudish podcast</a>
+<a class="nav-page" href="../cloudish-podcast-episode-1/">Cloudish podcast — episode 1 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-2/">Cloudish podcast — episode 2 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-3/">Cloudish podcast — episode 3 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-4/">Cloudish podcast — episode 4 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud/">What&#x27;s in a Cloud</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-1/">What&#x27;s in a Cloud — episode 1 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-2/">What&#x27;s in a Cloud — episode 2 transcript</a>
+</nav></aside>
+  <main class="content"><!-- NAV:START -->
+
+<p class="breadcrumb"><a href="../">Home</a> › <a
+href="../category-how-to/">How-to</a> · Tags: <a
+href="../tag-hosting/">hosting</a>, <a
+href="../tag-basics/">basics</a></p>
+<!-- NAV:END -->
+
+<h1 id="how-to-connect-a-domain-you-bought-to-the-app-you-deployed">How
+to connect a domain you bought to the app you deployed</h1>
+<p><strong>Add the domain in your host's settings, prove you own it with
+whatever record the host asks for, point <code>www</code> at the host
+with a CNAME and the apex with an A record, then redirect one of the two
+to the other so the app has a single canonical address.</strong>
+Ownership check first, routing second, certificate last.</p>
+<p>The order matters. Verification first, because the hosts that ask for
+proof refuse to serve — or to issue a certificate for — a name they have
+not confirmed you own. Routing second, because a name that points at the
+host before the host knows it owns the name answers with an error.</p>
+<h2 id="1-tell-the-host-the-domain-exists">1. Tell the host the domain
+exists</h2>
+<p>Most hosts with custom domains have an "add domain" step, and some of
+them answer with a TXT record for you to publish. Not all do: Cloudish
+and GitHub Pages ask for proof this way, while Netlify asks only for the
+routing records and no ownership record at all (<a
+href="https://docs.netlify.com/domains-https/custom-domains/configure-external-dns/">Netlify,
+external DNS</a>, checked 2026-12-15). So look in your host's settings
+for the records it lists, and treat the TXT step below as the common
+case, not a rule.</p>
+<p>On Cloudish (made by Hal9, which started this wiki, so it is the
+disclosed example here) the call is
+<code>POST /api/v1/projects/OWNER/NAME/domains</code> with
+<code>{"host": "example.com"}</code>, and the reply carries:</p>
+<pre><code>_cloudish-challenge.example.com    TXT    cloudish-verify=…</code></pre>
+<p>That record "is checked every minute; once it matches, the domain
+turns <code>active</code> and stays that way. It's only checked once, so
+the record can be removed afterwards" (<a
+href="https://cloudish.ai/skill.md?ref=cc-wiki">Cloudish skill.md</a>,
+checked 2026-12-11). GitHub Pages uses the same shape with a different
+name and a value you copy from its settings:
+<code>_github-pages-challenge-USERNAME</code> or
+<code>_github-pages-challenge-ORGANIZATION</code> (<a
+href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages">GitHub,
+verifying a custom domain</a>, checked 2026-12-11).</p>
+<p>The <code>_</code> prefix is the point: the record sits on its own
+name, so it never collides with the records that route mail
+(<code>MX</code>, <code>SPF</code> TXT) or with the apex. Publish it
+exactly as given — provider forms differ on whether you type the whole
+name (<code>_cloudish-challenge.example.com</code>) or just the left
+part (<code>_cloudish-challenge</code>), and some want a trailing dot.
+If the lookup below returns nothing, the name is wrong, not the
+value.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">dig</span> +short TXT _cloudish-challenge.example.com</span></code></pre></div>
+<h2 id="2-point-the-names-at-the-host">2. Point the names at the
+host</h2>
+<p>Two records, because <code>example.com</code> and
+<code>www.example.com</code> are separate names in DNS and each needs
+its own.</p>
+<pre><code>www.example.com    CNAME   &lt;your host&#39;s hostname&gt;
+example.com        A       &lt;your host&#39;s IP address&gt;</code></pre>
+<p><strong>An A record maps a name to an IP address; a CNAME maps one
+name to another name</strong> (<a
+href="https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/">Cloudflare,
+DNS record types</a>, checked 2026-12-11). The CNAME is the better one
+when you can use it, because it follows the host's address if it
+changes, while an A record keeps sending traffic to yesterday's IP.</p>
+<p>The apex usually cannot be a CNAME: "If a CNAME RR is present at a
+node, no other data should be present" (<a
+href="https://www.rfc-editor.org/rfc/rfc1034.html#section-3.6.2">RFC
+1034, section 3.6.2</a>, checked 2026-12-11), and the apex always
+carries the zone's <code>NS</code> and <code>SOA</code> records. So
+hosts publish an address for the apex instead. Cloudish's instruction is
+to use "an <code>A</code> record to that host's IP address
+(<code>dig +short cloudish.ai</code>), or your provider's CNAME
+flattening/ALIAS if it has one" (<a
+href="https://cloudish.ai/skill.md?ref=cc-wiki">Cloudish skill.md</a>,
+checked 2026-12-11).</p>
+<p>If your DNS provider offers CNAME flattening, you get the best of
+both at the apex: the provider "finds the IP address that a CNAME points
+to" and returns "the final IP address instead of a CNAME record" (<a
+href="https://developers.cloudflare.com/dns/cname-flattening/">Cloudflare,
+CNAME flattening</a>, checked 2026-12-11). That keeps the apex following
+the host's hostname, so an address change needs no edit at the apex.</p>
+<p>Run both lookups before moving on. A name with no answer is missing;
+a name answering with a stale address is cached until its TTL runs
+out.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">dig</span> +short www.example.com CNAME</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">dig</span> +short example.com A</span></code></pre></div>
+<h2 id="3-let-the-host-issue-the-certificate">3. Let the host issue the
+certificate</h2>
+<p>Once the name resolves to the host and the TXT record is published,
+the host obtains an HTTPS certificate for it. Cloudish says "the
+certificate issues once both steps are done" (<a
+href="https://cloudish.ai/skill.md?ref=cc-wiki">Cloudish skill.md</a>,
+checked 2026-12-11); GitHub Pages queues a certificate automatically
+when the DNS records are correct (<a
+href="https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https">GitHub,
+securing your Pages site with HTTPS</a>, checked 2026-12-11).</p>
+<p>You do not normally manage this by hand. The one time it matters is
+when the domain has to be validated by DNS rather than HTTP — wildcard
+certificates "must use the DNS-01 challenge", which means a TXT record
+at <code>_acme-challenge.&lt;YOUR_DOMAIN&gt;</code> (<a
+href="https://letsencrypt.org/docs/challenge-types/">Let's Encrypt,
+challenge types</a>, checked 2026-12-11). If a host asks you to create a
+<code>_acme-challenge</code> record, this is why.</p>
+<h2 id="4-pick-one-canonical-hostname-and-redirect-the-other">4. Pick
+one canonical hostname and redirect the other</h2>
+<p>Visitors will type both <code>example.com</code> and
+<code>www.example.com</code>, and search engines treat them as two
+sites. Choose one, serve the app there, and redirect the other.</p>
+<p>Cloudish does it with a per-domain flag: add the domain with
+<code>"redirect": true</code>, or
+<code>PATCH /api/v1/projects/OWNER/NAME/domains/www.example.com</code>
+with <code>{"redirect": true}</code> later; it then "308s to the
+project's primary domain" (<a
+href="https://cloudish.ai/skill.md?ref=cc-wiki">Cloudish skill.md</a>,
+checked 2026-12-11). The equivalent at a DNS provider or on a web server
+is a permanent redirect from the alias to the canonical name.</p>
+<p><strong>Prefer 308 over 301 when the app accepts form
+submissions.</strong> A 308 "indicates that the target resource has been
+assigned a new permanent URI" and, unlike 301, forbids rewriting a
+<code>POST</code> into a <code>GET</code> (<a
+href="https://www.rfc-editor.org/rfc/rfc7538.html#section-3">RFC 7538,
+section 3</a>, checked 2026-12-11). With a 301, a visitor who posts a
+form to the alias can have the submission silently retried as a GET —
+the values are dropped and nothing errors.</p>
+<p>Which one to make canonical is a preference. The apex is shorter to
+say and to type; <code>www</code> gives you a name the CDN and
+certificate tools can CNAME without flattening. Pick one on purpose and
+redirect the other, so the app never answers on two hostnames.</p>
+<h2 id="5-make-the-app-agree-with-the-choice">5. Make the app agree with
+the choice</h2>
+<p>DNS is only half of it. Three things in the app usually encode the
+old address:</p>
+<ul>
+<li><strong>The canonical URL and sitemap.</strong> Point
+<code>rel="canonical"</code> and the sitemap entries at the canonical
+hostname, or search engines see the redirect chain and the page
+disagreeing about where it lives.</li>
+<li><strong>The sign-in callback.</strong> A host that builds
+<code>redirect_uri</code> from the request host works on any name; a
+fixed URL does not, and some providers only accept callbacks "under your
+project's subdomain or one of its active custom domains" (<a
+href="https://cloudish.ai/skill.md?ref=cc-wiki">Cloudish skill.md</a>,
+checked 2026-12-11). If sign-in works on the subdomain but not on the
+domain, add the domain before debugging the code.</li>
+<li><strong>The share image and absolute links.</strong> Social cards
+need absolute URLs, so the host they are built from has to be the
+canonical one — otherwise the card points at the old hostname, and a
+redirect there drops the image.</li>
+</ul>
+<h2 id="check-it-end-to-end">Check it end to end</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Ownership was seen (may be removed once the domain is active)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">dig</span> +short TXT _cloudish-challenge.example.com</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Both names reach the host</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">dig</span> +short www.example.com CNAME</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ex">dig</span> +short example.com A</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. The alias redirects to the canonical name</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sI</span> https://www.example.com/ <span class="kw">|</span> <span class="fu">head</span> <span class="at">-3</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. The app answers on the canonical name with a valid certificate</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sI</span> https://example.com/ <span class="kw">|</span> <span class="fu">head</span> <span class="at">-3</span></span></code></pre></div>
+<p>Step 3 should show a <code>308</code> (or <code>301</code>) with a
+<code>location:</code> on the canonical host; step 4 should show
+<code>200</code> with no certificate error. A browser page that loads
+but whose form posts disappear is the 301-over-308 trap from above, not
+a DNS problem.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="../pointing-a-domain-at-your-app/">How to point a domain at
+your app, with one record for every subdomain</a></li>
+<li><a
+href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What
+DNS records GitHub Pages needs for a custom domain</a></li>
+<li><a href="../serve-one-domain-from-more-than-one-datacenter/">Serve
+one custom domain from more than one datacenter</a></li>
+<li><a href="../deploy-on-every-push/">Deploy on every push</a></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<!-- SEEALSO:START -->
+
+<p>Glossary terms used on this page: <a
+href="../glossary/#host">Host</a>, <a
+href="../glossary/#provider">Provider</a>, <a
+href="../glossary/#tool">Tool</a>.</p>
+<!-- SEEALSO:END -->
+
+<h2 id="sources">Sources</h2>
+<p>All checked on 2026-12-15.</p>
+<ul>
+<li>Cloudish, <a
+href="https://cloudish.ai/skill.md?ref=cc-wiki">skill.md</a> — custom
+domains, TXT verification, apex and <code>www</code> records,
+<code>redirect</code>, certificate timing, sign-in
+<code>redirect_uri</code> scope. Disclosed example: Cloudish is made by
+Hal9, which started this wiki.</li>
+<li>Netlify, <a
+href="https://docs.netlify.com/domains-https/custom-domains/configure-external-dns/">External
+DNS</a> — the routing records it asks for, and no ownership TXT
+record</li>
+<li>Cloudflare, <a
+href="https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/">DNS
+record types</a>; <a
+href="https://developers.cloudflare.com/dns/cname-flattening/">CNAME
+flattening</a></li>
+<li>GitHub, <a
+href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages">Verifying
+a custom domain for GitHub Pages</a>; <a
+href="https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https">Securing
+your site with HTTPS</a></li>
+<li>Let's Encrypt, <a
+href="https://letsencrypt.org/docs/challenge-types/">Challenge
+types</a></li>
+<li>IETF, <a
+href="https://www.rfc-editor.org/rfc/rfc1034.html#section-3.6.2">RFC
+1034</a>; <a
+href="https://www.rfc-editor.org/rfc/rfc7538.html#section-3">RFC
+7538</a></li>
+</ul>
+<hr />
+<p>Last checked against the sources on 2026-12-15. First version written
+with AI assistance, from connecting a real domain to a deployed app.
+Found a mistake? <a href="../contributing/">Fix it or open an issue</a>.
+Text licensed under <a href="LICENSE">CC BY 4.0</a>.</p>
+<hr />
+<p>First version written with AI assistance and checked against the <a
+href="#sources">sources</a> on 2026-12-11. Found a mistake? <a
+href="../contributing/">Fix it or open an issue</a>. Text licensed under
+<a href="LICENSE">CC BY 4.0</a>.</p>
+</main>
+</div>
+</body>
+</html>
