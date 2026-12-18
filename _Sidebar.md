@@ -59,6 +59,7 @@
 - [How to charge for work whose cost is only known afterwards](How-to-charge-for-work-whose-cost-is-only-known-afterwards.md)
 - [How to measure how long a sleeping app takes to wake](How-to-measure-how-long-a-sleeping-app-takes-to-wake.md)
 - [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md)
+- [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md)
 
 **[Problems & solutions](Category-Problems-solutions.md)**
 
