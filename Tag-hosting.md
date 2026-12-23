@@ -24,6 +24,7 @@
 - [Restricting an AI app to your team](Restricting-an-AI-app-to-your-team.md) (Security and data)
 - [Serve one custom domain from more than one datacenter](Serve-one-domain-from-more-than-one-datacenter.md) (How-to)
 - [Where an app built inside an AI assistant is hosted](Where-an-app-built-inside-an-assistant-is-hosted.md) (Agents)
+- [Cloudish podcast — episode 5 transcript](Cloudish-podcast-episode-5.md) (Other sources)
 - [How to deploy your app on every push](Deploy-on-every-push.md) (How-to)
 - [Persistent storage for many AI sandboxes](Persistent-storage-for-many-AI-sandboxes.md) (How-to)
 - [What DNS records GitHub Pages needs for a custom domain](What-DNS-records-GitHub-Pages-needs-for-a-custom-domain.md) (How-to)
