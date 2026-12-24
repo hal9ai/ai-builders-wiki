@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to check which build is actually serving a request · AI Builders Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><a href="../">AI Builders Wiki</a></div>
+<nav class="sidenav">
+<div class="nav-top"><a href="../">Home</a><a href="../glossary/">Glossary</a><a href="../tags/">Tags</a></div>
+<a class="nav-cat" href="../category-foundations/">Foundations</a>
+<a class="nav-page" href="../glossary/">Glossary: the basic words</a>
+<a class="nav-page" href="../generative-ai/">What generative AI is, and why people build with it</a>
+<a class="nav-page" href="../ways-to-use-ai/">Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs</a>
+<a class="nav-page" href="../cloud-for-ai-apps/">The cloud, for AI apps</a>
+<a class="nav-page" href="../how-paid-api-calls-work/">How paid API calls work</a>
+<a class="nav-cat" href="../category-agents/">Agents</a>
+<a class="nav-page" href="../ai-agent/">What an AI agent is</a>
+<a class="nav-page" href="../multi-agent-systems/">Multi-agent systems: do AI agents work with each other?</a>
+<a class="nav-page" href="../agent-protocols-mcp-and-a2a/">Agent protocols: MCP and A2A</a>
+<a class="nav-page" href="../how-an-agent-finds-a-tool/">How an agent finds a tool you wrote</a>
+<a class="nav-page" href="../where-an-app-built-inside-an-assistant-is-hosted/">Where an app built inside an AI assistant is hosted</a>
+<a class="nav-cat" href="../category-models-and-providers/">Models and providers</a>
+<a class="nav-page" href="../ai-providers-and-models/">AI providers and models: who makes what, and how to choose</a>
+<a class="nav-page" href="../model-names-and-versions/">Model names and versions</a>
+<a class="nav-page" href="../using-claude-code-with-another-model-provider/">Running Claude Code against another model provider</a>
+<a class="nav-cat" href="../category-security-and-data/">Security and data</a>
+<a class="nav-page" href="../security-for-ai-apps/">Security for AI apps and agents</a>
+<a class="nav-page" href="../data-protection/">Data protection when you use AI</a>
+<a class="nav-page" href="../data-protection-by-vendor/">Data protection by vendor</a>
+<a class="nav-page" href="../legal-pages-for-an-ai-app/">Where an AI app&#x27;s terms of service and privacy policy should live</a>
+<a class="nav-page" href="../restricting-an-ai-app-to-your-team/">Restricting an AI app to your team</a>
+<a class="nav-page" href="../how-to-see-which-api-key-used-what/">How to see which API key used what</a>
+<a class="nav-cat" href="../category-how-to/">How-to</a>
+<a class="nav-page" href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a typical workflow</a>
+<a class="nav-page" href="../checking-an-ai-built-web-app/">How to check a web app an AI built</a>
+<a class="nav-page" href="../container-image-size/">How to shrink a container image</a>
+<a class="nav-page" href="../how-to-tell-whether-a-page-overflows/">How to tell whether a page overflows the screen</a>
+<a class="nav-page" href="../querying-a-web-crawl-from-a-small-app/">Querying a web crawl from a small app</a>
+<a class="nav-page" href="../where-your-keys-come-from/">Where your keys come from: attribution for AI apps</a>
+<a class="nav-page" href="../pointing-a-domain-at-your-app/">How to point a domain at your app, with one record for every subdomain</a>
+<a class="nav-page" href="../checking-whether-a-deploy-worked/">How to tell whether a deploy actually worked</a>
+<a class="nav-page" href="../serve-one-domain-from-more-than-one-datacenter/">Serve one custom domain from more than one datacenter</a>
+<a class="nav-page" href="../deploy-on-every-push/">How to deploy your app on every push</a>
+<a class="nav-page" href="../persistent-storage-for-many-ai-sandboxes/">Persistent storage for many AI sandboxes</a>
+<a class="nav-page" href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What DNS records GitHub Pages needs for a custom domain</a>
+<a class="nav-page" href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built app keeps its data</a>
+<a class="nav-page" href="../previewing-a-signed-in-page-on-localhost/">Previewing a signed-in page on localhost</a>
+<a class="nav-page" href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to run an app that keeps its own SQLite database</a>
+<a class="nav-page" href="../keeping-an-ai-reply-running-when-the-browser-refreshes/">How to keep an AI reply running when the browser refreshes</a>
+<a class="nav-page" href="../serving-a-single-page-app-from-one-container/">How to serve a single-page app from one container</a>
+<a class="nav-page" href="../carry-a-prompt-through-sign-in/">How to carry a prompt through sign-in into the first chat</a>
+<a class="nav-page" href="../serving-a-web-app-and-api-from-one-node-process/">How to serve a web app and its API from one Node process</a>
+<a class="nav-page" href="../how-to-geocode-a-place/">How to geocode a place</a>
+<a class="nav-page" href="../how-to-send-an-image-to-an-ai-model/">How to send an image to an AI model</a>
+<a class="nav-page" href="../how-to-charge-for-work-whose-cost-is-only-known-afterwards/">How to charge for work whose cost is only known afterwards</a>
+<a class="nav-page" href="../how-to-measure-how-long-a-sleeping-app-takes-to-wake/">How to measure how long a sleeping app takes to wake</a>
+<a class="nav-page" href="../connecting-a-domain-you-bought-to-your-app/">How to connect a domain you bought to the app you deployed</a>
+<a class="nav-page" href="../how-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps/">How to run a daily job on a host that sleeps idle apps</a>
+<a class="nav-page" href="../how-to-check-which-build-is-serving-a-request/">How to check which build is actually serving a request</a>
+<a class="nav-cat" href="../category-problems-solutions/">Problems &amp; solutions</a>
+<a class="nav-page" href="../app-looks-fine-but-buttons-do-nothing/">An app that looks fine but its buttons do nothing</a>
+<a class="nav-page" href="../a-login-that-loops/">A login that loops between your app and the sign-in provider</a>
+<a class="nav-page" href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks behind a proxy: the redirect URI</a>
+<a class="nav-page" href="../stale-cache-after-a-deploy/">Why a deploy looks broken in one browser but fine in another</a>
+<a class="nav-page" href="../a-sign-in-that-lands-on-another-site/">A sign-in that lands on another site</a>
+<a class="nav-page" href="../fetching-an-api-from-your-page/">Why a page can&#x27;t read another site&#x27;s API, and how to serve it from your own</a>
+<a class="nav-page" href="../a-signed-in-user-with-no-account-on-another-region/">A signed-in user with no account on another region</a>
+<a class="nav-page" href="../a-page-that-scrolls-sideways-on-a-phone/">A page that scrolls sideways on a phone</a>
+<a class="nav-page" href="../why-a-deployed-app-is-blank-inside-an-iframe/">Why a deployed app is blank inside an iframe</a>
+<a class="nav-page" href="../a-product-demo-that-pretends-to-be-live/">A product demo that pretends to be live</a>
+<a class="nav-page" href="../an-old-301-redirect-that-survives-a-deploy/">Why an old redirect keeps happening after you removed it</a>
+<a class="nav-page" href="../a-page-that-stays-blank-while-a-third-party-stylesheet-loads/">A page that stays blank while a third-party stylesheet or font loads</a>
+<a class="nav-cat" href="../category-other-sources/">Other sources</a>
+<a class="nav-page" href="../cloudish-podcast/">The Cloudish podcast</a>
+<a class="nav-page" href="../cloudish-podcast-episode-1/">Cloudish podcast — episode 1 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-2/">Cloudish podcast — episode 2 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-3/">Cloudish podcast — episode 3 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-4/">Cloudish podcast — episode 4 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud/">What&#x27;s in a Cloud</a>
+<a class="nav-page" href="../cloudish-podcast-episode-5/">Cloudish podcast — episode 5 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-1/">What&#x27;s in a Cloud — episode 1 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-2/">What&#x27;s in a Cloud — episode 2 transcript</a>
+</nav></aside>
+  <main class="content"><!-- NAV:START -->
+
+<p class="breadcrumb"><a href="../">Home</a> › <a
+href="../category-how-to/">How-to</a> · Tags: <a
+href="../tag-hosting/">hosting</a></p>
+<!-- NAV:END -->
+
+<h1 id="how-to-check-which-build-is-actually-serving-a-request">How to
+check which build is actually serving a request</h1>
+<p><strong>Give the app a small endpoint that returns the commit or
+image tag it was built from, and treat a deploy as done only when that
+value is the one you just shipped — not when the URL merely
+answers.</strong> A rolling <a href="../glossary/#deploy">deploy</a> can
+have the old <a href="../glossary/#container">container</a> and the new
+one serving at the same time, and a health check that only asks "are you
+up?" is answered happily by the old one.</p>
+<p>This page is about the moment between "the build succeeded" and "the
+new version is the one answering". It assumes the deploy itself already
+works, which <a href="../checking-whether-a-deploy-worked/">How to tell
+whether a deploy actually worked</a> covers.</p>
+<h2 id="why-the-app-answers-is-the-wrong-question">Why "the app answers"
+is the wrong question</h2>
+<p><strong>A rolling update replaces instances gradually, and an
+instance is only removed once a new one is ready, so both versions serve
+traffic for a while.</strong> Kubernetes describes its default strategy
+as gradually scaling up the new ReplicaSet and down the old one, and
+says a rolling update "does not kill old Pods until a sufficient number
+of new Pods have come up" (<a
+href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes,
+Deployments</a>, checked 2026-12-24). It also states plainly that
+"RollingUpdate Deployments support running multiple versions of an
+application at the same time" (same page).</p>
+<p>So a script that polls the public URL and stops at the first
+<code>200</code> can stop against the old version. Everything after that
+— a smoke test, a token minted by the app, a screenshot — ran against
+the build that was about to be thrown away. The failure shows up much
+later, as "the change I deployed is not there", and it looks like the
+change was never built.</p>
+<p>Kubernetes' own readiness check (<code>kubectl rollout status</code>)
+exists for exactly this reason: it waits for the new Pods to be
+available, not for the Service to answer. A host that does not expose
+that, or an app whose readiness probe is just
+<code>GET /health -&gt; 200</code>, leaves the check to your deploy
+script.</p>
+<h2 id="the-pattern-the-app-reports-its-build">The pattern: the app
+reports its build</h2>
+<p><strong>Bake the build's commit (or image tag) into the running
+process at build or deploy time, return it from a small endpoint, and
+have the deploy script wait until that endpoint reports the value it
+just shipped.</strong> Three pieces:</p>
+<ol type="1">
+<li><strong>Pass the identifier in.</strong> Your image build or the
+deploy call sets an environment variable such as
+<code>BUILD_COMMIT</code> or <code>BUILD_TAG</code>. Whatever is
+constant and unique per build works: the git commit, a CI run number,
+the image digest.</li>
+<li><strong>Return it unauthenticated and cheaply.</strong> A tiny route
+(<code>GET /health</code> or <code>GET /version</code>) answers
+<code>{"ok": true, "commit": "…"}</code>. It must not touch a database
+or start a browser — it will be called in a tight poll loop while the
+new instance boots.</li>
+<li><strong>Compare in the deploy script.</strong> Poll the public URL
+until the returned value equals the one you deployed, with a timeout.
+Print what came back on each try so a stalled rollout is visible instead
+of silent.</li>
+</ol>
+<p>That turns the check from "is something answering?" into "is
+<em>my</em> build answering?".</p>
+<h2 id="what-the-comparison-catches-and-what-it-does-not">What the
+comparison catches, and what it does not</h2>
+<table>
+<thead>
+<tr>
+<th>What happens during the rollout</th>
+<th>What the version check sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Old instance still serving, new one booting</td>
+<td>Old commit; keep waiting</td>
+</tr>
+<tr>
+<td>New instance serving</td>
+<td>New commit; the deploy is done</td>
+</tr>
+<tr>
+<td>New instance booted, then crashed</td>
+<td>Old commit, or a <code>502</code>/<code>503</code> from the edge;
+keep waiting until the timeout, then fail</td>
+</tr>
+<tr>
+<td>Old and new both serving, load-balanced</td>
+<td>Either one, per request; the check can flip. A single successful
+read is enough only if you do not care which</td>
+</tr>
+<tr>
+<td>A cached old response</td>
+<td>The old commit; see <a href="../stale-cache-after-a-deploy/">Why a
+deploy looks broken in one browser but fine in another</a> for the
+browser-side version of this</td>
+</tr>
+</tbody>
+</table>
+<p>The version check does not tell you the new build is
+<em>correct</em>, only that it is the one answering. The rest of the
+deploy gate — a real request, logs with no errors above it, the app's
+own tests — still comes after it.</p>
+<h2 id="a-disclosed-example-cloudish">A disclosed example: Cloudish</h2>
+<p><em>Cloudish is made by Hal9, which started this wiki.</em> Its
+deploy call creates or updates the project in the same request:
+"<code>POST /api/v1/projects</code> creates the project if it doesn't
+exist yet (or updates it if it does", and "Once it [the build] succeeds,
+the project's docker app is registered automatically — no second call
+needed" (<a href="https://cloudish.ai/skill.md?ref=cc-wiki">Cloudish,
+skill.md</a>, last updated 2026-12-14, checked 2026-12-24). The same
+document's guidance for a deploy is to confirm the build reached
+<code>succeeded</code> and the logs show the app listening, then to try
+the URL "if you can reach it" — it does not describe a version endpoint,
+because that part is the app's job.</p>
+<p>A project built on it added <code>commit</code> to its own
+<code>/health</code> for this reason, after a readiness loop passed on
+the old container and the step that followed it hit a <code>502</code>
+mid-switch. Passing the commit in as an environment variable at deploy
+time and comparing it in the script made the wait land on the right
+instance. The app's identifiers can be read from the same endpoint an
+operator uses to confirm a rollback (a <code>GET</code> that returns the
+build tag in use), so one route serves both the deploy script and a
+person.</p>
+<h2 id="checklist">Checklist</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the app know its own build?</td>
+<td>A <code>/health</code> or <code>/version</code> that returns a
+commit or tag, set at build/deploy time</td>
+</tr>
+<tr>
+<td>Is the check cheap?</td>
+<td>It reads one environment variable; no database, no model call</td>
+</tr>
+<tr>
+<td>Does the deploy wait for <em>this</em> build?</td>
+<td>The script compares the returned value with the one it shipped, with
+a timeout</td>
+</tr>
+<tr>
+<td>Is a stalled rollout visible?</td>
+<td>Each poll prints what came back, so "old commit for 60 seconds"
+reads as a stuck rollout, not a hang</td>
+</tr>
+<tr>
+<td>What about a rollback?</td>
+<td>The same endpoint reports the old commit once the rollback's
+instances answer, so a rollback is confirmed the same way</td>
+</tr>
+</tbody>
+</table>
+<h2 id="when-not-to-bother">When not to bother</h2>
+<p><strong>If your host replaces an app atomically and refuses traffic
+to the old version the moment it stops, a plain "is it up" check is
+enough.</strong> That is the usual shape for a single-instance app on a
+host that stops the old container before starting the new one — there is
+no window with two versions. The version check costs one route and one
+environment variable; add it when the host can run more than one
+instance during a deploy, or when you have already seen a check pass
+against the wrong build.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="../checking-whether-a-deploy-worked/">How to tell whether a
+deploy actually worked</a></li>
+<li><a href="../deploy-on-every-push/">How to deploy your app on every
+push</a></li>
+<li><a href="../stale-cache-after-a-deploy/">Why a deploy looks broken in
+one browser but fine in another</a></li>
+<li><a href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a
+typical workflow</a></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<!-- SEEALSO:START -->
+
+<p>Glossary terms used on this page: <a
+href="../glossary/#container">Container</a>, <a
+href="../glossary/#deploy">Deploy</a>, <a
+href="../glossary/#environment-variable">Environment variable</a>, <a
+href="../glossary/#host">Host</a>, <a href="../glossary/#logs">Logs</a>,
+<a href="../glossary/#model">Model</a>, <a
+href="../glossary/#token">Token</a>.</p>
+<!-- SEEALSO:END -->
+
+<h2 id="sources">Sources</h2>
+<p>All checked on 2026-12-24.</p>
+<ul>
+<li>Kubernetes, <a
+href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Deployments</a></li>
+<li>Cloudish, <a
+href="https://cloudish.ai/skill.md?ref=cc-wiki">skill.md</a>, last
+updated 2026-12-14</li>
+</ul>
+<hr />
+<p>First version written with AI assistance and checked against the <a
+href="#sources">sources</a> on 2026-12-24. Found a mistake? <a
+href="../contributing/">Fix it or open an issue</a>. Text licensed under
+<a href="LICENSE">CC BY 4.0</a>.</p>
+</main>
+</div>
+</body>
+</html>

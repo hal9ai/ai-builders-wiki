@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why an old redirect keeps happening after you removed it · AI Builders Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><a href="../">AI Builders Wiki</a></div>
+<nav class="sidenav">
+<div class="nav-top"><a href="../">Home</a><a href="../glossary/">Glossary</a><a href="../tags/">Tags</a></div>
+<a class="nav-cat" href="../category-foundations/">Foundations</a>
+<a class="nav-page" href="../glossary/">Glossary: the basic words</a>
+<a class="nav-page" href="../generative-ai/">What generative AI is, and why people build with it</a>
+<a class="nav-page" href="../ways-to-use-ai/">Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs</a>
+<a class="nav-page" href="../cloud-for-ai-apps/">The cloud, for AI apps</a>
+<a class="nav-page" href="../how-paid-api-calls-work/">How paid API calls work</a>
+<a class="nav-cat" href="../category-agents/">Agents</a>
+<a class="nav-page" href="../ai-agent/">What an AI agent is</a>
+<a class="nav-page" href="../multi-agent-systems/">Multi-agent systems: do AI agents work with each other?</a>
+<a class="nav-page" href="../agent-protocols-mcp-and-a2a/">Agent protocols: MCP and A2A</a>
+<a class="nav-page" href="../how-an-agent-finds-a-tool/">How an agent finds a tool you wrote</a>
+<a class="nav-page" href="../where-an-app-built-inside-an-assistant-is-hosted/">Where an app built inside an AI assistant is hosted</a>
+<a class="nav-cat" href="../category-models-and-providers/">Models and providers</a>
+<a class="nav-page" href="../ai-providers-and-models/">AI providers and models: who makes what, and how to choose</a>
+<a class="nav-page" href="../model-names-and-versions/">Model names and versions</a>
+<a class="nav-page" href="../using-claude-code-with-another-model-provider/">Running Claude Code against another model provider</a>
+<a class="nav-cat" href="../category-security-and-data/">Security and data</a>
+<a class="nav-page" href="../security-for-ai-apps/">Security for AI apps and agents</a>
+<a class="nav-page" href="../data-protection/">Data protection when you use AI</a>
+<a class="nav-page" href="../data-protection-by-vendor/">Data protection by vendor</a>
+<a class="nav-page" href="../legal-pages-for-an-ai-app/">Where an AI app&#x27;s terms of service and privacy policy should live</a>
+<a class="nav-page" href="../restricting-an-ai-app-to-your-team/">Restricting an AI app to your team</a>
+<a class="nav-page" href="../how-to-see-which-api-key-used-what/">How to see which API key used what</a>
+<a class="nav-cat" href="../category-how-to/">How-to</a>
+<a class="nav-page" href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a typical workflow</a>
+<a class="nav-page" href="../checking-an-ai-built-web-app/">How to check a web app an AI built</a>
+<a class="nav-page" href="../container-image-size/">How to shrink a container image</a>
+<a class="nav-page" href="../how-to-tell-whether-a-page-overflows/">How to tell whether a page overflows the screen</a>
+<a class="nav-page" href="../querying-a-web-crawl-from-a-small-app/">Querying a web crawl from a small app</a>
+<a class="nav-page" href="../where-your-keys-come-from/">Where your keys come from: attribution for AI apps</a>
+<a class="nav-page" href="../pointing-a-domain-at-your-app/">How to point a domain at your app, with one record for every subdomain</a>
+<a class="nav-page" href="../checking-whether-a-deploy-worked/">How to tell whether a deploy actually worked</a>
+<a class="nav-page" href="../serve-one-domain-from-more-than-one-datacenter/">Serve one custom domain from more than one datacenter</a>
+<a class="nav-page" href="../deploy-on-every-push/">How to deploy your app on every push</a>
+<a class="nav-page" href="../persistent-storage-for-many-ai-sandboxes/">Persistent storage for many AI sandboxes</a>
+<a class="nav-page" href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What DNS records GitHub Pages needs for a custom domain</a>
+<a class="nav-page" href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built app keeps its data</a>
+<a class="nav-page" href="../previewing-a-signed-in-page-on-localhost/">Previewing a signed-in page on localhost</a>
+<a class="nav-page" href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to run an app that keeps its own SQLite database</a>
+<a class="nav-page" href="../keeping-an-ai-reply-running-when-the-browser-refreshes/">How to keep an AI reply running when the browser refreshes</a>
+<a class="nav-page" href="../serving-a-single-page-app-from-one-container/">How to serve a single-page app from one container</a>
+<a class="nav-page" href="../carry-a-prompt-through-sign-in/">How to carry a prompt through sign-in into the first chat</a>
+<a class="nav-page" href="../serving-a-web-app-and-api-from-one-node-process/">How to serve a web app and its API from one Node process</a>
+<a class="nav-page" href="../how-to-geocode-a-place/">How to geocode a place</a>
+<a class="nav-page" href="../how-to-send-an-image-to-an-ai-model/">How to send an image to an AI model</a>
+<a class="nav-page" href="../how-to-charge-for-work-whose-cost-is-only-known-afterwards/">How to charge for work whose cost is only known afterwards</a>
+<a class="nav-page" href="../how-to-measure-how-long-a-sleeping-app-takes-to-wake/">How to measure how long a sleeping app takes to wake</a>
+<a class="nav-page" href="../connecting-a-domain-you-bought-to-your-app/">How to connect a domain you bought to the app you deployed</a>
+<a class="nav-page" href="../how-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps/">How to run a daily job on a host that sleeps idle apps</a>
+<a class="nav-page" href="../how-to-check-which-build-is-serving-a-request/">How to check which build is actually serving a request</a>
+<a class="nav-cat" href="../category-problems-solutions/">Problems &amp; solutions</a>
+<a class="nav-page" href="../app-looks-fine-but-buttons-do-nothing/">An app that looks fine but its buttons do nothing</a>
+<a class="nav-page" href="../a-login-that-loops/">A login that loops between your app and the sign-in provider</a>
+<a class="nav-page" href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks behind a proxy: the redirect URI</a>
+<a class="nav-page" href="../stale-cache-after-a-deploy/">Why a deploy looks broken in one browser but fine in another</a>
+<a class="nav-page" href="../a-sign-in-that-lands-on-another-site/">A sign-in that lands on another site</a>
+<a class="nav-page" href="../fetching-an-api-from-your-page/">Why a page can&#x27;t read another site&#x27;s API, and how to serve it from your own</a>
+<a class="nav-page" href="../a-signed-in-user-with-no-account-on-another-region/">A signed-in user with no account on another region</a>
+<a class="nav-page" href="../a-page-that-scrolls-sideways-on-a-phone/">A page that scrolls sideways on a phone</a>
+<a class="nav-page" href="../why-a-deployed-app-is-blank-inside-an-iframe/">Why a deployed app is blank inside an iframe</a>
+<a class="nav-page" href="../a-product-demo-that-pretends-to-be-live/">A product demo that pretends to be live</a>
+<a class="nav-page" href="../an-old-301-redirect-that-survives-a-deploy/">Why an old redirect keeps happening after you removed it</a>
+<a class="nav-page" href="../a-page-that-stays-blank-while-a-third-party-stylesheet-loads/">A page that stays blank while a third-party stylesheet or font loads</a>
+<a class="nav-cat" href="../category-other-sources/">Other sources</a>
+<a class="nav-page" href="../cloudish-podcast/">The Cloudish podcast</a>
+<a class="nav-page" href="../cloudish-podcast-episode-1/">Cloudish podcast — episode 1 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-2/">Cloudish podcast — episode 2 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-3/">Cloudish podcast — episode 3 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-4/">Cloudish podcast — episode 4 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud/">What&#x27;s in a Cloud</a>
+<a class="nav-page" href="../cloudish-podcast-episode-5/">Cloudish podcast — episode 5 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-1/">What&#x27;s in a Cloud — episode 1 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-2/">What&#x27;s in a Cloud — episode 2 transcript</a>
+</nav></aside>
+  <main class="content"><!-- NAV:START -->
+
+<p class="breadcrumb"><a href="../">Home</a> › <a
+href="../category-problems-solutions/">Problems &amp; solutions</a> ·
+Tags: <a href="../tag-hosting/">hosting</a>, <a
+href="../tag-basics/">basics</a></p>
+<!-- NAV:END -->
+
+<h1 id="why-an-old-redirect-keeps-happening-after-you-removed-it">Why an
+old redirect keeps happening after you removed it</h1>
+<p><strong>If a <a href="../glossary/#host">host</a> that used to
+redirect elsewhere now serves a new page, but your normal browser window
+still jumps to the old destination while a private window shows the new
+page, the browser is replaying a cached permanent redirect.</strong> The
+server no longer sends a redirect — the 301 from before the change is
+still stored in that window's cache, and only the visitor's browser can
+drop it.</p>
+<p>The same thing happens when you rename a URL: the old path keeps
+redirecting to the new one long after the server stopped answering that
+way.</p>
+<h2 id="why-the-browser-keeps-it">Why the browser keeps it</h2>
+<p><strong>A <code>301 Moved Permanently</code> is heuristically
+cacheable: a browser may store it and reuse it without asking the
+server, unless the response says otherwise with explicit cache
+headers.</strong> RFC 9110 says a 301 "is heuristically cacheable; i.e.,
+unless otherwise indicated by the method definition or explicit cache
+controls", and defines <code>308 Permanent Redirect</code> the same way
+(<a href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110, §15.4.2
+and §15.4.9</a>, checked 2026-12-23). RFC 9111 says a cache "MAY assign
+a heuristic expiration time when an explicit time is not specified",
+using other fields such as the <code>Last-Modified</code> time to
+estimate one (<a href="https://www.rfc-editor.org/rfc/rfc9111.html">RFC
+9111, §4.2.2</a>, checked 2026-12-23). A browser does not have to spell
+out how long; it may simply keep using the stored answer.</p>
+<p>So the old server answer is gone from the network, but the browser
+never asks the server again for that URL. The redirect "is" the page as
+far as that tab is concerned.</p>
+<h2 id="how-to-confirm-it-is-the-cache">How to confirm it is the
+cache</h2>
+<ol type="1">
+<li><strong>Compare two windows.</strong> Reload in the normal window:
+it redirects. Open the same address in a private or incognito window,
+which starts with an empty cache: it shows the new page. That difference
+is the diagnosis.</li>
+<li><strong>Ask the server directly</strong>, with no browser cache in
+the way:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sI</span> https://example.com/ <span class="kw">|</span> <span class="fu">head</span> <span class="at">-5</span></span></code></pre></div>
+<p>A <code>200</code> with no <code>location:</code> header means the
+server is fine and the browser is the one still redirecting. A
+<code>301</code> still in the headers means the redirect is live and you
+are not looking at browser cache. 3. <strong>Add a query
+string.</strong> <code>https://example.com/?check=1</code> is a
+different URL, so the cached redirect for <code>/</code> does not apply,
+and the fresh request reaches the server. If the query-string URL shows
+the new page while the plain one redirects, the cache is confirmed. The
+same trick with an old path —
+<code>https://example.com/old-path?x=1</code> — checks whether the
+redirect really is gone from the server.</p>
+<h2 id="the-fix-the-visitor-clears-it">The fix: the visitor clears
+it</h2>
+<p>There is nothing to change on the server this time: the new response
+is already correct. The visitor clears it on their side.</p>
+<ul>
+<li><strong>Hard-refresh or force-reload</strong> the page (in most
+desktop browsers Shift+Reload, or the reload button with the modifier
+key held), or clear the site's cached data in the browser settings.
+MDN's caching guide says force reload is "an additional way to bypass
+cached responses", and describes the request it sends as
+<code>Pragma: no-cache</code> and <code>Cache-Control: no-cache</code>
+(<a
+href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching">MDN,
+HTTP caching</a>, checked 2026-12-23).</li>
+<li><strong>A server can ask a browser to clear its data</strong> for
+that origin with a <code>Clear-Site-Data: "cache"</code> response
+header, which tells the client to remove locally cached data for the
+origin of the response URL — but it has to be delivered, and only works
+in a secure context (HTTPS) (<a
+href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Clear-Site-Data">MDN,
+Clear-Site-Data</a>, checked 2026-12-23). A visitor who is still being
+redirected never reaches a page that could send it, so treat it as a
+cleanup aid, not the cure.</li>
+</ul>
+<h2 id="doing-it-better-next-time">Doing it better next time</h2>
+<ul>
+<li><strong>Use a temporary redirect while you are deciding, and a
+permanent one only when the old address is gone for good.</strong>
+<code>302 Found</code> and <code>307 Temporary Redirect</code> are not
+heuristically cacheable, so a browser cannot store them the way it
+stores a 301: RFC 9110 lists the heuristically cacheable status codes
+(200, 203, 204, 206, 300, 301, 308 and others) and says "all other
+status codes are not heuristically cacheable" (<a
+href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110, §15.1,
+§15.4.3 and §15.4.8</a>, checked 2026-12-23).</li>
+<li><strong>If a permanent redirect must be replaced soon, give it an
+explicit short lifetime</strong>, e.g.
+<code>Cache-Control: max-age=...</code>, instead of leaving the default
+to the browser. RFC 9111 says a cache "MUST NOT use heuristics to
+determine freshness when an explicit expiration time is present in the
+stored response" (<a
+href="https://www.rfc-editor.org/rfc/rfc9111.html">RFC 9111, §4.2.2</a>,
+checked 2026-12-23).</li>
+<li><strong>Know that other caches may hold it too.</strong> The server
+loses control of a URL once a response is cached with a long lifetime:
+MDN notes there is no way to delete responses stored on an intermediate
+server with a long <code>max-age</code>, and
+<code>Clear-Site-Data</code> does not reach those caches either (<a
+href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching">MDN,
+HTTP caching</a>, checked 2026-12-23).</li>
+</ul>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="../stale-cache-after-a-deploy/">Why a deploy looks broken in
+one browser but fine in another</a>: the same private-window test, for a
+cached stylesheet or script instead of a redirect</li>
+<li><a href="../connecting-a-domain-you-bought-to-your-app/">How to
+connect a domain you bought to the app you deployed</a>: the redirect
+that gives an app one canonical address</li>
+<li><a href="../checking-whether-a-deploy-worked/">How to tell whether a
+deploy actually worked</a>: check what the server answers before blaming
+the deploy</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<!-- SEEALSO:START -->
+
+<p>Glossary terms used on this page: <a
+href="../glossary/#host">Host</a>.</p>
+<!-- SEEALSO:END -->
+
+<h2 id="sources">Sources</h2>
+<p>All checked on 2026-12-23.</p>
+<ul>
+<li>IETF, <a href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC
+9110: HTTP Semantics</a> — §15.1 (the heuristically cacheable status
+codes), §15.4.2 (301 Moved Permanently), §15.4.3 (302 Found), §15.4.8
+(307 Temporary Redirect), §15.4.9 (308 Permanent Redirect)</li>
+<li>IETF, <a href="https://www.rfc-editor.org/rfc/rfc9111.html">RFC
+9111: HTTP Caching</a> — §4.2.2 (Calculating Heuristic Freshness)</li>
+<li>MDN, <a
+href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching">HTTP
+caching</a> — force reload and clearing the browser cache</li>
+<li>MDN, <a
+href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Clear-Site-Data">Clear-Site-Data</a>
+— the <code>"cache"</code> directive and its limits</li>
+</ul>
+<hr />
+<p>First version written with AI assistance, from a production <a
+href="../glossary/#deploy">deploy</a> where the <code>cloudish.app</code>
+apex stopped redirecting to <code>cloudish.ai</code> and began serving
+an app directory, and a normal browser window kept following the old 301
+while a private window showed the new site; checked against the <a
+href="#sources">sources</a> on 2026-12-23. Found a mistake? <a
+href="../contributing/">Fix it or open an issue</a>. Text licensed under
+<a href="LICENSE">CC BY 4.0</a>.</p>
+</main>
+</div>
+</body>
+</html>

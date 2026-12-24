@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where an app built inside an AI assistant is hosted · AI Builders Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><a href="../">AI Builders Wiki</a></div>
+<nav class="sidenav">
+<div class="nav-top"><a href="../">Home</a><a href="../glossary/">Glossary</a><a href="../tags/">Tags</a></div>
+<a class="nav-cat" href="../category-foundations/">Foundations</a>
+<a class="nav-page" href="../glossary/">Glossary: the basic words</a>
+<a class="nav-page" href="../generative-ai/">What generative AI is, and why people build with it</a>
+<a class="nav-page" href="../ways-to-use-ai/">Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs</a>
+<a class="nav-page" href="../cloud-for-ai-apps/">The cloud, for AI apps</a>
+<a class="nav-page" href="../how-paid-api-calls-work/">How paid API calls work</a>
+<a class="nav-cat" href="../category-agents/">Agents</a>
+<a class="nav-page" href="../ai-agent/">What an AI agent is</a>
+<a class="nav-page" href="../multi-agent-systems/">Multi-agent systems: do AI agents work with each other?</a>
+<a class="nav-page" href="../agent-protocols-mcp-and-a2a/">Agent protocols: MCP and A2A</a>
+<a class="nav-page" href="../how-an-agent-finds-a-tool/">How an agent finds a tool you wrote</a>
+<a class="nav-page" href="../where-an-app-built-inside-an-assistant-is-hosted/">Where an app built inside an AI assistant is hosted</a>
+<a class="nav-cat" href="../category-models-and-providers/">Models and providers</a>
+<a class="nav-page" href="../ai-providers-and-models/">AI providers and models: who makes what, and how to choose</a>
+<a class="nav-page" href="../model-names-and-versions/">Model names and versions</a>
+<a class="nav-page" href="../using-claude-code-with-another-model-provider/">Running Claude Code against another model provider</a>
+<a class="nav-cat" href="../category-security-and-data/">Security and data</a>
+<a class="nav-page" href="../security-for-ai-apps/">Security for AI apps and agents</a>
+<a class="nav-page" href="../data-protection/">Data protection when you use AI</a>
+<a class="nav-page" href="../data-protection-by-vendor/">Data protection by vendor</a>
+<a class="nav-page" href="../legal-pages-for-an-ai-app/">Where an AI app&#x27;s terms of service and privacy policy should live</a>
+<a class="nav-page" href="../restricting-an-ai-app-to-your-team/">Restricting an AI app to your team</a>
+<a class="nav-page" href="../how-to-see-which-api-key-used-what/">How to see which API key used what</a>
+<a class="nav-cat" href="../category-how-to/">How-to</a>
+<a class="nav-page" href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a typical workflow</a>
+<a class="nav-page" href="../checking-an-ai-built-web-app/">How to check a web app an AI built</a>
+<a class="nav-page" href="../container-image-size/">How to shrink a container image</a>
+<a class="nav-page" href="../how-to-tell-whether-a-page-overflows/">How to tell whether a page overflows the screen</a>
+<a class="nav-page" href="../querying-a-web-crawl-from-a-small-app/">Querying a web crawl from a small app</a>
+<a class="nav-page" href="../where-your-keys-come-from/">Where your keys come from: attribution for AI apps</a>
+<a class="nav-page" href="../pointing-a-domain-at-your-app/">How to point a domain at your app, with one record for every subdomain</a>
+<a class="nav-page" href="../checking-whether-a-deploy-worked/">How to tell whether a deploy actually worked</a>
+<a class="nav-page" href="../serve-one-domain-from-more-than-one-datacenter/">Serve one custom domain from more than one datacenter</a>
+<a class="nav-page" href="../deploy-on-every-push/">How to deploy your app on every push</a>
+<a class="nav-page" href="../persistent-storage-for-many-ai-sandboxes/">Persistent storage for many AI sandboxes</a>
+<a class="nav-page" href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What DNS records GitHub Pages needs for a custom domain</a>
+<a class="nav-page" href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built app keeps its data</a>
+<a class="nav-page" href="../previewing-a-signed-in-page-on-localhost/">Previewing a signed-in page on localhost</a>
+<a class="nav-page" href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to run an app that keeps its own SQLite database</a>
+<a class="nav-page" href="../keeping-an-ai-reply-running-when-the-browser-refreshes/">How to keep an AI reply running when the browser refreshes</a>
+<a class="nav-page" href="../serving-a-single-page-app-from-one-container/">How to serve a single-page app from one container</a>
+<a class="nav-page" href="../carry-a-prompt-through-sign-in/">How to carry a prompt through sign-in into the first chat</a>
+<a class="nav-page" href="../serving-a-web-app-and-api-from-one-node-process/">How to serve a web app and its API from one Node process</a>
+<a class="nav-page" href="../how-to-geocode-a-place/">How to geocode a place</a>
+<a class="nav-page" href="../how-to-send-an-image-to-an-ai-model/">How to send an image to an AI model</a>
+<a class="nav-page" href="../how-to-charge-for-work-whose-cost-is-only-known-afterwards/">How to charge for work whose cost is only known afterwards</a>
+<a class="nav-page" href="../how-to-measure-how-long-a-sleeping-app-takes-to-wake/">How to measure how long a sleeping app takes to wake</a>
+<a class="nav-page" href="../connecting-a-domain-you-bought-to-your-app/">How to connect a domain you bought to the app you deployed</a>
+<a class="nav-page" href="../how-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps/">How to run a daily job on a host that sleeps idle apps</a>
+<a class="nav-page" href="../how-to-check-which-build-is-serving-a-request/">How to check which build is actually serving a request</a>
+<a class="nav-cat" href="../category-problems-solutions/">Problems &amp; solutions</a>
+<a class="nav-page" href="../app-looks-fine-but-buttons-do-nothing/">An app that looks fine but its buttons do nothing</a>
+<a class="nav-page" href="../a-login-that-loops/">A login that loops between your app and the sign-in provider</a>
+<a class="nav-page" href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks behind a proxy: the redirect URI</a>
+<a class="nav-page" href="../stale-cache-after-a-deploy/">Why a deploy looks broken in one browser but fine in another</a>
+<a class="nav-page" href="../a-sign-in-that-lands-on-another-site/">A sign-in that lands on another site</a>
+<a class="nav-page" href="../fetching-an-api-from-your-page/">Why a page can&#x27;t read another site&#x27;s API, and how to serve it from your own</a>
+<a class="nav-page" href="../a-signed-in-user-with-no-account-on-another-region/">A signed-in user with no account on another region</a>
+<a class="nav-page" href="../a-page-that-scrolls-sideways-on-a-phone/">A page that scrolls sideways on a phone</a>
+<a class="nav-page" href="../why-a-deployed-app-is-blank-inside-an-iframe/">Why a deployed app is blank inside an iframe</a>
+<a class="nav-page" href="../a-product-demo-that-pretends-to-be-live/">A product demo that pretends to be live</a>
+<a class="nav-page" href="../an-old-301-redirect-that-survives-a-deploy/">Why an old redirect keeps happening after you removed it</a>
+<a class="nav-page" href="../a-page-that-stays-blank-while-a-third-party-stylesheet-loads/">A page that stays blank while a third-party stylesheet or font loads</a>
+<a class="nav-cat" href="../category-other-sources/">Other sources</a>
+<a class="nav-page" href="../cloudish-podcast/">The Cloudish podcast</a>
+<a class="nav-page" href="../cloudish-podcast-episode-1/">Cloudish podcast — episode 1 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-2/">Cloudish podcast — episode 2 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-3/">Cloudish podcast — episode 3 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-4/">Cloudish podcast — episode 4 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud/">What&#x27;s in a Cloud</a>
+<a class="nav-page" href="../cloudish-podcast-episode-5/">Cloudish podcast — episode 5 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-1/">What&#x27;s in a Cloud — episode 1 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-2/">What&#x27;s in a Cloud — episode 2 transcript</a>
+</nav></aside>
+  <main class="content"><!-- NAV:START -->
+
+<p class="breadcrumb"><a href="../">Home</a> › <a
+href="../category-agents/">Agents</a> · Tags: <a
+href="../tag-agents/">agents</a>, <a
+href="../tag-hosting/">hosting</a></p>
+<!-- NAV:END -->
+
+<h1 id="where-an-app-built-inside-an-ai-assistant-is-hosted">Where an
+app built inside an AI assistant is hosted</h1>
+<p><strong>When an assistant builds a website or app for you, it runs on
+the assistant's own host under a name the assistant gives out, and a
+custom domain usually points at that host rather than moving the
+app.</strong> That is convenient until you need the app somewhere else,
+because what the platform provided — the database, the sign-in, the
+storage — is often part of the host, not part of your code.</p>
+<h2
+id="the-pattern-the-assistant-hands-out-a-name-under-its-own-domain">The
+pattern: the assistant hands out a name under its own domain</h2>
+<p>Each assistant that ships this feature publishes to an address it
+owns:</p>
+<ul>
+<li><strong>ChatGPT Sites</strong> lets you "create, host, and share
+websites, apps, and games with ChatGPT", and refers to the result as a
+"ChatGPT-hosted URL" (<a
+href="https://chatgpt.com/features/sites">ChatGPT Sites</a>, checked
+2026-12-14).</li>
+<li><strong>Kimi Build</strong> is preview-only until you publish the
+site, and the address is a subdomain of <code>ok.kimi.link</code>:
+"Customize the site subdomain, such as the <code>abc</code> in
+<code>abc.ok.kimi.link</code>" (<a
+href="https://www.kimi.com/en/help/websites/websites-overview">Kimi,
+websites overview</a>, checked 2026-12-14).</li>
+</ul>
+<p>The name is part of the product: it is on the vendor's domain, it
+resolves to the vendor's infrastructure, and you choose a label inside
+it rather than a hostname.</p>
+<h2 id="a-custom-domain-points-at-the-host-it-does-not-move-the-app">A
+custom domain points at the host, it does not move the app</h2>
+<p>ChatGPT Sites lets you "Rename your ChatGPT-hosted URL or connect a
+custom domain you own", and "If you rename the hosted URL, the old
+address redirects automatically" (<a
+href="https://chatgpt.com/features/sites">ChatGPT Sites</a>, checked
+2026-12-14). Read carefully: the site is still at a ChatGPT-hosted URL.
+The domain is a name in front of it, so the app keeps running on the
+assistant's host, with the assistant's storage ("built-in storage to
+save information and uploaded files", same page).</p>
+<p>Kimi's guide goes further: it lists "Business sites that require
+long-term stable hosting with a custom domain" among what Kimi Build is
+<em>not</em> suitable for, and its publishing page describes only
+customizing the <code>ok.kimi.link</code> subdomain, not connecting a
+domain of your own (<a
+href="https://www.kimi.com/en/help/websites/websites-faq">Kimi, websites
+FAQ</a> and <a
+href="https://www.kimi.com/en/help/websites/websites-overview">websites
+overview</a>, checked 2026-12-14).</p>
+<p>So do not read "custom domain supported" as "portable". Ask where the
+process runs, not what the URL looks like.</p>
+<h2 id="leaving-the-export-takes-the-code-not-the-platform">Leaving: the
+export takes the code, not the platform</h2>
+<p>This is the part that decides whether the app is yours. Kimi states
+it plainly: sign-in is "a platform-provided login capability that cannot
+be used directly after leaving the Kimi platform", and for a full-stack
+site, "The exported code does not include this data, nor will it
+automatically connect to your own database" (<a
+href="https://www.kimi.com/en/help/websites/websites-faq">Kimi, websites
+FAQ</a>, checked 2026-12-14).</p>
+<p>Both of those were "provided by the Kimi platform and will not
+migrate with the code" (same page). What leaves is the source files;
+what stays is the database, the accounts, and anything else the platform
+ran for you.</p>
+<p>That is the same split you meet with a generic platform too: storage
+that the host manages is not in your repository. The difference is that
+an assistant often adds login and a database without ever showing you
+that you are depending on its host — you asked for a website, and got a
+full-stack app whose back half is the vendor's.</p>
+<h2 id="moving-it-plan-for-the-export-before-you-build">Moving it: plan
+for the export before you build</h2>
+<p>If the app may ever need to run elsewhere, decide before the
+assistant writes it:</p>
+<ol type="1">
+<li><strong>Ask for a database you own.</strong> A connection string to
+a Postgres you provisioned is portable; a database the platform assigns
+to the site is not, and the export will not carry it.</li>
+<li><strong>Write your own sign-in.</strong> An OAuth provider you
+registered yourself moves with the app; a platform login does not.</li>
+<li><strong>Keep the app deployable on its own.</strong> A repository
+with its own Dockerfile or build script can go anywhere. The export is
+more useful as a starting point than as the only copy.</li>
+<li><strong>Treat the assistant's host as a preview.</strong> It is the
+fastest way to a URL, and the wrong place to keep the only version of
+anything.</li>
+</ol>
+<h2 id="why-this-keeps-happening">Why this keeps happening</h2>
+<p>Handing back a URL is the difference between a demo and something you
+can show someone, so an assistant that builds an app has to say where it
+lives — and the cheapest place for the vendor to put it is its own host.
+That also makes the vendor's address the default answer to "where is my
+app". Check it: look for the vendor's domain in the URL, not for the
+shape of your own.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="../pointing-a-domain-at-your-app/">How to point a domain at
+your app, with one record for every subdomain</a>: what the DNS half of
+a custom domain actually does</li>
+<li><a href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a
+typical workflow</a>: the path when you host the app yourself</li>
+<li><a href="../cloud-for-ai-apps/">The cloud, for AI apps</a>: hosting,
+model calls and GPUs as three separate jobs</li>
+<li><a href="../how-an-agent-finds-a-tool/">How an agent finds a tool you
+wrote</a>: how a hosting provider becomes something an agent can
+call</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<!-- SEEALSO:START -->
+
+<p>Glossary terms used on this page: <a
+href="../glossary/#dockerfile">Dockerfile</a>, <a
+href="../glossary/#host">Host</a>, <a
+href="../glossary/#provider">Provider</a>.</p>
+<!-- SEEALSO:END -->
+
+<h2 id="sources">Sources</h2>
+<p>All checked on 2026-12-14.</p>
+<ul>
+<li>OpenAI, <a href="https://chatgpt.com/features/sites">ChatGPT
+Sites</a>: "create, host, and share websites, apps, and games with
+ChatGPT", "ChatGPT-hosted URL", connecting a custom domain, the
+rename-and-redirect behaviour, and built-in storage</li>
+<li>Kimi, <a
+href="https://www.kimi.com/en/help/websites/websites-overview">Websites
+overview</a>: publishing to the public internet, and customizing the
+<code>ok.kimi.link</code> subdomain</li>
+<li>Kimi, <a
+href="https://www.kimi.com/en/help/websites/websites-faq">Websites
+FAQ</a>: the platform login and database that do not migrate with
+exported code, and the custom-domain case listed as unsuitable</li>
+</ul>
+<hr />
+<p>First version written with AI assistance, from researching which AI
+assistants build and host apps and what their own help pages say about
+exporting one; checked against the <a href="#sources">sources</a> on
+2026-12-14. Found a mistake? <a href="../contributing/">Fix it or open an
+issue</a>. Text licensed under <a href="LICENSE">CC BY 4.0</a>.</p>
+</main>
+</div>
+</body>
+</html>

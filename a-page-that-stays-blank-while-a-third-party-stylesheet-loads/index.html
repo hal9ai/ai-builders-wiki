@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page that stays blank while a third-party stylesheet or font loads · AI Builders Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><a href="../">AI Builders Wiki</a></div>
+<nav class="sidenav">
+<div class="nav-top"><a href="../">Home</a><a href="../glossary/">Glossary</a><a href="../tags/">Tags</a></div>
+<a class="nav-cat" href="../category-foundations/">Foundations</a>
+<a class="nav-page" href="../glossary/">Glossary: the basic words</a>
+<a class="nav-page" href="../generative-ai/">What generative AI is, and why people build with it</a>
+<a class="nav-page" href="../ways-to-use-ai/">Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs</a>
+<a class="nav-page" href="../cloud-for-ai-apps/">The cloud, for AI apps</a>
+<a class="nav-page" href="../how-paid-api-calls-work/">How paid API calls work</a>
+<a class="nav-cat" href="../category-agents/">Agents</a>
+<a class="nav-page" href="../ai-agent/">What an AI agent is</a>
+<a class="nav-page" href="../multi-agent-systems/">Multi-agent systems: do AI agents work with each other?</a>
+<a class="nav-page" href="../agent-protocols-mcp-and-a2a/">Agent protocols: MCP and A2A</a>
+<a class="nav-page" href="../how-an-agent-finds-a-tool/">How an agent finds a tool you wrote</a>
+<a class="nav-page" href="../where-an-app-built-inside-an-assistant-is-hosted/">Where an app built inside an AI assistant is hosted</a>
+<a class="nav-cat" href="../category-models-and-providers/">Models and providers</a>
+<a class="nav-page" href="../ai-providers-and-models/">AI providers and models: who makes what, and how to choose</a>
+<a class="nav-page" href="../model-names-and-versions/">Model names and versions</a>
+<a class="nav-page" href="../using-claude-code-with-another-model-provider/">Running Claude Code against another model provider</a>
+<a class="nav-cat" href="../category-security-and-data/">Security and data</a>
+<a class="nav-page" href="../security-for-ai-apps/">Security for AI apps and agents</a>
+<a class="nav-page" href="../data-protection/">Data protection when you use AI</a>
+<a class="nav-page" href="../data-protection-by-vendor/">Data protection by vendor</a>
+<a class="nav-page" href="../legal-pages-for-an-ai-app/">Where an AI app&#x27;s terms of service and privacy policy should live</a>
+<a class="nav-page" href="../restricting-an-ai-app-to-your-team/">Restricting an AI app to your team</a>
+<a class="nav-page" href="../how-to-see-which-api-key-used-what/">How to see which API key used what</a>
+<a class="nav-cat" href="../category-how-to/">How-to</a>
+<a class="nav-page" href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a typical workflow</a>
+<a class="nav-page" href="../checking-an-ai-built-web-app/">How to check a web app an AI built</a>
+<a class="nav-page" href="../container-image-size/">How to shrink a container image</a>
+<a class="nav-page" href="../how-to-tell-whether-a-page-overflows/">How to tell whether a page overflows the screen</a>
+<a class="nav-page" href="../querying-a-web-crawl-from-a-small-app/">Querying a web crawl from a small app</a>
+<a class="nav-page" href="../where-your-keys-come-from/">Where your keys come from: attribution for AI apps</a>
+<a class="nav-page" href="../pointing-a-domain-at-your-app/">How to point a domain at your app, with one record for every subdomain</a>
+<a class="nav-page" href="../checking-whether-a-deploy-worked/">How to tell whether a deploy actually worked</a>
+<a class="nav-page" href="../serve-one-domain-from-more-than-one-datacenter/">Serve one custom domain from more than one datacenter</a>
+<a class="nav-page" href="../deploy-on-every-push/">How to deploy your app on every push</a>
+<a class="nav-page" href="../persistent-storage-for-many-ai-sandboxes/">Persistent storage for many AI sandboxes</a>
+<a class="nav-page" href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What DNS records GitHub Pages needs for a custom domain</a>
+<a class="nav-page" href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built app keeps its data</a>
+<a class="nav-page" href="../previewing-a-signed-in-page-on-localhost/">Previewing a signed-in page on localhost</a>
+<a class="nav-page" href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to run an app that keeps its own SQLite database</a>
+<a class="nav-page" href="../keeping-an-ai-reply-running-when-the-browser-refreshes/">How to keep an AI reply running when the browser refreshes</a>
+<a class="nav-page" href="../serving-a-single-page-app-from-one-container/">How to serve a single-page app from one container</a>
+<a class="nav-page" href="../carry-a-prompt-through-sign-in/">How to carry a prompt through sign-in into the first chat</a>
+<a class="nav-page" href="../serving-a-web-app-and-api-from-one-node-process/">How to serve a web app and its API from one Node process</a>
+<a class="nav-page" href="../how-to-geocode-a-place/">How to geocode a place</a>
+<a class="nav-page" href="../how-to-send-an-image-to-an-ai-model/">How to send an image to an AI model</a>
+<a class="nav-page" href="../how-to-charge-for-work-whose-cost-is-only-known-afterwards/">How to charge for work whose cost is only known afterwards</a>
+<a class="nav-page" href="../how-to-measure-how-long-a-sleeping-app-takes-to-wake/">How to measure how long a sleeping app takes to wake</a>
+<a class="nav-page" href="../connecting-a-domain-you-bought-to-your-app/">How to connect a domain you bought to the app you deployed</a>
+<a class="nav-page" href="../how-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps/">How to run a daily job on a host that sleeps idle apps</a>
+<a class="nav-page" href="../how-to-check-which-build-is-serving-a-request/">How to check which build is actually serving a request</a>
+<a class="nav-cat" href="../category-problems-solutions/">Problems &amp; solutions</a>
+<a class="nav-page" href="../app-looks-fine-but-buttons-do-nothing/">An app that looks fine but its buttons do nothing</a>
+<a class="nav-page" href="../a-login-that-loops/">A login that loops between your app and the sign-in provider</a>
+<a class="nav-page" href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks behind a proxy: the redirect URI</a>
+<a class="nav-page" href="../stale-cache-after-a-deploy/">Why a deploy looks broken in one browser but fine in another</a>
+<a class="nav-page" href="../a-sign-in-that-lands-on-another-site/">A sign-in that lands on another site</a>
+<a class="nav-page" href="../fetching-an-api-from-your-page/">Why a page can&#x27;t read another site&#x27;s API, and how to serve it from your own</a>
+<a class="nav-page" href="../a-signed-in-user-with-no-account-on-another-region/">A signed-in user with no account on another region</a>
+<a class="nav-page" href="../a-page-that-scrolls-sideways-on-a-phone/">A page that scrolls sideways on a phone</a>
+<a class="nav-page" href="../why-a-deployed-app-is-blank-inside-an-iframe/">Why a deployed app is blank inside an iframe</a>
+<a class="nav-page" href="../a-product-demo-that-pretends-to-be-live/">A product demo that pretends to be live</a>
+<a class="nav-page" href="../an-old-301-redirect-that-survives-a-deploy/">Why an old redirect keeps happening after you removed it</a>
+<a class="nav-page" href="../a-page-that-stays-blank-while-a-third-party-stylesheet-loads/">A page that stays blank while a third-party stylesheet or font loads</a>
+<a class="nav-cat" href="../category-other-sources/">Other sources</a>
+<a class="nav-page" href="../cloudish-podcast/">The Cloudish podcast</a>
+<a class="nav-page" href="../cloudish-podcast-episode-1/">Cloudish podcast — episode 1 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-2/">Cloudish podcast — episode 2 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-3/">Cloudish podcast — episode 3 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-4/">Cloudish podcast — episode 4 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud/">What&#x27;s in a Cloud</a>
+<a class="nav-page" href="../cloudish-podcast-episode-5/">Cloudish podcast — episode 5 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-1/">What&#x27;s in a Cloud — episode 1 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-2/">What&#x27;s in a Cloud — episode 2 transcript</a>
+</nav></aside>
+  <main class="content"><!-- NAV:START -->
+
+<p class="breadcrumb"><a href="../">Home</a> › <a
+href="../category-problems-solutions/">Problems &amp; solutions</a> ·
+Tags: <a href="../tag-hosting/">hosting</a>, <a
+href="../tag-basics/">basics</a></p>
+<!-- NAV:END -->
+
+<h1
+id="a-page-that-stays-blank-while-a-third-party-stylesheet-or-font-loads">A
+page that stays blank while a third-party stylesheet or font loads</h1>
+<p><strong>A page that paints nothing until a stylesheet on another host
+answers is almost always holding a render-blocking
+<code>&lt;link rel="stylesheet"&gt;</code> in its
+<code>&lt;head&gt;</code>.</strong> The browser waits for it before
+painting anything, so on a network where that host is slow, blocked or
+unreachable, the visitor sees a blank page until the request times out.
+Keep third-party CSS off the critical path, or serve it yourself.</p>
+<h2 id="what-it-looks-like">What it looks like</h2>
+<ul>
+<li>The HTML arrives quickly (the server and network are fine), yet the
+page shows no text or layout at all.</li>
+<li>With the network throttled or the third-party host blocked, the page
+stays blank for a fixed time and then appears; the time matches the
+request's timeout.</li>
+<li>The same page loads instantly on a different network or in a private
+window with a clean cache.</li>
+<li>A loading indicator spins for as long as the timeout; nothing was
+rendered underneath it.</li>
+</ul>
+<h2 id="why-it-happens">Why it happens</h2>
+<p>By default the browser treats every stylesheet it links as
+render-blocking: it downloads the CSS and builds the CSS object model
+before it paints (<a
+href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/CSS">MDN:
+CSS performance</a>, checked 2026-12-23). A
+<code>&lt;link rel="stylesheet"&gt;</code> in <code>&lt;head&gt;</code>
+to another host extends that wait to that host's response time. If the
+host hangs rather than refuses, the wait is the full connection
+timeout.</p>
+<p>A common source is a web-font stylesheet, such as a
+<code>fonts.googleapis.com/css2?...</code> link. That CSS is itself a
+request to a third party, so a page that only wants a typeface pays that
+host's latency before it can paint anything.</p>
+<h2 id="1-confirm-the-blocking-request">1. Confirm the blocking
+request</h2>
+<p>Open the page with the browser's developer tools, on the Network tab,
+with the third-party host blocked or set to a slow connection:</p>
+<ul>
+<li>The blocking stylesheet appears under a domain that is not
+yours.</li>
+<li>The page's first paint (in the Performance panel's Timings or a
+paint observer) does not happen until that request finishes or
+fails.</li>
+<li>The document request itself completes quickly, and the delay sits on
+the external stylesheet.</li>
+</ul>
+<p>A quick way to see whether a font host is the cause is to block that
+host and reload. If the page stays blank, the link is on the critical
+path.</p>
+<h2 id="2-take-the-third-party-stylesheet-off-the-critical-path">2. Take
+the third-party stylesheet off the critical path</h2>
+<p>Give the <code>&lt;link&gt;</code> a media type the browser does not
+need for the screen, then switch it to <code>all</code> when it has
+loaded:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ot">  rel</span><span class="op">=</span><span class="st">&quot;stylesheet&quot;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ot">  href</span><span class="op">=</span><span class="st">&quot;https://fonts.googleapis.com/css2?...&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ot">  media</span><span class="op">=</span><span class="st">&quot;print&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ot">  onload</span><span class="op">=</span><span class="st">&quot;this.media=&#39;all&#39;&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ot">  onerror</span><span class="op">=</span><span class="st">&quot;this.remove()&quot;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="dt">/&gt;</span></span></code></pre></div>
+<ul>
+<li><code>media="print"</code> means the browser knows it is not needed
+to paint the screen, so it does not block rendering (<a
+href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/CSS">MDN:
+CSS performance</a>, checked 2026-12-23).</li>
+<li><code>onload</code> changes the media to <code>all</code> once the
+stylesheet arrives, so the typeface applies after it loads.</li>
+<li><code>onerror</code> removes the link if the host never answers, so
+it does not linger.</li>
+<li>Without that stylesheet the page renders in the fallback fonts your
+own CSS names; there is a brief swap when the real font arrives.</li>
+</ul>
+<p>A <code>&lt;noscript&gt;</code> fallback is optional; the page is
+readable without the third-party stylesheet either way.</p>
+<h2 id="3-the-alternative-serve-the-font-yourself">3. The alternative:
+serve the font yourself</h2>
+<p>If the typeface matters on the first paint, host the font files on
+your own domain and reference them in your own CSS
+(<code>@font-face</code>). The browser then waits only on your server,
+which you control and can cache and compress. A stylesheet from your own
+origin still blocks rendering, but the request goes to a host you
+already depend on.</p>
+<h2 id="4-check-it-after-the-change">4. Check it after the change</h2>
+<ul>
+<li>Block the third-party host and reload: the page should paint
+immediately, in the fallback fonts.</li>
+<li>Throttle the network and reload: first contentful paint should not
+wait for the third-party request.</li>
+<li>Unblock it: the page should switch to the custom fonts once the
+stylesheet loads.</li>
+<li>Do the same check on every HTML route that includes the stylesheet,
+not only the home page.</li>
+</ul>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="../stale-cache-after-a-deploy/">Why a deploy looks broken in
+one browser but fine in another</a>: the cache side of a page that
+behaves differently after a deploy</li>
+<li><a href="../checking-an-ai-built-web-app/">How to check a web app an
+AI built</a>: load each page in a headless browser and keep screenshots
+and console errors</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<!-- SEEALSO:START -->
+
+<p>Glossary terms used on this page: <a
+href="../glossary/#host">Host</a>, <a href="../glossary/#model">Model</a>,
+<a href="../glossary/#tool">Tool</a>.</p>
+<!-- SEEALSO:END -->
+
+<h2 id="sources">Sources</h2>
+<p>All checked on 2026-12-23.</p>
+<ul>
+<li>MDN, <a
+href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/CSS">CSS
+performance</a>: stylesheets are render-blocking by default, and a
+<code>media</code> query keeps a stylesheet from blocking rendering;
+examples of <code>media="print"</code> and other media queries.</li>
+</ul>
+<hr />
+<p>First version written with AI assistance, from a site whose Google
+Fonts <code>&lt;link&gt;</code> held first paint until the font host
+timed out, and checked against the <a href="#sources">sources</a> on
+2026-12-23. Found a mistake? <a href="../contributing/">Fix it or open an
+issue</a>. Text licensed under <a href="LICENSE">CC BY 4.0</a>.</p>
+</main>
+</div>
+</body>
+</html>
