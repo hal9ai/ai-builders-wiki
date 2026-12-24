@@ -12,5 +12,6 @@
 - [How to point a domain at your app, with one record for every subdomain](Pointing-a-domain-at-your-app.md) (How-to)
 - [A page that scrolls sideways on a phone](A-page-that-scrolls-sideways-on-a-phone.md) (Problems & solutions)
 - [What DNS records GitHub Pages needs for a custom domain](What-DNS-records-GitHub-Pages-needs-for-a-custom-domain.md) (How-to)
+- [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md) (Problems & solutions)
 - [How to keep an AI reply running when the browser refreshes](Keeping-an-AI-reply-running-when-the-browser-refreshes.md) (How-to)
 - [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md) (How-to)

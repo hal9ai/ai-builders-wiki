@@ -73,6 +73,7 @@
 - [A page that scrolls sideways on a phone](A-page-that-scrolls-sideways-on-a-phone.md)
 - [Why a deployed app is blank inside an iframe](Why-a-deployed-app-is-blank-inside-an-iframe.md)
 - [A product demo that pretends to be live](A-product-demo-that-pretends-to-be-live.md)
+- [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md)
 
 **[Other sources](Category-Other-sources.md)**
 

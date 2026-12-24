@@ -30,6 +30,7 @@
 - [What DNS records GitHub Pages needs for a custom domain](What-DNS-records-GitHub-Pages-needs-for-a-custom-domain.md) (How-to)
 - [Why a deployed app is blank inside an iframe](Why-a-deployed-app-is-blank-inside-an-iframe.md) (Problems & solutions)
 - [Where an AI-built app keeps its data](Where-an-AI-built-app-keeps-its-data.md) (How-to)
+- [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md) (Problems & solutions)
 - [How to run an app that keeps its own SQLite database](How-to-run-an-app-that-keeps-its-own-SQLite-database.md) (How-to)
 - [How to keep an AI reply running when the browser refreshes](Keeping-an-AI-reply-running-when-the-browser-refreshes.md) (How-to)
 - [How to serve a single-page app from one container](Serving-a-single-page-app-from-one-container.md) (How-to)
