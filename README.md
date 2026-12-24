@@ -79,6 +79,7 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 - [How to measure how long a sleeping app takes to wake](How-to-measure-how-long-a-sleeping-app-takes-to-wake.md): Time one request to an app you know is asleep, on a fresh connection; subtract the same request to the awake app; repeat about 30 times and report the median and p90. What distorts the number, how to read the result, and an example comparing two sandbox runtimes.
 - [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md): The ownership check, the CNAME for www, the apex record, and the redirect that leaves one canonical address — shown end to end on Cloudish (an example that verifies with TXT) and GitHub Pages.
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md): A sleeping app still bills nothing, but a job needs it awake: three ways to schedule one (the host runs it, the host wakes the app on an interval, or something outside calls it), how to make the job safe to wake for, and what to check before trusting it.
+- [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md): During a rolling deploy the old container keeps answering, so a health check that only says 'ok' can pass against the build you are replacing. Make the app report its own version, and wait for that.
 
 ### [Problems & solutions](Category-Problems-solutions.md)
 
@@ -93,6 +94,7 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 - [Why a deployed app is blank inside an iframe](Why-a-deployed-app-is-blank-inside-an-iframe.md): A framed page can refuse to load and the parent page cannot see why: check X-Frame-Options and frame-ancestors, then keep an open-in-a-new-tab fallback.
 - [A product demo that pretends to be live](A-product-demo-that-pretends-to-be-live.md): A scripted demo on a landing page is useful when it says it is scripted, follows the request the visitor can see, and carries their prompt into sign-up.
 - [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md): A host that used to 301 somewhere else still does in a normal window while a private window shows the new page: the browser cached the permanent redirect, and a query string or a different URL path is how to confirm it.
+- [A page that stays blank while a third-party stylesheet or font loads](A-page-that-stays-blank-while-a-third-party-stylesheet-loads.md): A page that shows nothing until a third-party stylesheet answers usually has a render-blocking <link> to a host that is slow or unreachable: keep third-party CSS off the critical path or self-host it.
 
 ### [Other sources](Category-Other-sources.md)
 

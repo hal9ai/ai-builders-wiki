@@ -60,6 +60,7 @@
 - [How to measure how long a sleeping app takes to wake](How-to-measure-how-long-a-sleeping-app-takes-to-wake.md)
 - [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md)
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md)
+- [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md)
 
 **[Problems & solutions](Category-Problems-solutions.md)**
 
@@ -74,6 +75,7 @@
 - [Why a deployed app is blank inside an iframe](Why-a-deployed-app-is-blank-inside-an-iframe.md)
 - [A product demo that pretends to be live](A-product-demo-that-pretends-to-be-live.md)
 - [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md)
+- [A page that stays blank while a third-party stylesheet or font loads](A-page-that-stays-blank-while-a-third-party-stylesheet-loads.md)
 
 **[Other sources](Category-Other-sources.md)**
 

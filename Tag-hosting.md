@@ -31,6 +31,7 @@
 - [Why a deployed app is blank inside an iframe](Why-a-deployed-app-is-blank-inside-an-iframe.md) (Problems & solutions)
 - [Where an AI-built app keeps its data](Where-an-AI-built-app-keeps-its-data.md) (How-to)
 - [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md) (Problems & solutions)
+- [A page that stays blank while a third-party stylesheet or font loads](A-page-that-stays-blank-while-a-third-party-stylesheet-loads.md) (Problems & solutions)
 - [How to run an app that keeps its own SQLite database](How-to-run-an-app-that-keeps-its-own-SQLite-database.md) (How-to)
 - [How to keep an AI reply running when the browser refreshes](Keeping-an-AI-reply-running-when-the-browser-refreshes.md) (How-to)
 - [How to serve a single-page app from one container](Serving-a-single-page-app-from-one-container.md) (How-to)
@@ -38,3 +39,4 @@
 - [How to measure how long a sleeping app takes to wake](How-to-measure-how-long-a-sleeping-app-takes-to-wake.md) (How-to)
 - [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md) (How-to)
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md) (How-to)
+- [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md) (How-to)
