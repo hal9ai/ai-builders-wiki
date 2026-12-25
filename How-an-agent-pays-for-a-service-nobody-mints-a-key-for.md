@@ -26,7 +26,7 @@ The obvious answer is a long-lived API token for that caller. But somebody has t
 The credential the caller already has is the one that survives: its own platform key, scoped to spend and nothing else.
 
 - **One key, three jobs.** The key proves who is calling (an opaque id the platform derives, stable for that key), it holds the balance the call is paid from, and its **scope** is the list of things it may do at all. A scope that only allows spending means the key cannot deploy, delete a project or move credits — it can only buy the calls it names.
-- **The platform strips the key and signs a receipt.** The key never reaches the app. The platform takes the hold from the key's balance, replaces the key with a signed receipt that says who called, which call, how much and until when, and forwards the request. The app checks the signature and the claims before it does the work ([How paid API calls work](How-paid-api-calls-work.md) is the general pattern).
+- **The platform strips the key and signs a receipt.** The key never reaches the app. The platform takes the hold from the key's balance, replaces the key with a signed receipt that says who called, which call, how much and until when, and forwards the request. The app checks the signature and the claims before it does the work ([How paid API calls work](How-paid-API-calls-work.md) is the general pattern).
 - **The scope is the door.** A key that may only spend is refused on any path the seller has not registered as payable. That refusal is a feature: it is the difference between "this key can be handed to an agent" and "this key can be handed to an agent and also delete things if a prompt injection tells it to."
 - **Nothing is minted on the seller's side.** Because the caller's platform key is the credential, the seller has no key-issuing step at all, and no human meeting at that step. A new customer is a key under the customer's own account, funded by transfer from that account.
 
@@ -46,7 +46,7 @@ Three things do not disappear when the human leaves the minting step:
 
 ## Related pages
 
-- [How paid API calls work](How-paid-api-calls-work.md): 402, the hold, the receipt and the settle, in general.
+- [How paid API calls work](How-paid-API-calls-work.md): 402, the hold, the receipt and the settle, in general.
 - [How to charge for work whose cost is only known afterwards](How-to-charge-for-work-whose-cost-is-only-known-afterwards.md): the hold-and-capture pattern the settle step uses.
 - [Security for AI apps and agents](Security-for-AI-apps.md): scopes, over-scoped tokens, and runaway costs.
 - [How to see which API key used what](How-to-see-which-API-key-used-what.md): recording which key spent what, per day.
