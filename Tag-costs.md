@@ -17,3 +17,4 @@
 - [How to charge for work whose cost is only known afterwards](How-to-charge-for-work-whose-cost-is-only-known-afterwards.md) (How-to)
 - [How to change the price of a live metered endpoint](How-to-change-the-price-of-a-live-metered-endpoint.md) (How-to)
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md) (How-to)
+- [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md) (How-to)

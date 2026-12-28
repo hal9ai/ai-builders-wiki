@@ -8,3 +8,4 @@
 - [Model names and versions](Model-names-and-versions.md) (Models and providers)
 - [Running Claude Code against another model provider](Using-Claude-Code-with-another-model-provider.md) (Models and providers)
 - [How to send an image to an AI model](How-to-send-an-image-to-an-AI-model.md) (How-to)
+- [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md) (How-to)
