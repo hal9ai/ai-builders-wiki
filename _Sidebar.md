@@ -63,6 +63,7 @@
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md)
 - [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md)
 - [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md)
+- [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md)
 
 **[Problems & solutions](Category-Problems-solutions.md)**
 
@@ -79,6 +80,7 @@
 - [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md)
 - [A page that stays blank while a third-party stylesheet or font loads](A-page-that-stays-blank-while-a-third-party-stylesheet-loads.md)
 - [An app drawn on a canvas that ignores the phone keyboard](An-app-drawn-on-a-canvas-ignores-the-phone-keyboard.md)
+- [Why a link your agent deployed stops working after an hour](Why-a-deployed-link-stops-working-after-an-hour.md)
 
 **[Other sources](Category-Other-sources.md)**
 

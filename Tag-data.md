@@ -6,3 +6,4 @@
 
 - [Querying a web crawl from a small app](Querying-a-web-crawl-from-a-small-app.md) (How-to)
 - [Cloudish podcast — episode 5 transcript](Cloudish-podcast-episode-5.md) (Other sources)
+- [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md) (How-to)

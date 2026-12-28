@@ -4,7 +4,7 @@
 
 # Category: How-to
 
-**28 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Agents](Category-Agents.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [Problems & solutions](Category-Problems-solutions.md), [Other sources](Category-Other-sources.md).
+**29 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Agents](Category-Agents.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [Problems & solutions](Category-Problems-solutions.md), [Other sources](Category-Other-sources.md).
 
 - [From idea to deployed AI app: a typical workflow](Idea-to-deployed-AI-app.md): One concrete path, end to end: build with an assistant, keys and secrets, deploy, logs, costs, updates.
 - [How to check a web app an AI built](Checking-an-AI-built-web-app.md): Run it in a headless browser: load each page, click the main actions, and keep the console errors, failed requests and screenshots as evidence.
@@ -34,6 +34,7 @@
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md): A sleeping app still bills nothing, but a job needs it awake: three ways to schedule one (the host runs it, the host wakes the app on an interval, or something outside calls it), how to make the job safe to wake for, and what to check before trusting it.
 - [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md): During a rolling deploy the old container keeps answering, so a health check that only says 'ok' can pass against the build you are replacing. Make the app report its own version, and wait for that.
 - [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md): A model SDK's base URL is a setting, so the same client code can call a compatible endpoint run by someone else: change the base URL, keep the API key in the same place, and check the vendor's compatibility page for what still works.
+- [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md): Key each question's results by its text, not by its row id, retire rows instead of deleting them, and only compare runs that asked the same set — so regenerating a set or bringing an old question back does not throw away what you measured.
 
 ---
 

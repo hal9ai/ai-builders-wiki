@@ -82,6 +82,7 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md): A sleeping app still bills nothing, but a job needs it awake: three ways to schedule one (the host runs it, the host wakes the app on an interval, or something outside calls it), how to make the job safe to wake for, and what to check before trusting it.
 - [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md): During a rolling deploy the old container keeps answering, so a health check that only says 'ok' can pass against the build you are replacing. Make the app report its own version, and wait for that.
 - [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md): A model SDK's base URL is a setting, so the same client code can call a compatible endpoint run by someone else: change the base URL, keep the API key in the same place, and check the vendor's compatibility page for what still works.
+- [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md): Key each question's results by its text, not by its row id, retire rows instead of deleting them, and only compare runs that asked the same set — so regenerating a set or bringing an old question back does not throw away what you measured.
 
 ### [Problems & solutions](Category-Problems-solutions.md)
 
@@ -98,6 +99,7 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 - [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md): A host that used to 301 somewhere else still does in a normal window while a private window shows the new page: the browser cached the permanent redirect, and a query string or a different URL path is how to confirm it.
 - [A page that stays blank while a third-party stylesheet or font loads](A-page-that-stays-blank-while-a-third-party-stylesheet-loads.md): A page that shows nothing until a third-party stylesheet answers usually has a render-blocking <link> to a host that is slow or unreachable: keep third-party CSS off the critical path or self-host it.
 - [An app drawn on a canvas that ignores the phone keyboard](An-app-drawn-on-a-canvas-ignores-the-phone-keyboard.md): A canvas app (remote desktop, terminal, game) gets no typing on a phone because the on-screen keyboard only types into a focused editable field: put a real input on the page, focus it, and turn what it receives into the app's own key events.
+- [Why a link your agent deployed stops working after an hour](Why-a-deployed-link-stops-working-after-an-hour.md): A deploy made without an account is often temporary: it works when checked, then disappears unless someone claims it. How to recognise it and what to do.
 
 ### [Other sources](Category-Other-sources.md)
 

@@ -40,3 +40,4 @@
 - [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md) (How-to)
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md) (How-to)
 - [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md) (How-to)
+- [Why a link your agent deployed stops working after an hour](Why-a-deployed-link-stops-working-after-an-hour.md) (Problems & solutions)

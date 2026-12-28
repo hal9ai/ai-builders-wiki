@@ -6,3 +6,4 @@
 
 - [Where your keys come from: attribution for AI apps](Where-your-keys-come-from.md) (How-to)
 - [How to see which API key used what](How-to-see-which-API-key-used-what.md) (Security and data)
+- [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md) (How-to)
