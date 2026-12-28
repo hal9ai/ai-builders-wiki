@@ -15,3 +15,4 @@
 - [Where an app built inside an AI assistant is hosted](Where-an-app-built-inside-an-assistant-is-hosted.md) (Agents)
 - [What's in a Cloud — episode 1 transcript](Whats-in-a-Cloud-episode-1.md) (Other sources)
 - [How an agent pays for a service nobody mints a key for](How-an-agent-pays-for-a-service-nobody-mints-a-key-for.md) (Security and data)
+- [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md) (How-to)

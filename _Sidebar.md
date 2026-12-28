@@ -64,9 +64,11 @@
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md)
 - [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md)
 - [How to find a request that makes your app wait 30 seconds](How-to-find-a-request-that-makes-your-app-wait-30-seconds.md)
+- [How to offer an AI app in more than one language](Offering-an-AI-app-in-more-than-one-language.md)
 - [How to fetch a web page a user names, without letting it reach your network](Fetching-a-user-supplied-URL-safely.md)
 - [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md)
 - [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md)
+- [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md)
 
 **[Problems & solutions](Category-Problems-solutions.md)**
 

@@ -4,7 +4,7 @@
 
 # Category: How-to
 
-**31 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Agents](Category-Agents.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [Problems & solutions](Category-Problems-solutions.md), [Other sources](Category-Other-sources.md).
+**33 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Agents](Category-Agents.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [Problems & solutions](Category-Problems-solutions.md), [Other sources](Category-Other-sources.md).
 
 - [From idea to deployed AI app: a typical workflow](Idea-to-deployed-AI-app.md): One concrete path, end to end: build with an assistant, keys and secrets, deploy, logs, costs, updates.
 - [How to check a web app an AI built](Checking-an-AI-built-web-app.md): Run it in a headless browser: load each page, click the main actions, and keep the console errors, failed requests and screenshots as evidence.
@@ -34,9 +34,11 @@
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md): A sleeping app still bills nothing, but a job needs it awake: three ways to schedule one (the host runs it, the host wakes the app on an interval, or something outside calls it), how to make the job safe to wake for, and what to check before trusting it.
 - [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md): During a rolling deploy the old container keeps answering, so a health check that only says 'ok' can pass against the build you are replacing. Make the app report its own version, and wait for that.
 - [How to find a request that makes your app wait 30 seconds](How-to-find-a-request-that-makes-your-app-wait-30-seconds.md): One call is fast on its own and answers in 27 s right after another call: something is holding a shared lock, not doing slow work. How to tell a lock from a slow endpoint, how to find the job that holds it, and why the caller's timeout is not enough.
+- [How to offer an AI app in more than one language](Offering-an-AI-app-in-more-than-one-language.md): Translate in the client, have the server send English text plus a stable code, and set the language separately for the model's replies and for speech, because translating the buttons changes neither.
 - [How to fetch a web page a user names, without letting it reach your network](Fetching-a-user-supplied-URL-safely.md): When a visitor supplies a URL for your server to read, check that every resolved address is public and follow redirects by hand, so the request can be an ordinary page fetch and never a way into your own network or a cloud metadata server.
 - [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md): A model SDK's base URL is a setting, so the same client code can call a compatible endpoint run by someone else: change the base URL, keep the API key in the same place, and check the vendor's compatibility page for what still works.
 - [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md): Key each question's results by its text, not by its row id, retire rows instead of deleting them, and only compare runs that asked the same set — so regenerating a set or bringing an old question back does not throw away what you measured.
+- [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md): Check the licence and any reserved rights before your agent copies data into your app.
 
 ---
 

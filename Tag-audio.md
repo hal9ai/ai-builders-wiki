@@ -13,3 +13,4 @@
 - [Cloudish podcast — episode 5 transcript](Cloudish-podcast-episode-5.md) (Other sources)
 - [What's in a Cloud — episode 1 transcript](Whats-in-a-Cloud-episode-1.md) (Other sources)
 - [What's in a Cloud — episode 2 transcript](Whats-in-a-Cloud-episode-2.md) (Other sources)
+- [How to offer an AI app in more than one language](Offering-an-AI-app-in-more-than-one-language.md) (How-to)
