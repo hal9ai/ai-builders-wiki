@@ -8,6 +8,7 @@ checked: 2026-12-23
 ---
 
 <!-- NAV:START -->
+[Home](README.md) › [How-to](Category-How-to.md) · Tags: [product](Tag-product.md), [models](Tag-models.md), [audio](Tag-audio.md)
 <!-- NAV:END -->
 
 # How to offer an AI app in more than one language
@@ -54,7 +55,7 @@ Also set the page's `lang` attribute from it: MDN explains that this lets screen
 
 ## Choose a voice, not just a language code
 
-**A language code and a voice are separate settings, and you should check both.** As an example, ElevenLabs' text-to-speech API takes a `language_code` "used to enforce a language for the model and text normalization", which is ignored if the model does not support that language ([API reference](https://elevenlabs.io/docs/api-reference/text-to-speech/convert), checked 2026-12-23). The voice is a different choice: its docs say of the Multilingual v2 model that it keeps "the speaker's unique characteristics and accent" across languages ([models](https://elevenlabs.io/docs/overview/models), checked 2026-12-23). So list the voices your account has, and have a native speaker listen before you launch.
+**A language code and a voice are separate settings, and you should check both.** As an example, ElevenLabs' text-to-speech API takes a `language_code` "used to enforce a language for the model and text normalization", which is ignored if the model does not support that language — and its reference adds that the parameter "is not supported for multilingual_v2 models", so the model that handles many languages does not take the hint ([API reference](https://elevenlabs.io/docs/api-reference/text-to-speech/convert), checked 2026-12-28). The voice is a different choice: its docs say of the Multilingual v2 model that it keeps "the speaker's unique characteristics and accent" across languages ([models](https://elevenlabs.io/docs/overview/models), checked 2026-12-23). So list the voices your account has, and have a native speaker listen before you launch.
 
 ## Test it
 
@@ -71,6 +72,7 @@ Also set the page's `lang` attribute from it: MDN explains that this lets screen
 ## See also
 
 <!-- SEEALSO:START -->
+Glossary terms used on this page: [API](Glossary.md#api), [Model](Glossary.md#model), [Prompt](Glossary.md#prompt), [System prompt](Glossary.md#system-prompt).
 <!-- SEEALSO:END -->
 
 ## Sources
