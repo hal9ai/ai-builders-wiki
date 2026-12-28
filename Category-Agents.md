@@ -4,13 +4,14 @@
 
 # Category: Agents
 
-**5 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [How-to](Category-How-to.md), [Problems & solutions](Category-Problems-solutions.md), [Other sources](Category-Other-sources.md).
+**6 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [How-to](Category-How-to.md), [Problems & solutions](Category-Problems-solutions.md), [Other sources](Category-Other-sources.md).
 
 - [What an AI agent is](AI-agent.md): How an agent differs from a chatbot and from a workflow: tools, the loop, and levels of autonomy.
 - [Multi-agent systems: do AI agents work with each other?](Multi-agent-systems.md): Manager and helpers, handoffs, cross-organization agents, frameworks, and what the evidence says works.
 - [Agent protocols: MCP and A2A](Agent-protocols-MCP-and-A2A.md): What the Model Context Protocol and the Agent2Agent protocol are, how they differ, and their status as of October 2026.
 - [How an agent finds a tool you wrote](How-an-agent-finds-a-tool.md): An agent finds a tool through a skill file it reads — a folder with a SKILL.md whose name and one-line description it sees first and whose body it opens only when the job matches — so write the description for the match.
 - [Where an app built inside an AI assistant is hosted](Where-an-app-built-inside-an-assistant-is-hosted.md): An app built in ChatGPT, Kimi Build or a similar assistant runs on that vendor's host under a name it controls, and a custom domain usually points at that host rather than moving the app — so leaving means an export that drops what the platform provided.
+- [How to tell whether a browser agent can act on a screenshot](How-to-tell-whether-a-browser-agent-can-act-on-a-screenshot.md): Whether an agent can click what it sees depends on whether its model takes image input: check the model's input, not the tool's name, and when it cannot, drive the page by element references and hand off picture-only controls.
 
 ---
 

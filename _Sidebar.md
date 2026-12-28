@@ -17,6 +17,7 @@
 - [Agent protocols: MCP and A2A](Agent-protocols-MCP-and-A2A.md)
 - [How an agent finds a tool you wrote](How-an-agent-finds-a-tool.md)
 - [Where an app built inside an AI assistant is hosted](Where-an-app-built-inside-an-assistant-is-hosted.md)
+- [How to tell whether a browser agent can act on a screenshot](How-to-tell-whether-a-browser-agent-can-act-on-a-screenshot.md)
 
 **[Models and providers](Category-Models-and-providers.md)**
 

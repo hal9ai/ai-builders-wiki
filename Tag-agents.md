@@ -13,6 +13,7 @@
 - [Where your keys come from: attribution for AI apps](Where-your-keys-come-from.md) (How-to)
 - [What's in a Cloud](Whats-in-a-Cloud.md) (Other sources)
 - [Where an app built inside an AI assistant is hosted](Where-an-app-built-inside-an-assistant-is-hosted.md) (Agents)
+- [How to tell whether a browser agent can act on a screenshot](How-to-tell-whether-a-browser-agent-can-act-on-a-screenshot.md) (Agents)
 - [What's in a Cloud — episode 1 transcript](Whats-in-a-Cloud-episode-1.md) (Other sources)
 - [How an agent pays for a service nobody mints a key for](How-an-agent-pays-for-a-service-nobody-mints-a-key-for.md) (Security and data)
 - [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md) (How-to)
