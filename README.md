@@ -96,6 +96,7 @@ Also in the [sidebar](_Sidebar.md). Browse by [tag](Tags.md).
 - [A product demo that pretends to be live](A-product-demo-that-pretends-to-be-live.md): A scripted demo on a landing page is useful when it says it is scripted, follows the request the visitor can see, and carries their prompt into sign-up.
 - [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md): A host that used to 301 somewhere else still does in a normal window while a private window shows the new page: the browser cached the permanent redirect, and a query string or a different URL path is how to confirm it.
 - [A page that stays blank while a third-party stylesheet or font loads](A-page-that-stays-blank-while-a-third-party-stylesheet-loads.md): A page that shows nothing until a third-party stylesheet answers usually has a render-blocking <link> to a host that is slow or unreachable: keep third-party CSS off the critical path or self-host it.
+- [An app drawn on a canvas that ignores the phone keyboard](An-app-drawn-on-a-canvas-ignores-the-phone-keyboard.md): A canvas app (remote desktop, terminal, game) gets no typing on a phone because the on-screen keyboard only types into a focused editable field: put a real input on the page, focus it, and turn what it receives into the app's own key events.
 
 ### [Other sources](Category-Other-sources.md)
 

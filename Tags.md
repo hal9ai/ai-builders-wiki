@@ -10,7 +10,7 @@ Tags describe what a page touches on, across categories. They are added as pages
 - [analytics](Tag-analytics.md) (2)
 - [audio](Tag-audio.md) (9)
 - [auth](Tag-auth.md) (7)
-- [basics](Tag-basics.md) (12)
+- [basics](Tag-basics.md) (13)
 - [coding-agents](Tag-coding-agents.md) (5)
 - [costs](Tag-costs.md) (13)
 - [data](Tag-data.md) (2)
