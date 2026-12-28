@@ -15,4 +15,5 @@
 - [Persistent storage for many AI sandboxes](Persistent-storage-for-many-AI-sandboxes.md) (How-to)
 - [How to send an image to an AI model](How-to-send-an-image-to-an-AI-model.md) (How-to)
 - [How to charge for work whose cost is only known afterwards](How-to-charge-for-work-whose-cost-is-only-known-afterwards.md) (How-to)
+- [How to change the price of a live metered endpoint](How-to-change-the-price-of-a-live-metered-endpoint.md) (How-to)
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md) (How-to)
