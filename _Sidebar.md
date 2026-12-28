@@ -32,6 +32,7 @@
 - [Where an AI app's terms of service and privacy policy should live](Legal-pages-for-an-AI-app.md)
 - [Restricting an AI app to your team](Restricting-an-AI-app-to-your-team.md)
 - [How to see which API key used what](How-to-see-which-API-key-used-what.md)
+- [How an agent pays for a service nobody mints a key for](How-an-agent-pays-for-a-service-nobody-mints-a-key-for.md)
 
 **[How-to](Category-How-to.md)**
 
@@ -62,6 +63,8 @@
 - [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md)
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md)
 - [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md)
+- [How to find a request that makes your app wait 30 seconds](How-to-find-a-request-that-makes-your-app-wait-30-seconds.md)
+- [How to fetch a web page a user names, without letting it reach your network](Fetching-a-user-supplied-URL-safely.md)
 - [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md)
 - [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md)
 

@@ -14,3 +14,5 @@
 - [How paid API calls work](How-paid-API-calls-work.md) (Foundations)
 - [Restricting an AI app to your team](Restricting-an-AI-app-to-your-team.md) (Security and data)
 - [Why a deployed app is blank inside an iframe](Why-a-deployed-app-is-blank-inside-an-iframe.md) (Problems & solutions)
+- [How an agent pays for a service nobody mints a key for](How-an-agent-pays-for-a-service-nobody-mints-a-key-for.md) (Security and data)
+- [How to fetch a web page a user names, without letting it reach your network](Fetching-a-user-supplied-URL-safely.md) (How-to)
