@@ -40,7 +40,7 @@ client = OpenAI(
 
 The OpenAI Python README shows `base_url` pointing at a non-OpenAI server, `base_url="http://my.test.server.example.com:8083/v1"`, and names an environment variable as the alternative, `# Or use the OPENAI_BASE_URL env var` ([openai-python README](https://github.com/openai/openai-python), checked 2026-12-26). The Anthropic Python SDK documents the same option with its own variable: `client = Anthropic(base_url="http://my.test.server.example.com:8083", ...)` with the note `# Or use the ANTHROPIC_BASE_URL env var` ([Python SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python), checked 2026-12-26).
 
-In JavaScript the option is `baseURL`, which is how OpenRouter tells its users to reach it: "use the OpenAI SDK pointed at OpenRouter as a drop-in replacement", with `base_url="https://openrouter.ai/api/v1"` ([OpenRouter quickstart](https://openrouter.ai/docs/quickstart), checked 2026-12-26).
+In JavaScript the option is `baseURL`, which is how OpenRouter tells its users to reach it: "use the OpenAI SDK pointed at OpenRouter as a drop-in replacement", with `baseURL: 'https://openrouter.ai/api/v1'` in its JavaScript example ([OpenRouter quickstart](https://openrouter.ai/docs/quickstart), checked 2026-12-28).
 
 **The environment variable is the quieter form, and the more dangerous one.** Anything that can read the process environment reads the key, as [running Claude Code against another provider](Using-Claude-Code-with-another-model-provider.md#keep-the-provider-key-out-of-the-agents-shell) explains. Set the base URL in the environment only where the key is already fenced in; otherwise pass both in code and keep the key in the host's secret store.
 
