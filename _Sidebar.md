@@ -71,6 +71,7 @@
 - [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md)
 - [How to attach a file to a form from a browser agent](How-to-attach-a-file-to-a-form-from-a-browser-agent.md)
 - [How to turn on web search for a model call and read its citations](Turning-on-web-search-for-a-model-call.md)
+- [How to fill a script-drawn dropdown from an agent](How-to-fill-a-script-drawn-dropdown-from-an-agent.md)
 - [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md)
 
 **[Problems & solutions](Category-Problems-solutions.md)**
