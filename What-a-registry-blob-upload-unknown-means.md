@@ -19,7 +19,7 @@ The symptom is confusing because it repeats unchanged. If the cause outlasts the
 
 ## Where the message comes from
 
-**`BLOB_UPLOAD_UNKNOWN` is a standard OCI error code meaning the upload session is unknown to the registry.** The [OCI Distribution Specification](https://github.com/opencontainers/distribution-spec/blob/main/spec.md) defines the code as `blob upload unknown to registry` for an upload session that "has been cancelled or was never started" (spec error codes table and [zot's error list](https://github.com/project-zot/zot/blob/v2.1.0/pkg/api/errors/errors.go), checked 2026-12-28).
+**`BLOB_UPLOAD_UNKNOWN` is a standard OCI error code meaning the upload session is unknown to the registry.** The [OCI Distribution Specification](https://github.com/opencontainers/distribution-spec/blob/main/spec.md) lists the code as `blob upload unknown to registry` in its error-code table (code-3). The registry implementation's own reference adds the condition behind it: zot's error list describes this code as returned when "a blob upload has been cancelled or was never started" ([OCI Distribution Specification, error codes](https://github.com/opencontainers/distribution-spec/blob/main/spec.md) and [zot's error list](https://github.com/project-zot/zot/blob/v2.1.0/pkg/api/errors/errors.go), checked 2026-12-28).
 
 A push against a registry has three steps. The client opens a session with `POST /v2/<name>/blobs/uploads/` and receives a `Location` header; it sends the bytes with `PATCH` requests to that URL; then it closes the session with a `PUT` that carries the blob's digest. The spec says a client should continue each chunk at "the `<blob-push-location>` provided in the response", and should `DELETE` the session when it gives up ([OCI Distribution Specification, pushing a blob](https://github.com/opencontainers/distribution-spec/blob/main/spec.md), checked 2026-12-28). Every retry targets the same session URL, so a session that is gone turns every retry into the same error.
 
@@ -27,7 +27,7 @@ A push against a registry has three steps. The client opens a session with `POST
 
 **A registry's upload routes delete the session when a write fails unexpectedly, then answer `500`; the client retries and sees `404`.** In zot 2.1.0, the handler for the chunk and closing requests treats an unexpected write error — the code names "io.ErrUnexpectedEOF, syscall.EMFILE" as examples — by logging `unexpected error, removing .uploads/ files`, deleting the session, and returning `500` ([zot routes, v2.1.0](https://github.com/project-zot/zot/blob/v2.1.0/pkg/api/routes.go), checked 2026-12-28). The next request to that URL is answered `404 BLOB_UPLOAD_UNKNOWN`.
 
-I reproduced both outcomes against the zot 2.1.0 binary on 2026-12-28:
+Both outcomes were reproduced against the zot 2.1.0 binary on 2026-12-28:
 
 - a `PATCH` that promised 8 MiB and closed after 64 KiB, as a timeout or a dropped connection leaves it, logged `unexpected EOF`, answered `500`, and the retry answered `404 {"code":"BLOB_UPLOAD_UNKNOWN","message":"blob upload unknown to registry"}`;
 - a `PATCH` into a 20 MB volume with a 40 MiB body logged `no space left on device` and answered `500`, and the retry answered the same `404`.
@@ -76,8 +76,8 @@ Glossary terms used on this page: [Host](Glossary.md#host).
 
 All checked on 2026-12-28.
 
-- Open Container Initiative, [Distribution Specification](https://github.com/opencontainers/distribution-spec/blob/main/spec.md): the push flow and the error-code table
-- zot, [routes.go at v2.1.0](https://github.com/project-zot/zot/blob/v2.1.0/pkg/api/routes.go) and [errors.go at v2.1.0](https://github.com/project-zot/zot/blob/v2.1.0/pkg/api/errors/errors.go); [releases](https://github.com/project-zot/zot/releases), including [#4527](https://github.com/project-zot/zot/pull/4527) and [#4723](https://github.com/project-zot/zot/pull/4723)
+- Open Container Initiative, [Distribution Specification](https://github.com/opencontainers/distribution-spec/blob/main/spec.md): the push flow and the error-code table (`BLOB_UPLOAD_UNKNOWN`, code-3)
+- zot, [errors.go at v2.1.0](https://github.com/project-zot/zot/blob/v2.1.0/pkg/api/errors/errors.go): the description of `BLOB_UPLOAD_UNKNOWN` ("If a blob upload has been cancelled or was never started, this error code MAY be returned."); [routes.go at v2.1.0](https://github.com/project-zot/zot/blob/v2.1.0/pkg/api/routes.go): the handler that deletes a failed upload session and answers `500`; [releases](https://github.com/project-zot/zot/releases), including [#4527](https://github.com/project-zot/zot/pull/4527) and [#4723](https://github.com/project-zot/zot/pull/4723)
 - Traefik, [entrypoints reference](https://doc.traefik.io/traefik/reference/install-configuration/entrypoints/): `readTimeout`
 - Docker, [cache storage backends](https://docs.docker.com/build/cache/backends/): registry-backed cache import and export
 
