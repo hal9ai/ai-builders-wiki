@@ -4,4 +4,5 @@
 
 # Tag: vision
 
+- [How to tell whether a browser agent can act on a screenshot](How-to-tell-whether-a-browser-agent-can-act-on-a-screenshot.md) (Agents)
 - [How to send an image to an AI model](How-to-send-an-image-to-an-AI-model.md) (How-to)

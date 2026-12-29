@@ -17,6 +17,7 @@
 - [Agent protocols: MCP and A2A](Agent-protocols-MCP-and-A2A.md)
 - [How an agent finds a tool you wrote](How-an-agent-finds-a-tool.md)
 - [Where an app built inside an AI assistant is hosted](Where-an-app-built-inside-an-assistant-is-hosted.md)
+- [How to tell whether a browser agent can act on a screenshot](How-to-tell-whether-a-browser-agent-can-act-on-a-screenshot.md)
 
 **[Models and providers](Category-Models-and-providers.md)**
 
@@ -32,6 +33,7 @@
 - [Where an AI app's terms of service and privacy policy should live](Legal-pages-for-an-AI-app.md)
 - [Restricting an AI app to your team](Restricting-an-AI-app-to-your-team.md)
 - [How to see which API key used what](How-to-see-which-API-key-used-what.md)
+- [How an agent pays for a service nobody mints a key for](How-an-agent-pays-for-a-service-nobody-mints-a-key-for.md)
 
 **[How-to](Category-How-to.md)**
 
@@ -57,10 +59,19 @@
 - [How to geocode a place](How-to-geocode-a-place.md)
 - [How to send an image to an AI model](How-to-send-an-image-to-an-AI-model.md)
 - [How to charge for work whose cost is only known afterwards](How-to-charge-for-work-whose-cost-is-only-known-afterwards.md)
+- [How to change the price of a live metered endpoint](How-to-change-the-price-of-a-live-metered-endpoint.md)
 - [How to measure how long a sleeping app takes to wake](How-to-measure-how-long-a-sleeping-app-takes-to-wake.md)
 - [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md)
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md)
 - [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md)
+- [How to find a request that makes your app wait 30 seconds](How-to-find-a-request-that-makes-your-app-wait-30-seconds.md)
+- [How to offer an AI app in more than one language](Offering-an-AI-app-in-more-than-one-language.md)
+- [How to fetch a web page a user names, without letting it reach your network](Fetching-a-user-supplied-URL-safely.md)
+- [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md)
+- [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md)
+- [How to attach a file to a form from a browser agent](How-to-attach-a-file-to-a-form-from-a-browser-agent.md)
+- [How to turn on web search for a model call and read its citations](Turning-on-web-search-for-a-model-call.md)
+- [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md)
 
 **[Problems & solutions](Category-Problems-solutions.md)**
 
@@ -76,6 +87,8 @@
 - [A product demo that pretends to be live](A-product-demo-that-pretends-to-be-live.md)
 - [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md)
 - [A page that stays blank while a third-party stylesheet or font loads](A-page-that-stays-blank-while-a-third-party-stylesheet-loads.md)
+- [An app drawn on a canvas that ignores the phone keyboard](An-app-drawn-on-a-canvas-ignores-the-phone-keyboard.md)
+- [Why a link your agent deployed stops working after an hour](Why-a-deployed-link-stops-working-after-an-hour.md)
 
 **[Other sources](Category-Other-sources.md)**
 

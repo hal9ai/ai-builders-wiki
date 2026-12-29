@@ -9,3 +9,5 @@
 - [How to tell whether a page overflows the screen](How-to-tell-whether-a-page-overflows.md) (How-to)
 - [Running Claude Code against another model provider](Using-Claude-Code-with-another-model-provider.md) (Models and providers)
 - [Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs](Ways-to-use-AI.md) (Foundations)
+- [How to find a request that makes your app wait 30 seconds](How-to-find-a-request-that-makes-your-app-wait-30-seconds.md) (How-to)
+- [Why a link your agent deployed stops working after an hour](Why-a-deployed-link-stops-working-after-an-hour.md) (Problems & solutions)

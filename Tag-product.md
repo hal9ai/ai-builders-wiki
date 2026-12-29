@@ -5,3 +5,4 @@
 # Tag: product
 
 - [A product demo that pretends to be live](A-product-demo-that-pretends-to-be-live.md) (Problems & solutions)
+- [How to offer an AI app in more than one language](Offering-an-AI-app-in-more-than-one-language.md) (How-to)

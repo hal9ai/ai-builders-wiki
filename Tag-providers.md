@@ -8,3 +8,5 @@
 - [Data protection when you use AI](Data-protection.md) (Security and data)
 - [Data protection by vendor](Data-protection-by-vendor.md) (Security and data)
 - [Running Claude Code against another model provider](Using-Claude-Code-with-another-model-provider.md) (Models and providers)
+- [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md) (How-to)
+- [How to turn on web search for a model call and read its citations](Turning-on-web-search-for-a-model-call.md) (How-to)

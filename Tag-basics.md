@@ -14,5 +14,6 @@
 - [What DNS records GitHub Pages needs for a custom domain](What-DNS-records-GitHub-Pages-needs-for-a-custom-domain.md) (How-to)
 - [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md) (Problems & solutions)
 - [A page that stays blank while a third-party stylesheet or font loads](A-page-that-stays-blank-while-a-third-party-stylesheet-loads.md) (Problems & solutions)
+- [An app drawn on a canvas that ignores the phone keyboard](An-app-drawn-on-a-canvas-ignores-the-phone-keyboard.md) (Problems & solutions)
 - [How to keep an AI reply running when the browser refreshes](Keeping-an-AI-reply-running-when-the-browser-refreshes.md) (How-to)
 - [How to connect a domain you bought to the app you deployed](Connecting-a-domain-you-bought-to-your-app.md) (How-to)
