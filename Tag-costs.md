@@ -19,3 +19,4 @@
 - [How to change the price of a live metered endpoint](How-to-change-the-price-of-a-live-metered-endpoint.md) (How-to)
 - [How to run a daily job on a host that sleeps idle apps](How-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps.md) (How-to)
 - [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md) (How-to)
+- [How to turn on web search for a model call and read its citations](Turning-on-web-search-for-a-model-call.md) (How-to)

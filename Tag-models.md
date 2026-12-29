@@ -10,3 +10,4 @@
 - [How to send an image to an AI model](How-to-send-an-image-to-an-AI-model.md) (How-to)
 - [How to offer an AI app in more than one language](Offering-an-AI-app-in-more-than-one-language.md) (How-to)
 - [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md) (How-to)
+- [How to turn on web search for a model call and read its citations](Turning-on-web-search-for-a-model-call.md) (How-to)
