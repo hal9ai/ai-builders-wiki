@@ -4,7 +4,7 @@
 
 # Category: How-to
 
-**34 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Agents](Category-Agents.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [Problems & solutions](Category-Problems-solutions.md), [Other sources](Category-Other-sources.md).
+**35 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Agents](Category-Agents.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [Problems & solutions](Category-Problems-solutions.md), [Other sources](Category-Other-sources.md).
 
 - [From idea to deployed AI app: a typical workflow](Idea-to-deployed-AI-app.md): One concrete path, end to end: build with an assistant, keys and secrets, deploy, logs, costs, updates.
 - [How to check a web app an AI built](Checking-an-AI-built-web-app.md): Run it in a headless browser: load each page, click the main actions, and keep the console errors, failed requests and screenshots as evidence.
@@ -38,6 +38,7 @@
 - [How to fetch a web page a user names, without letting it reach your network](Fetching-a-user-supplied-URL-safely.md): When a visitor supplies a URL for your server to read, check that every resolved address is public and follow redirects by hand, so the request can be an ordinary page fetch and never a way into your own network or a cloud metadata server.
 - [How to point a model SDK at a different server](How-to-point-a-model-SDK-at-a-different-server.md): A model SDK's base URL is a setting, so the same client code can call a compatible endpoint run by someone else: change the base URL, keep the API key in the same place, and check the vendor's compatibility page for what still works.
 - [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md): Key each question's results by its text, not by its row id, retire rows instead of deleting them, and only compare runs that asked the same set — so regenerating a set or bringing an old question back does not throw away what you measured.
+- [How to attach a file to a form from a browser agent](How-to-attach-a-file-to-a-form-from-a-browser-agent.md): A form's file input may exist only after a button is pressed, and an embedded form lives in its own frame: press the button, set the file on the input that appears, press the uploader's own upload control when it has one, and read the page again to confirm the attachment is there.
 - [How to turn on web search for a model call and read its citations](Turning-on-web-search-for-a-model-call.md): Ask OpenRouter to search before answering with the web plugin, then read the pages it actually consulted from the response's annotations instead of parsing URLs out of the prose.
 - [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md): Check the licence and any reserved rights before your agent copies data into your app.
 

@@ -16,4 +16,5 @@
 - [How to tell whether a browser agent can act on a screenshot](How-to-tell-whether-a-browser-agent-can-act-on-a-screenshot.md) (Agents)
 - [What's in a Cloud — episode 1 transcript](Whats-in-a-Cloud-episode-1.md) (Other sources)
 - [How an agent pays for a service nobody mints a key for](How-an-agent-pays-for-a-service-nobody-mints-a-key-for.md) (Security and data)
+- [How to attach a file to a form from a browser agent](How-to-attach-a-file-to-a-form-from-a-browser-agent.md) (How-to)
 - [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md) (How-to)
