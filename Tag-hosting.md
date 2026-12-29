@@ -33,6 +33,7 @@
 - [Why an old redirect keeps happening after you removed it](An-old-301-redirect-that-survives-a-deploy.md) (Problems & solutions)
 - [A page that stays blank while a third-party stylesheet or font loads](A-page-that-stays-blank-while-a-third-party-stylesheet-loads.md) (Problems & solutions)
 - [How to run an app that keeps its own SQLite database](How-to-run-an-app-that-keeps-its-own-SQLite-database.md) (How-to)
+- [What a registry's 'blob upload unknown' means when a push fails](What-a-registry-blob-upload-unknown-means.md) (Problems & solutions)
 - [How to keep an AI reply running when the browser refreshes](Keeping-an-AI-reply-running-when-the-browser-refreshes.md) (How-to)
 - [How to serve a single-page app from one container](Serving-a-single-page-app-from-one-container.md) (How-to)
 - [How to serve a web app and its API from one Node process](Serving-a-web-app-and-API-from-one-Node-process.md) (How-to)
