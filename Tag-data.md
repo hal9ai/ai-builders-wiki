@@ -8,3 +8,4 @@
 - [Cloudish podcast — episode 5 transcript](Cloudish-podcast-episode-5.md) (Other sources)
 - [How to keep history when the questions you track change](How-to-keep-history-when-the-questions-you-track-change.md) (How-to)
 - [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md) (How-to)
+- [A trend chart that shows one point when you ran the job twice](A-trend-chart-that-shows-one-point-when-you-ran-the-job-twice.md) (Problems & solutions)

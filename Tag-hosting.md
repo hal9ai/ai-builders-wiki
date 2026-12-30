@@ -44,4 +44,5 @@
 - [How to find a request that makes your app wait 30 seconds](How-to-find-a-request-that-makes-your-app-wait-30-seconds.md) (How-to)
 - [How to fetch a web page a user names, without letting it reach your network](Fetching-a-user-supplied-URL-safely.md) (How-to)
 - [How to give a background job its own id](How-to-give-a-background-job-its-own-id.md) (How-to)
+- [How to watch many long-running jobs with fresh screenshots](How-to-watch-many-long-running-jobs-with-fresh-screenshots.md) (How-to)
 - [Why a link your agent deployed stops working after an hour](Why-a-deployed-link-stops-working-after-an-hour.md) (Problems & solutions)

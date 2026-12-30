@@ -4,7 +4,7 @@
 
 # Category: Problems & solutions
 
-**15 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Agents](Category-Agents.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [How-to](Category-How-to.md), [Other sources](Category-Other-sources.md).
+**16 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Agents](Category-Agents.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [How-to](Category-How-to.md), [Other sources](Category-Other-sources.md).
 
 - [An app that looks fine but its buttons do nothing](App-looks-fine-but-buttons-do-nothing.md): The page painted but no JavaScript ran: how to spot a script request that the server answered with an HTML page, and how to fix the rule that caused it.
 - [A login that loops between your app and the sign-in provider](A-login-that-loops.md): The address bar flashes a callback URL with a code in it, over and over: how a page that redirects before the code is exchanged turns a sign-in into an endless loop, and how to fix it.
@@ -21,6 +21,7 @@
 - [An app drawn on a canvas that ignores the phone keyboard](An-app-drawn-on-a-canvas-ignores-the-phone-keyboard.md): A canvas app (remote desktop, terminal, game) gets no typing on a phone because the on-screen keyboard only types into a focused editable field: put a real input on the page, focus it, and turn what it receives into the app's own key events.
 - [What a registry's 'blob upload unknown' means when a push fails](What-a-registry-blob-upload-unknown-means.md): The registry lost the upload session before the push finished: the error names the second attempt, not the failure that started it, so read the registry's own log for the first one.
 - [Why a link your agent deployed stops working after an hour](Why-a-deployed-link-stops-working-after-an-hour.md): A deploy made without an account is often temporary: it works when checked, then disappears unless someone claims it. How to recognise it and what to do.
+- [A trend chart that shows one point when you ran the job twice](A-trend-chart-that-shows-one-point-when-you-ran-the-job-twice.md): Two runs on consecutive evenings, one dot on the chart: the day is a UTC calendar day, so both runs were stamped with the same date and the chart kept only the newest — and several runs in one day are collapsed the same way. How to spot it and what to store so the chart can tell runs apart.
 
 ---
 

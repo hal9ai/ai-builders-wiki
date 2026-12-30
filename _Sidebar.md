@@ -73,6 +73,7 @@
 - [How to turn on web search for a model call and read its citations](Turning-on-web-search-for-a-model-call.md)
 - [How to fill a script-drawn dropdown from an agent](How-to-fill-a-script-drawn-dropdown-from-an-agent.md)
 - [How to give a background job its own id](How-to-give-a-background-job-its-own-id.md)
+- [How to watch many long-running jobs with fresh screenshots](How-to-watch-many-long-running-jobs-with-fresh-screenshots.md)
 - [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md)
 
 **[Problems & solutions](Category-Problems-solutions.md)**
@@ -92,6 +93,7 @@
 - [An app drawn on a canvas that ignores the phone keyboard](An-app-drawn-on-a-canvas-ignores-the-phone-keyboard.md)
 - [What a registry's 'blob upload unknown' means when a push fails](What-a-registry-blob-upload-unknown-means.md)
 - [Why a link your agent deployed stops working after an hour](Why-a-deployed-link-stops-working-after-an-hour.md)
+- [A trend chart that shows one point when you ran the job twice](A-trend-chart-that-shows-one-point-when-you-ran-the-job-twice.md)
 
 **[Other sources](Category-Other-sources.md)**
 

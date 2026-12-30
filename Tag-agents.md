@@ -19,4 +19,5 @@
 - [How to attach a file to a form from a browser agent](How-to-attach-a-file-to-a-form-from-a-browser-agent.md) (How-to)
 - [How to fill a script-drawn dropdown from an agent](How-to-fill-a-script-drawn-dropdown-from-an-agent.md) (How-to)
 - [How to give a background job its own id](How-to-give-a-background-job-its-own-id.md) (How-to)
+- [How to watch many long-running jobs with fresh screenshots](How-to-watch-many-long-running-jobs-with-fresh-screenshots.md) (How-to)
 - [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md) (How-to)
