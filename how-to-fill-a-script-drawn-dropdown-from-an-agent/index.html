@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to fill a script-drawn dropdown from an agent · AI Builders Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><a href="../">AI Builders Wiki</a></div>
+<nav class="sidenav">
+<div class="nav-top"><a href="../">Home</a><a href="../glossary/">Glossary</a><a href="../tags/">Tags</a></div>
+<a class="nav-cat" href="../category-foundations/">Foundations</a>
+<a class="nav-page" href="../glossary/">Glossary: the basic words</a>
+<a class="nav-page" href="../generative-ai/">What generative AI is, and why people build with it</a>
+<a class="nav-page" href="../ways-to-use-ai/">Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs</a>
+<a class="nav-page" href="../cloud-for-ai-apps/">The cloud, for AI apps</a>
+<a class="nav-page" href="../how-paid-api-calls-work/">How paid API calls work</a>
+<a class="nav-cat" href="../category-agents/">Agents</a>
+<a class="nav-page" href="../ai-agent/">What an AI agent is</a>
+<a class="nav-page" href="../multi-agent-systems/">Multi-agent systems: do AI agents work with each other?</a>
+<a class="nav-page" href="../agent-protocols-mcp-and-a2a/">Agent protocols: MCP and A2A</a>
+<a class="nav-page" href="../how-an-agent-finds-a-tool/">How an agent finds a tool you wrote</a>
+<a class="nav-page" href="../where-an-app-built-inside-an-assistant-is-hosted/">Where an app built inside an AI assistant is hosted</a>
+<a class="nav-page" href="../how-to-tell-whether-a-browser-agent-can-act-on-a-screenshot/">How to tell whether a browser agent can act on a screenshot</a>
+<a class="nav-cat" href="../category-models-and-providers/">Models and providers</a>
+<a class="nav-page" href="../ai-providers-and-models/">AI providers and models: who makes what, and how to choose</a>
+<a class="nav-page" href="../model-names-and-versions/">Model names and versions</a>
+<a class="nav-page" href="../using-claude-code-with-another-model-provider/">Running Claude Code against another model provider</a>
+<a class="nav-cat" href="../category-security-and-data/">Security and data</a>
+<a class="nav-page" href="../security-for-ai-apps/">Security for AI apps and agents</a>
+<a class="nav-page" href="../data-protection/">Data protection when you use AI</a>
+<a class="nav-page" href="../data-protection-by-vendor/">Data protection by vendor</a>
+<a class="nav-page" href="../legal-pages-for-an-ai-app/">Where an AI app&#x27;s terms of service and privacy policy should live</a>
+<a class="nav-page" href="../restricting-an-ai-app-to-your-team/">Restricting an AI app to your team</a>
+<a class="nav-page" href="../how-to-see-which-api-key-used-what/">How to see which API key used what</a>
+<a class="nav-page" href="../how-an-agent-pays-for-a-service-nobody-mints-a-key-for/">How an agent pays for a service nobody mints a key for</a>
+<a class="nav-cat" href="../category-how-to/">How-to</a>
+<a class="nav-page" href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a typical workflow</a>
+<a class="nav-page" href="../checking-an-ai-built-web-app/">How to check a web app an AI built</a>
+<a class="nav-page" href="../container-image-size/">How to shrink a container image</a>
+<a class="nav-page" href="../how-to-tell-whether-a-page-overflows/">How to tell whether a page overflows the screen</a>
+<a class="nav-page" href="../querying-a-web-crawl-from-a-small-app/">Querying a web crawl from a small app</a>
+<a class="nav-page" href="../where-your-keys-come-from/">Where your keys come from: attribution for AI apps</a>
+<a class="nav-page" href="../pointing-a-domain-at-your-app/">How to point a domain at your app, with one record for every subdomain</a>
+<a class="nav-page" href="../checking-whether-a-deploy-worked/">How to tell whether a deploy actually worked</a>
+<a class="nav-page" href="../serve-one-domain-from-more-than-one-datacenter/">Serve one custom domain from more than one datacenter</a>
+<a class="nav-page" href="../deploy-on-every-push/">How to deploy your app on every push</a>
+<a class="nav-page" href="../persistent-storage-for-many-ai-sandboxes/">Persistent storage for many AI sandboxes</a>
+<a class="nav-page" href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What DNS records GitHub Pages needs for a custom domain</a>
+<a class="nav-page" href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built app keeps its data</a>
+<a class="nav-page" href="../previewing-a-signed-in-page-on-localhost/">Previewing a signed-in page on localhost</a>
+<a class="nav-page" href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to run an app that keeps its own SQLite database</a>
+<a class="nav-page" href="../keeping-an-ai-reply-running-when-the-browser-refreshes/">How to keep an AI reply running when the browser refreshes</a>
+<a class="nav-page" href="../serving-a-single-page-app-from-one-container/">How to serve a single-page app from one container</a>
+<a class="nav-page" href="../carry-a-prompt-through-sign-in/">How to carry a prompt through sign-in into the first chat</a>
+<a class="nav-page" href="../serving-a-web-app-and-api-from-one-node-process/">How to serve a web app and its API from one Node process</a>
+<a class="nav-page" href="../how-to-geocode-a-place/">How to geocode a place</a>
+<a class="nav-page" href="../how-to-send-an-image-to-an-ai-model/">How to send an image to an AI model</a>
+<a class="nav-page" href="../how-to-charge-for-work-whose-cost-is-only-known-afterwards/">How to charge for work whose cost is only known afterwards</a>
+<a class="nav-page" href="../how-to-change-the-price-of-a-live-metered-endpoint/">How to change the price of a live metered endpoint</a>
+<a class="nav-page" href="../how-to-measure-how-long-a-sleeping-app-takes-to-wake/">How to measure how long a sleeping app takes to wake</a>
+<a class="nav-page" href="../connecting-a-domain-you-bought-to-your-app/">How to connect a domain you bought to the app you deployed</a>
+<a class="nav-page" href="../how-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps/">How to run a daily job on a host that sleeps idle apps</a>
+<a class="nav-page" href="../how-to-check-which-build-is-serving-a-request/">How to check which build is actually serving a request</a>
+<a class="nav-page" href="../how-to-find-a-request-that-makes-your-app-wait-30-seconds/">How to find a request that makes your app wait 30 seconds</a>
+<a class="nav-page" href="../offering-an-ai-app-in-more-than-one-language/">How to offer an AI app in more than one language</a>
+<a class="nav-page" href="../fetching-a-user-supplied-url-safely/">How to fetch a web page a user names, without letting it reach your network</a>
+<a class="nav-page" href="../how-to-point-a-model-sdk-at-a-different-server/">How to point a model SDK at a different server</a>
+<a class="nav-page" href="../how-to-keep-history-when-the-questions-you-track-change/">How to keep history when the questions you track change</a>
+<a class="nav-page" href="../how-to-attach-a-file-to-a-form-from-a-browser-agent/">How to attach a file to a form from a browser agent</a>
+<a class="nav-page" href="../turning-on-web-search-for-a-model-call/">How to turn on web search for a model call and read its citations</a>
+<a class="nav-page" href="../how-to-fill-a-script-drawn-dropdown-from-an-agent/">How to fill a script-drawn dropdown from an agent</a>
+<a class="nav-page" href="../how-to-give-a-background-job-its-own-id/">How to give a background job its own id</a>
+<a class="nav-page" href="../how-to-watch-many-long-running-jobs-with-fresh-screenshots/">How to watch many long-running jobs with fresh screenshots</a>
+<a class="nav-page" href="../reusing-a-list-you-found-online/">How to tell whether your agent may reuse a list it found online</a>
+<a class="nav-cat" href="../category-problems-solutions/">Problems &amp; solutions</a>
+<a class="nav-page" href="../app-looks-fine-but-buttons-do-nothing/">An app that looks fine but its buttons do nothing</a>
+<a class="nav-page" href="../a-login-that-loops/">A login that loops between your app and the sign-in provider</a>
+<a class="nav-page" href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks behind a proxy: the redirect URI</a>
+<a class="nav-page" href="../stale-cache-after-a-deploy/">Why a deploy looks broken in one browser but fine in another</a>
+<a class="nav-page" href="../a-sign-in-that-lands-on-another-site/">A sign-in that lands on another site</a>
+<a class="nav-page" href="../fetching-an-api-from-your-page/">Why a page can&#x27;t read another site&#x27;s API, and how to serve it from your own</a>
+<a class="nav-page" href="../a-signed-in-user-with-no-account-on-another-region/">A signed-in user with no account on another region</a>
+<a class="nav-page" href="../a-page-that-scrolls-sideways-on-a-phone/">A page that scrolls sideways on a phone</a>
+<a class="nav-page" href="../why-a-deployed-app-is-blank-inside-an-iframe/">Why a deployed app is blank inside an iframe</a>
+<a class="nav-page" href="../a-product-demo-that-pretends-to-be-live/">A product demo that pretends to be live</a>
+<a class="nav-page" href="../an-old-301-redirect-that-survives-a-deploy/">Why an old redirect keeps happening after you removed it</a>
+<a class="nav-page" href="../a-page-that-stays-blank-while-a-third-party-stylesheet-loads/">A page that stays blank while a third-party stylesheet or font loads</a>
+<a class="nav-page" href="../an-app-drawn-on-a-canvas-ignores-the-phone-keyboard/">An app drawn on a canvas that ignores the phone keyboard</a>
+<a class="nav-page" href="../what-a-registry-blob-upload-unknown-means/">What a registry&#x27;s &#x27;blob upload unknown&#x27; means when a push fails</a>
+<a class="nav-page" href="../why-a-deployed-link-stops-working-after-an-hour/">Why a link your agent deployed stops working after an hour</a>
+<a class="nav-page" href="../a-trend-chart-that-shows-one-point-when-you-ran-the-job-twice/">A trend chart that shows one point when you ran the job twice</a>
+<a class="nav-cat" href="../category-other-sources/">Other sources</a>
+<a class="nav-page" href="../cloudish-podcast/">The Cloudish podcast</a>
+<a class="nav-page" href="../cloudish-podcast-episode-1/">Cloudish podcast — episode 1 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-2/">Cloudish podcast — episode 2 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-3/">Cloudish podcast — episode 3 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-4/">Cloudish podcast — episode 4 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud/">What&#x27;s in a Cloud</a>
+<a class="nav-page" href="../cloudish-podcast-episode-5/">Cloudish podcast — episode 5 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-1/">What&#x27;s in a Cloud — episode 1 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-2/">What&#x27;s in a Cloud — episode 2 transcript</a>
+</nav></aside>
+  <main class="content"><!-- NAV:START -->
+
+<p class="breadcrumb"><a href="../">Home</a> › <a
+href="../category-how-to/">How-to</a> · Tags: <a
+href="../tag-agents/">agents</a></p>
+<!-- NAV:END -->
+
+<h1 id="how-to-fill-a-script-drawn-dropdown-from-an-agent">How to fill a
+script-drawn dropdown from an agent</h1>
+<p><strong>A dropdown drawn by JavaScript is answered by opening its own
+popover, typing into its search box and taking the option in the menu's
+own words — never by setting the text input's value — and when the menu
+only draws the rows in view, the agent has to step through the list
+before it can say which options exist.</strong> This page covers the
+shape of those menus, the four steps that fill one, and the two places a
+browser agent gets them wrong.</p>
+<h2 id="the-control-looks-like-a-text-field-and-behaves-like-a-menu">The
+control looks like a text field and behaves like a menu</h2>
+<p>A form built on <a href="https://www.airtable.com/">Airtable</a>, <a
+href="https://react-select.com/">React-select</a>, or most modern
+component libraries does not use <code>&lt;select&gt;</code>. It draws a
+text input, a button that says something like "Add to Country field",
+and a popover of options that the button opens. The text input is not
+the answer: typing into it filters the popover, and the choice is made
+by pressing an option or pressing Enter on the highlighted one.</p>
+<p>That shape is the <a
+href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">combobox
+pattern</a> in the WAI-ARIA Authoring Practices: "It is displayed when
+the Down Arrow key is pressed or the Open button is activated", and
+"Enter: Accepts the focused option in the listbox by closing the popup,
+placing the accepted value in the combobox" (<a
+href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">W3C, Combobox
+pattern</a>, checked 2026-12-28). The popup itself is a
+<code>listbox</code> of <code>option</code>s, and "the option, gridcell,
+row, or treeitem containing that value has aria-selected set to true"
+once it is chosen (<a
+href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">same page</a>,
+checked 2026-12-28). MDN's <code>listbox</code> page adds that "One or
+more nested options are required" and that for a single-select list only
+the selected option "needs the <code>aria-selected</code> attribute, and
+it must be set to <code>true</code>" (<a
+href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/listbox_role">MDN,
+listbox role</a>, checked 2026-12-28).</p>
+<p>So a field reader that classifies by HTML tag sees a text box and a
+button and misses the menu entirely. The reader has to look at the
+control's <code>role</code>, and report it as something that takes a
+choice, not a typed word.</p>
+<h2 id="the-four-steps-that-fill-one">The four steps that fill one</h2>
+<ol type="1">
+<li><strong>Read the field again after opening it.</strong> The popover
+is drawn only after the field's button is pressed, so a page read taken
+before that press lists no options at all. Open the menu, then read
+it.</li>
+<li><strong>Wait for the rows.</strong> The popover's box appears on the
+press, but its rows arrive a moment later, drawn asynchronously. A read
+taken too early sees an open menu with zero options; a loop that
+re-reads for a second or two sees the rows.</li>
+<li><strong>Type the answer into the menu's own search box, then take
+the option.</strong> Narrowing the list is what makes Enter land on the
+right row. Press Enter when the wanted row is the highlighted first one;
+click the row otherwise.</li>
+<li><strong>Read the field back.</strong> Only the committed chip counts
+as evidence the choice was made: a widget clears its search input once
+the choice is taken, so the input's value never is.</li>
+</ol>
+<p>An agent is normally given a verb that does these steps as one call
+(in a browser automation stack, the <code>choose</code> action). The
+important part is that the verb re-reads the field after the press
+instead of assuming the press worked.</p>
+<h2 id="wrong-turn-one-answering-a-near-match-as-a-refusal">Wrong turn
+one: answering a near match as a refusal</h2>
+<p>A menu's options rarely spell the answer the way the caller does. A
+profile says "United States"; the menu offers "United States of
+America". A near match is still the choice — the menu's own wording is
+how a form is answered — but a verifier that compares the committed chip
+against the <em>asked words</em> alone reads that as a failure.</p>
+<p>The fix is to record what the press was going to commit (the exact
+row, or the single row a narrowing search left) and accept the chip when
+it equals <em>that</em>, reporting what the field actually took.
+Otherwise the agent retries a control that is already filled, and the
+form ends up short one field for no reason.</p>
+<h2
+id="wrong-turn-two-a-virtualized-list-that-only-draws-what-is-in-view">Wrong
+turn two: a virtualized list that only draws what is in view</h2>
+<p>Long menus — a country list, an industry taxonomy — are often
+<em>virtualized</em>: the component renders only the rows in the
+viewport and re-draws them as the list scrolls. TanStack Virtual
+describes itself as "a headless UI utility for virtualizing long lists
+of elements", and its example says "Only the visible items in the
+virtualizer, manually positioned to be in view" (<a
+href="https://tanstack.com/virtual/latest/docs/introduction">TanStack,
+Virtual introduction</a>, checked 2026-12-28).</p>
+<p>For an agent, a virtualized menu is a list that looks short. Its
+first read returns eight rows — the first eight letters of the alphabet
+— and a model asked to map an answer onto that list has no option to map
+onto, so it asks a question instead of choosing.</p>
+<p>The menu is readable if the agent steps it: press Down Arrow to move
+the highlight, which scrolls the window and draws the next rows, and
+collect rows until a window adds nothing new. In one form, a 41-option
+industry menu drew 8 rows at a time and the whole list came back after a
+handful of down presses with a read after each. Screen readers face the
+same problem and the ARIA authors note it: "If one or more entries are
+not DOM children of listbox, additional <code>aria-*</code> properties
+will need to be set" (<a
+href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/listbox_role">MDN,
+listbox role</a>, checked 2026-12-28) — a list that keeps its rows out
+of the DOM is a list whose contents have to be walked, not just
+read.</p>
+<p>Only after the whole list is in hand should the model's mapping be
+trusted, and even then the mapping has to land on a row the menu
+actually lists, character for character. A model answer that is not one
+of the menu's own options is a question for a person, not a word to
+type.</p>
+<h2 id="which-answers-these-menus-can-and-cant-take">Which answers these
+menus can and can't take</h2>
+<ul>
+<li><strong>Synonyms and taxonomy.</strong> "AI infrastructure" is not a
+menu row in a generic industry list, but the row it belongs to
+("Information and Communications Technology") often is. One bounded
+model call, given the full option list and told it may only return one
+of those rows, is the right amount of help.</li>
+<li><strong>Counts and bands.</strong> A profile says 7; the menu offers
+"4-10 team members". A bare number is placed in the one band whose range
+holds it, and only when exactly one does.</li>
+<li><strong>Ambiguous answers.</strong> "1M" sits in both "$250K – <span
+class="math inline">$1M" and "$</span>1M – $5M". Two candidate rows is a
+question for a person, never the first row the menu happens to
+list.</li>
+</ul>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a
+href="../how-to-tell-whether-a-browser-agent-can-act-on-a-screenshot/">How
+to tell whether a browser agent can act on a screenshot</a></li>
+<li><a href="../checking-an-ai-built-web-app/">Checking an AI-built web
+app</a></li>
+<li><a href="../how-an-agent-finds-a-tool/">How an agent finds a
+tool</a></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<!-- SEEALSO:START -->
+
+<p>Glossary terms used on this page: <a
+href="../glossary/#agent">Agent</a>, <a
+href="../glossary/#model">Model</a>.</p>
+<!-- SEEALSO:END -->
+
+<h2 id="sources">Sources</h2>
+<p>All checked on 2026-12-28.</p>
+<ul>
+<li>W3C, <a
+href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">Combobox
+pattern (WAI-ARIA Authoring Practices)</a> — the popup opens on Down
+Arrow or the Open button; Enter accepts the focused option; the chosen
+option gets <code>aria-selected="true"</code>.</li>
+<li>MDN, <a
+href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/listbox_role">listbox
+role</a> — one or more nested options are required; only the selected
+option needs <code>aria-selected="true"</code> in a single-select list;
+entries kept out of the DOM need adding <code>aria-*</code>
+properties.</li>
+<li>TanStack, <a
+href="https://tanstack.com/virtual/latest/docs/introduction">Virtual
+introduction</a> — "a headless UI utility for virtualizing long lists of
+elements"; "Only the visible items in the virtualizer".</li>
+</ul>
+<hr />
+<p>First version written with AI assistance out of a session building a
+browser agent's auto-apply ladder against a real form, and checked
+against the <a href="#sources">sources</a> on 2026-12-28. Found a
+mistake? <a href="../contributing/">Fix it or open an issue</a>. Text
+licensed under <a href="LICENSE">CC BY 4.0</a>.</p>
+</main>
+</div>
+</body>
+</html>

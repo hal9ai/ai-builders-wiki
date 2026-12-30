@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An app drawn on a canvas that ignores the phone keyboard · AI Builders Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand"><a href="../">AI Builders Wiki</a></div>
+<nav class="sidenav">
+<div class="nav-top"><a href="../">Home</a><a href="../glossary/">Glossary</a><a href="../tags/">Tags</a></div>
+<a class="nav-cat" href="../category-foundations/">Foundations</a>
+<a class="nav-page" href="../glossary/">Glossary: the basic words</a>
+<a class="nav-page" href="../generative-ai/">What generative AI is, and why people build with it</a>
+<a class="nav-page" href="../ways-to-use-ai/">Ways to use AI: chat, projects, coding agents, IDEs, APIs, SDKs</a>
+<a class="nav-page" href="../cloud-for-ai-apps/">The cloud, for AI apps</a>
+<a class="nav-page" href="../how-paid-api-calls-work/">How paid API calls work</a>
+<a class="nav-cat" href="../category-agents/">Agents</a>
+<a class="nav-page" href="../ai-agent/">What an AI agent is</a>
+<a class="nav-page" href="../multi-agent-systems/">Multi-agent systems: do AI agents work with each other?</a>
+<a class="nav-page" href="../agent-protocols-mcp-and-a2a/">Agent protocols: MCP and A2A</a>
+<a class="nav-page" href="../how-an-agent-finds-a-tool/">How an agent finds a tool you wrote</a>
+<a class="nav-page" href="../where-an-app-built-inside-an-assistant-is-hosted/">Where an app built inside an AI assistant is hosted</a>
+<a class="nav-page" href="../how-to-tell-whether-a-browser-agent-can-act-on-a-screenshot/">How to tell whether a browser agent can act on a screenshot</a>
+<a class="nav-cat" href="../category-models-and-providers/">Models and providers</a>
+<a class="nav-page" href="../ai-providers-and-models/">AI providers and models: who makes what, and how to choose</a>
+<a class="nav-page" href="../model-names-and-versions/">Model names and versions</a>
+<a class="nav-page" href="../using-claude-code-with-another-model-provider/">Running Claude Code against another model provider</a>
+<a class="nav-cat" href="../category-security-and-data/">Security and data</a>
+<a class="nav-page" href="../security-for-ai-apps/">Security for AI apps and agents</a>
+<a class="nav-page" href="../data-protection/">Data protection when you use AI</a>
+<a class="nav-page" href="../data-protection-by-vendor/">Data protection by vendor</a>
+<a class="nav-page" href="../legal-pages-for-an-ai-app/">Where an AI app&#x27;s terms of service and privacy policy should live</a>
+<a class="nav-page" href="../restricting-an-ai-app-to-your-team/">Restricting an AI app to your team</a>
+<a class="nav-page" href="../how-to-see-which-api-key-used-what/">How to see which API key used what</a>
+<a class="nav-page" href="../how-an-agent-pays-for-a-service-nobody-mints-a-key-for/">How an agent pays for a service nobody mints a key for</a>
+<a class="nav-cat" href="../category-how-to/">How-to</a>
+<a class="nav-page" href="../idea-to-deployed-ai-app/">From idea to deployed AI app: a typical workflow</a>
+<a class="nav-page" href="../checking-an-ai-built-web-app/">How to check a web app an AI built</a>
+<a class="nav-page" href="../container-image-size/">How to shrink a container image</a>
+<a class="nav-page" href="../how-to-tell-whether-a-page-overflows/">How to tell whether a page overflows the screen</a>
+<a class="nav-page" href="../querying-a-web-crawl-from-a-small-app/">Querying a web crawl from a small app</a>
+<a class="nav-page" href="../where-your-keys-come-from/">Where your keys come from: attribution for AI apps</a>
+<a class="nav-page" href="../pointing-a-domain-at-your-app/">How to point a domain at your app, with one record for every subdomain</a>
+<a class="nav-page" href="../checking-whether-a-deploy-worked/">How to tell whether a deploy actually worked</a>
+<a class="nav-page" href="../serve-one-domain-from-more-than-one-datacenter/">Serve one custom domain from more than one datacenter</a>
+<a class="nav-page" href="../deploy-on-every-push/">How to deploy your app on every push</a>
+<a class="nav-page" href="../persistent-storage-for-many-ai-sandboxes/">Persistent storage for many AI sandboxes</a>
+<a class="nav-page" href="../what-dns-records-github-pages-needs-for-a-custom-domain/">What DNS records GitHub Pages needs for a custom domain</a>
+<a class="nav-page" href="../where-an-ai-built-app-keeps-its-data/">Where an AI-built app keeps its data</a>
+<a class="nav-page" href="../previewing-a-signed-in-page-on-localhost/">Previewing a signed-in page on localhost</a>
+<a class="nav-page" href="../how-to-run-an-app-that-keeps-its-own-sqlite-database/">How to run an app that keeps its own SQLite database</a>
+<a class="nav-page" href="../keeping-an-ai-reply-running-when-the-browser-refreshes/">How to keep an AI reply running when the browser refreshes</a>
+<a class="nav-page" href="../serving-a-single-page-app-from-one-container/">How to serve a single-page app from one container</a>
+<a class="nav-page" href="../carry-a-prompt-through-sign-in/">How to carry a prompt through sign-in into the first chat</a>
+<a class="nav-page" href="../serving-a-web-app-and-api-from-one-node-process/">How to serve a web app and its API from one Node process</a>
+<a class="nav-page" href="../how-to-geocode-a-place/">How to geocode a place</a>
+<a class="nav-page" href="../how-to-send-an-image-to-an-ai-model/">How to send an image to an AI model</a>
+<a class="nav-page" href="../how-to-charge-for-work-whose-cost-is-only-known-afterwards/">How to charge for work whose cost is only known afterwards</a>
+<a class="nav-page" href="../how-to-change-the-price-of-a-live-metered-endpoint/">How to change the price of a live metered endpoint</a>
+<a class="nav-page" href="../how-to-measure-how-long-a-sleeping-app-takes-to-wake/">How to measure how long a sleeping app takes to wake</a>
+<a class="nav-page" href="../connecting-a-domain-you-bought-to-your-app/">How to connect a domain you bought to the app you deployed</a>
+<a class="nav-page" href="../how-to-run-a-daily-job-on-a-host-that-sleeps-idle-apps/">How to run a daily job on a host that sleeps idle apps</a>
+<a class="nav-page" href="../how-to-check-which-build-is-serving-a-request/">How to check which build is actually serving a request</a>
+<a class="nav-page" href="../how-to-find-a-request-that-makes-your-app-wait-30-seconds/">How to find a request that makes your app wait 30 seconds</a>
+<a class="nav-page" href="../offering-an-ai-app-in-more-than-one-language/">How to offer an AI app in more than one language</a>
+<a class="nav-page" href="../fetching-a-user-supplied-url-safely/">How to fetch a web page a user names, without letting it reach your network</a>
+<a class="nav-page" href="../how-to-point-a-model-sdk-at-a-different-server/">How to point a model SDK at a different server</a>
+<a class="nav-page" href="../how-to-keep-history-when-the-questions-you-track-change/">How to keep history when the questions you track change</a>
+<a class="nav-page" href="../how-to-attach-a-file-to-a-form-from-a-browser-agent/">How to attach a file to a form from a browser agent</a>
+<a class="nav-page" href="../turning-on-web-search-for-a-model-call/">How to turn on web search for a model call and read its citations</a>
+<a class="nav-page" href="../how-to-fill-a-script-drawn-dropdown-from-an-agent/">How to fill a script-drawn dropdown from an agent</a>
+<a class="nav-page" href="../how-to-give-a-background-job-its-own-id/">How to give a background job its own id</a>
+<a class="nav-page" href="../how-to-watch-many-long-running-jobs-with-fresh-screenshots/">How to watch many long-running jobs with fresh screenshots</a>
+<a class="nav-page" href="../reusing-a-list-you-found-online/">How to tell whether your agent may reuse a list it found online</a>
+<a class="nav-cat" href="../category-problems-solutions/">Problems &amp; solutions</a>
+<a class="nav-page" href="../app-looks-fine-but-buttons-do-nothing/">An app that looks fine but its buttons do nothing</a>
+<a class="nav-page" href="../a-login-that-loops/">A login that loops between your app and the sign-in provider</a>
+<a class="nav-page" href="../a-sign-in-that-breaks-behind-a-proxy/">A sign-in that breaks behind a proxy: the redirect URI</a>
+<a class="nav-page" href="../stale-cache-after-a-deploy/">Why a deploy looks broken in one browser but fine in another</a>
+<a class="nav-page" href="../a-sign-in-that-lands-on-another-site/">A sign-in that lands on another site</a>
+<a class="nav-page" href="../fetching-an-api-from-your-page/">Why a page can&#x27;t read another site&#x27;s API, and how to serve it from your own</a>
+<a class="nav-page" href="../a-signed-in-user-with-no-account-on-another-region/">A signed-in user with no account on another region</a>
+<a class="nav-page" href="../a-page-that-scrolls-sideways-on-a-phone/">A page that scrolls sideways on a phone</a>
+<a class="nav-page" href="../why-a-deployed-app-is-blank-inside-an-iframe/">Why a deployed app is blank inside an iframe</a>
+<a class="nav-page" href="../a-product-demo-that-pretends-to-be-live/">A product demo that pretends to be live</a>
+<a class="nav-page" href="../an-old-301-redirect-that-survives-a-deploy/">Why an old redirect keeps happening after you removed it</a>
+<a class="nav-page" href="../a-page-that-stays-blank-while-a-third-party-stylesheet-loads/">A page that stays blank while a third-party stylesheet or font loads</a>
+<a class="nav-page" href="../an-app-drawn-on-a-canvas-ignores-the-phone-keyboard/">An app drawn on a canvas that ignores the phone keyboard</a>
+<a class="nav-page" href="../what-a-registry-blob-upload-unknown-means/">What a registry&#x27;s &#x27;blob upload unknown&#x27; means when a push fails</a>
+<a class="nav-page" href="../why-a-deployed-link-stops-working-after-an-hour/">Why a link your agent deployed stops working after an hour</a>
+<a class="nav-page" href="../a-trend-chart-that-shows-one-point-when-you-ran-the-job-twice/">A trend chart that shows one point when you ran the job twice</a>
+<a class="nav-cat" href="../category-other-sources/">Other sources</a>
+<a class="nav-page" href="../cloudish-podcast/">The Cloudish podcast</a>
+<a class="nav-page" href="../cloudish-podcast-episode-1/">Cloudish podcast — episode 1 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-2/">Cloudish podcast — episode 2 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-3/">Cloudish podcast — episode 3 transcript</a>
+<a class="nav-page" href="../cloudish-podcast-episode-4/">Cloudish podcast — episode 4 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud/">What&#x27;s in a Cloud</a>
+<a class="nav-page" href="../cloudish-podcast-episode-5/">Cloudish podcast — episode 5 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-1/">What&#x27;s in a Cloud — episode 1 transcript</a>
+<a class="nav-page" href="../whats-in-a-cloud-episode-2/">What&#x27;s in a Cloud — episode 2 transcript</a>
+</nav></aside>
+  <main class="content"><!-- NAV:START -->
+
+<p class="breadcrumb"><a href="../">Home</a> › <a
+href="../category-problems-solutions/">Problems &amp; solutions</a> ·
+Tags: <a href="../tag-basics/">basics</a></p>
+<!-- NAV:END -->
+
+<h1 id="an-app-drawn-on-a-canvas-that-ignores-the-phone-keyboard">An app
+drawn on a canvas that ignores the phone keyboard</h1>
+<p><strong>An app that draws its own screen in a
+<code>&lt;canvas&gt;</code> — a remote desktop, a terminal, a game, a
+diagram editor — gets no typing on a phone, because the on-screen
+keyboard only types into a focused editable field and a canvas is not
+one.</strong> On a laptop a hardware keyboard sends key events to
+whatever has focus, so the app works; on a phone there is nothing to
+open the keyboard onto. The fix is to put one small text input on the
+page, focus it when the person asks, and send what it receives to the
+app as the key events it already understands.</p>
+<h2 id="what-it-looks-like">What it looks like</h2>
+<ul>
+<li>Touching the canvas, or typing on the phone, does nothing — the
+on-screen keyboard never appears.</li>
+<li>The same page works on a laptop: clicking the canvas and typing
+reaches the app.</li>
+<li>Tapping a real text field elsewhere on the page does open the
+keyboard, so the keyboard itself works.</li>
+<li>Pasting into the app through its own clipboard button works — that
+path did not need a keyboard.</li>
+</ul>
+<h2 id="why-it-happens">Why it happens</h2>
+<p>A phone's on-screen keyboard is a text input method, not a keyboard.
+The HTML standard describes <code>inputmode</code> as telling the
+browser which kind of virtual keyboard to show for "users entering
+content", and the default <code>text</code> value asks for "a virtual
+keyboard capable of text input in the user's locale" (<a
+href="https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute">HTML:
+<code>inputmode</code></a>, checked 2026-12-26). Focusing an element can
+make a dynamic keyboard appear on some touch devices (<a
+href="https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autofocus">MDN:
+<code>autofocus</code></a>, checked 2026-12-26).</p>
+<p>A canvas has no text to edit. A client can still make it focusable —
+noVNC sets <code>tabIndex = -1</code> on the canvas it creates — and
+then listen for <code>keydown</code> and <code>keyup</code> on it (<a
+href="https://github.com/novnc/noVNC/blob/master/core/rfb.js">noVNC
+<code>core/input/rfb.js</code></a>, <a
+href="https://github.com/novnc/noVNC/blob/master/core/input/keyboard.js">noVNC
+<code>core/input/keyboard.js</code></a>, checked 2026-12-26). Key events
+are routed to the focused area (<a
+href="https://html.spec.whatwg.org/multipage/interaction.html#focusable-area">HTML:
+focusing</a>, checked 2026-12-26), so a hardware keyboard works. On the
+phone there is no field for the keyboard to open onto and nothing for it
+to insert into, so it does not appear and the app hears nothing — a dead
+tap, with no error anywhere.</p>
+<h2 id="1-confirm-it-is-the-keyboard-not-the-app">1. Confirm it is the
+keyboard, not the app</h2>
+<p>On the phone, with the page open in a browser you can inspect (or
+over remote debugging), check that the app still works when a real key
+event arrives. On a desktop, focus the canvas and type: if that works,
+the app's key handling is fine and only the phone's way of getting keys
+to it is missing. An app whose input works through its clipboard or
+paste button confirms the rest of the connection too.</p>
+<h2 id="2-put-an-editable-field-on-the-page">2. Put an editable field on
+the page</h2>
+<p>One <code>&lt;input type=text&gt;</code> is enough. It should be
+present and focusable, not <code>display:none</code>: an element that is
+not rendered is not a focusable area (<a
+href="https://html.spec.whatwg.org/multipage/interaction.html#focusable-area">HTML:
+focusable area</a>, checked 2026-12-26), so a hidden one cannot take the
+focus that opens the keyboard.</p>
+<p>Keep it out of the layout and out of sight, without removing it from
+rendering:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#type</span> {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">position</span><span class="ch">:</span> <span class="dv">fixed</span><span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">top</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">left</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">width</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">height</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">padding</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">border</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">outline</span><span class="ch">:</span> <span class="dv">none</span><span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">opacity</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">background</span><span class="ch">:</span> <span class="dv">transparent</span><span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">color</span><span class="ch">:</span> <span class="dv">transparent</span><span class="op">;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">caret-color</span><span class="ch">:</span> <span class="dv">transparent</span><span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="kw">font-size</span><span class="ch">:</span> <span class="dv">16</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Give people a control that names what it does — a
+<strong>Keyboard</strong> button, not a mystery icon — and focus the
+field inside that button's click handler, so the keyboard is asked for
+at the moment the person chose rather than while the page loads:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>button<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&#39;click&#39;</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  input<span class="op">.</span><span class="at">value</span> <span class="op">=</span> <span class="st">&#39;&#39;</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  input<span class="op">.</span><span class="fu">focus</span>({ <span class="dt">preventScroll</span><span class="op">:</span> <span class="kw">true</span> })<span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<p><code>preventScroll</code> keeps the 1px field at the top of the page
+from scrolling the view away from the canvas (<a
+href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus">MDN:
+<code>HTMLElement.focus()</code></a>, checked 2026-12-26).</p>
+<p>Do not rely on <code>inputmode="none"</code> here: that value asks
+the browser for no virtual keyboard, which is the opposite of what this
+page needs (<a
+href="https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute">HTML:
+<code>inputmode</code></a>, checked 2026-12-26). The default text
+keyboard is right for a remote browser or a terminal.</p>
+<h2 id="3-turn-what-the-field-receives-into-the-apps-key-events">3. Turn
+what the field receives into the app's key events</h2>
+<p>The <code>input</code> event fires when the value of an input changes
+as a direct result of a user action such as typing, and for text
+controls it fires as the user edits the value rather than when the field
+is committed (<a
+href="https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event">MDN:
+<code>input</code> event</a>, checked 2026-12-26). That is the event to
+listen for: send what is in the value, then clear the field so the next
+word starts from nothing. When someone types through an IME, the
+composition ends with <code>compositionend</code>, which carries the
+composed text (<a
+href="https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event">MDN:
+<code>compositionend</code></a>, checked 2026-12-26) — either hook
+works, because the composition's result also lands in the value and
+fires <code>input</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>input<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&#39;input&#39;</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> typed <span class="op">=</span> input<span class="op">.</span><span class="at">value</span><span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>typed) <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sendKeys</span>(typed)<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  input<span class="op">.</span><span class="at">value</span> <span class="op">=</span> <span class="st">&#39;&#39;</span><span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<p>A newline the keyboard inserted is an Enter key press, not a
+character, so map it as a key. Send only what is actually in the value:
+an Enter the person did not type would submit whatever form is under
+focus on the remote side.</p>
+<p>A hardware keyboard attached to the phone, or a desktop, also types
+into this field. Its editing and control keys (Backspace, Tab, the arrow
+keys, Enter, Escape) produce <code>keydown</code> but often no
+<code>input</code>, so listen for those too, send them as keys, and call
+<code>preventDefault()</code> so they do not edit the field's value.</p>
+<h2 id="4-map-characters-to-key-codes-not-to-text">4. Map characters to
+key codes, not to text</h2>
+<p>If the app already accepts key events, give it keys. For a VNC client
+that is <code>RFB.sendKey(keysym, code[, down])</code>, which sends a
+key event to the server (<a
+href="https://github.com/novnc/noVNC/blob/master/docs/API.md">noVNC
+API</a>, checked 2026-12-26). The keysym is not simply the character's
+code point: noVNC's own table maps Unicode to X11 keysyms because they
+differ above Latin-1 — an en dash is codepoint <code>0x2013</code> but
+keysym <code>0x0aaa</code> (<a
+href="https://github.com/novnc/noVNC/blob/master/core/input/keysymdef.js">noVNC
+<code>core/input/keysymdef.js</code></a>, checked 2026-12-26). Use the
+client's table rather than a formula of your own, or accented and
+non-Latin text will arrive as the wrong characters.</p>
+<p>For an app that accepts text, paste is the cheaper path: noVNC's
+<code>RFB.clipboardPasteFrom(text)</code> sends clipboard data to the
+server (<a
+href="https://github.com/novnc/noVNC/blob/master/docs/API.md">noVNC
+API</a>, checked 2026-12-26). Keys are still what a keyboard, a shortcut
+and a form submit need.</p>
+<h2 id="5-check-it-on-the-device">5. Check it on the device</h2>
+<ul>
+<li>Tap <strong>Keyboard</strong>: the on-screen keyboard opens, and
+typing appears in the remote app.</li>
+<li>Type a word with an accent and a symbol or two from the phone's
+layout (é, €, –): the right characters arrive, not their code
+points.</li>
+<li>Press the keyboard's Enter: it acts as Enter, not as a
+character.</li>
+<li>Tap the canvas, then the button again: the keys do not go to a stale
+focus.</li>
+<li>With a hardware keyboard paired, or on a desktop: the same field
+types, and the field does not fill with the text you are also
+sending.</li>
+</ul>
+<h2 id="do-not-draw-a-keyboard-in-the-canvas">Do not draw a keyboard in
+the canvas</h2>
+<p>A keyboard painted inside the canvas is the wrong layer: it cannot
+use the phone's layout, autocorrect, dictation or IME, and it has to
+re-implement every language. The browser's own keyboard is the one
+people already know; the page only has to give it a field to type
+into.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="../a-page-that-scrolls-sideways-on-a-phone/">A page that
+scrolls sideways on a phone</a>: the other phone-width problem a canvas
+app meets, when the page around it does not shrink to the screen</li>
+<li><a href="../app-looks-fine-but-buttons-do-nothing/">An app that looks
+fine but its buttons do nothing</a>: when the page is there but its
+JavaScript never ran — check this before blaming the input handling</li>
+<li><a href="../checking-an-ai-built-web-app/">How to check a web app an
+AI built</a>: keep screenshots and console errors from a headless
+browser as evidence — and test the one path a headless browser cannot
+cover, the phone keyboard, by hand</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<!-- SEEALSO:START -->
+
+<p>Glossary terms used on this page: <a
+href="../glossary/#api">API</a>.</p>
+<!-- SEEALSO:END -->
+
+<h2 id="sources">Sources</h2>
+<p>All checked on 2026-12-26.</p>
+<ul>
+<li>HTML Living Standard, <a
+href="https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute"><code>inputmode</code></a>:
+a virtual keyboard for entering content, and <code>none</code> for no
+virtual keyboard</li>
+<li>HTML Living Standard, <a
+href="https://html.spec.whatwg.org/multipage/interaction.html#focusable-area">focusable
+area</a>: an element must be rendered to be focusable, and key events
+are routed to the focused area</li>
+<li>MDN, <a
+href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus"><code>HTMLElement.focus()</code></a>:
+the focused element receives keyboard events; the
+<code>preventScroll</code> option</li>
+<li>MDN, <a
+href="https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/autofocus"><code>autofocus</code></a>:
+focus can cause dynamic keyboards to display on some touch devices</li>
+<li>MDN, <a
+href="https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event"><code>input</code>
+event</a>: fires when the value changes as a direct result of a user
+action, as the user edits</li>
+<li>MDN, <a
+href="https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event"><code>compositionend</code></a>:
+fires when an IME completes or cancels a composition</li>
+<li>noVNC, <a
+href="https://github.com/novnc/noVNC/blob/master/core/input/keyboard.js"><code>core/input/keyboard.js</code></a>:
+the keyboard handler attaches to the canvas</li>
+<li>noVNC, <a
+href="https://github.com/novnc/noVNC/blob/master/core/rfb.js"><code>core/rfb.js</code></a>:
+creates the canvas and makes it focusable with
+<code>tabIndex</code></li>
+<li>noVNC, <a
+href="https://github.com/novnc/noVNC/blob/master/docs/API.md">API</a>:
+<code>RFB.sendKey()</code> sends a key event;
+<code>RFB.clipboardPasteFrom()</code> sends clipboard text</li>
+<li>noVNC, <a
+href="https://github.com/novnc/noVNC/blob/master/core/input/keysymdef.js"><code>core/input/keysymdef.js</code></a>:
+the Unicode to keysym table (<code>0x2013</code> is
+<code>0x0aaa</code>)</li>
+</ul>
+<hr />
+<p>First version written with AI assistance, from a browser-based live
+view whose canvas took no input from a phone until the page focused a
+hidden field and sent what it received as key events; checked against
+the <a href="#sources">sources</a> on 2026-12-26. Found a mistake? <a
+href="../contributing/">Fix it or open an issue</a>. Text licensed under
+<a href="LICENSE">CC BY 4.0</a>.</p>
+</main>
+</div>
+</body>
+</html>
