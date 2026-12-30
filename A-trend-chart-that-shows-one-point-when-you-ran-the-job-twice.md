@@ -1,6 +1,6 @@
 ---
 title: "A trend chart that shows one point when you ran the job twice"
-description: "Two runs on consecutive evenings, one dot on the chart: the day is a UTC calendar day, so both runs were stamped with the same date and the chart kept only the newest — and several runs in one day are collapsed the same way. How to spot it and what to store so the chart can tell runs apart."
+description: "Two runs on consecutive evenings, one dot on the chart: the day is a UTC calendar day, so both runs were stamped with the same date and the chart kept only one of them — and several runs in one day are collapsed the same way. How to spot it and what to store so the chart can tell runs apart."
 category: Problems & solutions
 tags: [analytics, data]
 order: 51
@@ -13,7 +13,7 @@ checked: 2026-12-29
 
 # A trend chart that shows one point when you ran the job twice
 
-**A chart that shows one point after you ran the same job on two consecutive evenings is usually not missing data: both runs were stamped with the same calendar day, and the chart draws one point per day, so the newer run replaced the older one.** The date a run is stored under is almost always a UTC day, and the chart's "one point per day" rule then treats a second run as a correction to the first rather than as a second measurement.
+**A chart that shows one point after you ran the same job on two consecutive evenings is usually not missing data: both runs were stamped with the same calendar day, and the chart draws one point per day, so one of the two was dropped.** The date a run is stored under is almost always a UTC day, and the chart's "one point per day" rule then treats a second run as a correction to the first rather than as a second measurement.
 
 ## What it looks like
 
@@ -38,7 +38,7 @@ For anyone west of UTC, the UTC date changes in the middle of their afternoon or
 
 ## Why the chart then hides one
 
-A chart drawn from daily points deduplicates on the day, keeping the latest:
+A chart drawn from daily points deduplicates on the day, keeping the last point in the list for that day:
 
 ```js
 // keep only the last point for each day
@@ -50,7 +50,7 @@ That rule exists for a real reason: a rerun after a fix should replace the broke
 Two related symptoms are worth recognising, because they point at the same cause:
 
 - **The caption and the plot disagree.** A header built from the run list says "4 runs" over a chart of one point, because the header counts records and the chart counts days.
-- **A score looks like it jumped or fell oddly.** The surviving point is the newest run's number, not the day's. If the newest run was the one that partly failed, the chart shows the thin run's score for the whole day.
+- **A score looks like it jumped or fell oddly.** The surviving point is whichever run came last in the list, not the day's. If that run was the one that partly failed, the chart shows the thin run's score for the whole day.
 
 ## Confirm it in a minute
 
