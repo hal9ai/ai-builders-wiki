@@ -43,4 +43,5 @@
 - [How to check which build is actually serving a request](How-to-check-which-build-is-serving-a-request.md) (How-to)
 - [How to find a request that makes your app wait 30 seconds](How-to-find-a-request-that-makes-your-app-wait-30-seconds.md) (How-to)
 - [How to fetch a web page a user names, without letting it reach your network](Fetching-a-user-supplied-URL-safely.md) (How-to)
+- [How to give a background job its own id](How-to-give-a-background-job-its-own-id.md) (How-to)
 - [Why a link your agent deployed stops working after an hour](Why-a-deployed-link-stops-working-after-an-hour.md) (Problems & solutions)

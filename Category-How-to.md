@@ -4,7 +4,7 @@
 
 # Category: How-to
 
-**36 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Agents](Category-Agents.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [Problems & solutions](Category-Problems-solutions.md), [Other sources](Category-Other-sources.md).
+**37 pages in this category.** Other categories: [Foundations](Category-Foundations.md), [Agents](Category-Agents.md), [Models and providers](Category-Models-and-providers.md), [Security and data](Category-Security-and-data.md), [Problems & solutions](Category-Problems-solutions.md), [Other sources](Category-Other-sources.md).
 
 - [From idea to deployed AI app: a typical workflow](Idea-to-deployed-AI-app.md): One concrete path, end to end: build with an assistant, keys and secrets, deploy, logs, costs, updates.
 - [How to check a web app an AI built](Checking-an-AI-built-web-app.md): Run it in a headless browser: load each page, click the main actions, and keep the console errors, failed requests and screenshots as evidence.
@@ -41,6 +41,7 @@
 - [How to attach a file to a form from a browser agent](How-to-attach-a-file-to-a-form-from-a-browser-agent.md): A form's file input may exist only after a button is pressed, and an embedded form lives in its own frame: press the button, set the file on the input that appears, press the uploader's own upload control when it has one, and read the page again to confirm the attachment is there.
 - [How to turn on web search for a model call and read its citations](Turning-on-web-search-for-a-model-call.md): Ask OpenRouter to search before answering with the web plugin, then read the pages it actually consulted from the response's annotations instead of parsing URLs out of the prose.
 - [How to fill a script-drawn dropdown from an agent](How-to-fill-a-script-drawn-dropdown-from-an-agent.md): A dropdown drawn by JavaScript (Airtable, React-select, most modern forms) is not a native select: open it, type to filter, take the option by its own words — and when the list is virtualized, read the whole list a window at a time instead of trusting the first rows.
+- [How to give a background job its own id](How-to-give-a-background-job-its-own-id.md): A job that runs on a session must not be keyed by the session: give each run an id of its own, update the row you appended, and let only the job's own terminal status answer \"is it finished?\" — otherwise a caller polls a stale \"running\" until it times out and calls finished work stopped.
 - [How to tell whether your agent may reuse a list it found online](Reusing-a-list-you-found-online.md): Check the licence and any reserved rights before your agent copies data into your app.
 
 ---
